@@ -57,8 +57,9 @@ b,strong{font-weight:650}sup{font-size:11px}
 .study-name{gap:10px;margin:4px 0 12px}
 .study-name b{display:grid;place-items:center;width:26px;height:26px;background:#ccdfdc;border-radius:8px;font-size:14px;color:#115957}
 .study-name h2{font-size:17px}.study-name .ic{margin-left:auto;color:var(--accent)}
-.frame{aspect-ratio:390/844;width:100%;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px #193b3b15,0 6px 16px #213f3c0b;background:white}
-.study p:last-of-type{font-size:14px}.study>p{margin-top:12px;padding-inline:2px}
+:root{--fw:393;--fh:852}html.android{--fw:360;--fh:780}
+.frame{aspect-ratio:var(--fw)/var(--fh);width:100%;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px #193b3b15,0 6px 16px #213f3c0b;background:white}
+.study>p:last-of-type{font-size:14px}.study>p{margin-top:12px;padding-inline:2px}
 .launch{display:block;position:absolute;inset:0;z-index:3;width:100%;border-radius:8px}
 .study:has(.launch:hover) .frame,.study:has(.launch:focus-visible) .frame{box-shadow:0 0 0 2px var(--accent),0 6px 20px #1e454717}
 #root{min-height:0;flex:1;outline:none}
@@ -69,9 +70,10 @@ b,strong{font-weight:650}sup{font-size:11px}
 @media(max-width:360px){.boardhead{padding-inline:9px}.segment button{padding-inline:6px;font-size:12px}.boardhead .notes{font-size:12px}}
 /* APP PRIMITIVES • The board and the full screens render the same components. */
 .app{height:100%;width:100%;margin:auto;background:white;display:flex;flex-direction:column;container-type:inline-size;position:relative}
-.app.mobile{max-width:420px}.frame .app{width:390px;height:844px;transform-origin:0 0}
+.app.mobile{max-width:420px}.frame .app{width:calc(var(--fw)*1px);height:calc(var(--fh)*1px);transform-origin:0 0}
 .paper{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;outline:none;scrollbar-width:thin;scrollbar-color:#a6bcb9 transparent}
-.frame .paper{overflow:hidden}.frame .app *{scrollbar-width:none}
+.frame .paper{overflow:hidden}html.phonebody #app.mobile *{scrollbar-width:none}
+.frame .app *{scrollbar-width:none}
 .paper:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .primary,.outline{min-height:51px;padding:0 20px;background:var(--accent);color:white;font-size:16px;letter-spacing:-.35px;font-weight:660;border-radius:8px;justify-content:center;text-align:center;gap:12px}
 .outline{background:white;border:1px solid #accbc6;color:var(--accent);font-size:14px;min-height:45px}
@@ -486,7 +488,7 @@ body{background:#eef2f1}
 .boarddesc small{margin-top:2px}.board-intro select{height:44px;padding-inline:14px}
 .board{gap:28px 25px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .study-name{margin-top:8px}.study-name b{background:#d2e6e3;color:#075b55}
-.study p:last-of-type{font-size:13px;line-height:1.48}
+.study>p:last-of-type{font-size:13px;line-height:1.48}
 .study .frame{border-radius:12px;transition:box-shadow .22s ease,transform .22s ease}
 .showDesktop .frame{aspect-ratio:1280/874;border-radius:8px}.frame .app.wide{width:1280px;height:874px}
 .showDesktop .board{max-width:1720px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1098,7 +1100,7 @@ body.reviewing .review-note{margin-top:0}
  .compactboard .study-name b{width:20px;height:21px;font-size:12px;border-radius:4px;flex:none}
  .compactboard .study-name h2{font-size:13px;letter-spacing:-.3px}
  .compactboard .study-name .ic{display:none}
- body:not(.showDesktop) .compactboard .study p{display:none}
+ body:not(.showDesktop) .compactboard .study>p{display:none}
  body:not(.showDesktop) .compactboard .study .frame{border-radius:8px}
  .board-foot{font-size:12px}
  .research .inside{padding-inline:18px}
@@ -1173,14 +1175,14 @@ body.reviewing .review-note{margin-top:0}
 @media(orientation:portrait){#app.mobile{max-width:430px}}
 @media(min-width:1121px) and (max-height:920px){
  .showDesktop .board.compactboard{gap:20px;max-width:calc(196vh - 300px)}
- .showDesktop .board.compactboard .study p{font-size:12px;line-height:1.4;margin:8px 0 0}
+ .showDesktop .board.compactboard .study>p{font-size:12px;line-height:1.4;margin:8px 0 0}
  .showDesktop .board.compactboard .study-name{margin:0 0 8px}
  .showDesktop .board-intro:has(+.board.compactboard){padding-block:13px}
  .showDesktop .board.compactboard .frame{border-radius:8px}
 }
 @media(min-width:1121px) and (max-height:800px){
  .showDesktop .board.compactboard{max-width:max(1120px,calc(200vh - 285px))}
- .showDesktop .board.compactboard .study p{display:none}
+ .showDesktop .board.compactboard .study>p{display:none}
 }
 
 
@@ -1494,7 +1496,7 @@ body.reviewing .review-note{margin-top:0}
 .plancols ul{padding-left:18px}.plancols li{font-size:15px;margin:4px 0}
 .planlist>li{margin:10px 0}
 .planshots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:24px 0 8px;width:min(1120px,94vw)}
-.planshot{margin:0}.planshot .frame{aspect-ratio:390/844!important;border-radius:12px}
+.planshot{margin:0}.planshot .frame{aspect-ratio:var(--fw)/var(--fh)!important;border-radius:12px}
 .planshot figcaption{font-size:13.5px;margin-top:8px;color:var(--muted)}.planshot figcaption b{color:var(--deep);margin-right:2px}.planshot figcaption a{margin-left:6px;color:var(--accent);font-weight:600}
 .planfoot{margin-top:24px}
 @media(max-width:900px){.planshots{grid-template-columns:repeat(2,minmax(0,1fr))}.plantoc ol{columns:1}.plan h1{font-size:31px}}
@@ -1823,6 +1825,7 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
 
 
 /* Booking review, one toolbar with the secondary controls in Views */
+
 #bar{z-index:120;overflow:visible}
 .reviewline,.reviewline .fastviews,.boardopts,.optrow,.moretools summary{display:flex;align-items:center;gap:12px}
 .reviewline{max-width:1740px;padding:5px 1.8vw;margin:auto;font-size:13px;position:relative;justify-content:space-between}
@@ -1992,8 +1995,8 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
 @media(min-width:901px) and (max-width:1370px){#bar .reviewline .fastviews .phoneseg{display:none}}
 @media(min-width:901px) and (max-width:1260px){#bar .reviewline .fastviews .modes3{display:none}}
 @media(min-width:901px) and (max-width:1280px){.reviewline .fastviews .segment button{padding-inline:8px}}
-#app.mobile .hitgroup.opencompact{display:flex}
-#app.mobile .featurecard .caption.hitgroup{position:absolute}
+:is(#app,.frame>.app).mobile .hitgroup.opencompact{display:flex}
+:is(#app,.frame>.app).mobile .featurecard .caption.hitgroup{position:absolute}
 .hitgroup .bmini{pointer-events:auto}
 .app.mobile.K .cardphoto .arrows{z-index:4}
 .mobile .lwrap.at1 .mapcanvas{height:42%;bottom:auto}
@@ -2008,78 +2011,78 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
 .mobile .ltiles .ltext small{color:#4b6664}
 .mobile .ltiles .ltext span{font-weight:660}
 @media(max-height:740px) and (orientation:portrait){
- #app.mobile .kcard .cardphoto{aspect-ratio:1.64}
- #app.mobile .lsheet .lbody .tripchips{display:none}
- #app.mobile .lsheet .lbody .toolbar{margin-top:1px}
- #app.mobile .kmosaic{height:63cqw}
- #app.mobile .mcard .cardphoto{aspect-ratio:1.95}
- #app.mobile .mcard .mband{margin:-12px 0 0;padding-block:8px}
- #app.mobile .mcard .mname{font-size:18px}
- #app.mobile .mcard .mmeta{margin-block:4px}
+ html:not(.phonebody) #app.mobile .kcard .cardphoto{aspect-ratio:1.64}
+ html:not(.phonebody) #app.mobile .lsheet .lbody .tripchips{display:none}
+ html:not(.phonebody) #app.mobile .lsheet .lbody .toolbar{margin-top:1px}
+ html:not(.phonebody) #app.mobile .kmosaic{height:63cqw}
+ html:not(.phonebody) #app.mobile .mcard .cardphoto{aspect-ratio:1.95}
+ html:not(.phonebody) #app.mobile .mcard .mband{margin:-12px 0 0;padding-block:8px}
+ html:not(.phonebody) #app.mobile .mcard .mname{font-size:18px}
+ html:not(.phonebody) #app.mobile .mcard .mmeta{margin-block:4px}
 }
 @media(min-width:515px) and (max-height:560px) and (orientation:landscape){
  #bar .reviewline{padding-block:0;height:42px}
  #bar .reviewline .modemenu{max-width:310px}
- #app.mobile{width:100%;max-width:none!important;height:100%;margin:0;border:0;border-radius:0}
- #app.mobile .paper{overflow-x:hidden}
- #app.mobile .bottomnav button{min-height:40px}
- #app.mobile.screen-browse .browse:not(.mapview,.listview)>header{padding:0 15px}
- #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;grid-template-rows:auto auto;align-content:start;padding:0}
- #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch{padding:4px 8px 4px 13px;min-width:0;background:white;top:auto;position:static;transform:none}
- #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .searchbar{background:white;border:1px solid var(--line);min-width:0}
- #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .lookup{min-width:0}
- #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .lookup span{flex-wrap:nowrap;overflow:hidden}
- #app.mobile .lookup b,#app.mobile .lookup small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #app.mobile .browse>.collection,#app.mobile .browse>.empty,#app.mobile .browse>.gtray{grid-column:1/-1;width:100%;max-width:none}
- #app.mobile .browse .collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding-inline:14px}
- #app.mobile .browse .collection.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
- #app.mobile .browse .kfeed .kcard+.kcard{padding:0;border:none}
- #app.mobile .browse .kfeed .cardphoto,#app.mobile .browse .collection .cardphoto{aspect-ratio:auto;height:clamp(105px,34dvh,190px)}
- #app.mobile .kcard .kline b{font-size:16px}
- #app.mobile .kcard .kline span{font-size:14px}
- #app.mobile .browse .featurecard .cardphoto{height:clamp(173px,56dvh,234px)}
- #app.mobile .browse .featurecard .cardname{font-size:20px}
- #app.mobile .kmust,#app.mobile .musthead,#app.mobile .toolbar>b small{display:none}
- #app.mobile .trustbar{background:#fff;margin:0;padding:0 12px}
- #app.mobile .toolbar .ic{width:16px}
- #app.mobile .toolbar button{font-size:13px}
- #app.mobile .detail-content :is(.intro,.mtitle) h1{font-size:22px;margin:4px 0}
- #app.mobile:is(.J,.K,.L,.M) .detail-content{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:start}
- #app.mobile:is(.J,.K,.L,.M) .detail-content>.mast{grid-area:1/1/2/-1}
- #app.mobile:is(.J,.K,.L,.M) .detail-content>:is(.hero,.kmosaic,.mhero){grid-area:2/1;min-height:0;height:clamp(160px,58dvh,281px);margin:0 0 0 12px;border-radius:8px}
- #app.mobile:is(.J,.K,.L,.M) .detail-content>:is(.intro,.mtitle){grid-column:2;padding:7px 15px}
- #app.mobile:is(.J,.K,.L,.M) .detail-content .mhero .hero{height:100%;border-radius:8px}
- #app.mobile:is(.J,.K,.L,.M) .detail-content>.roomstrip,#app.mobile:is(.J,.K,.L,.M) .detail-content>.roomstrip+.intro{grid-column:1/-1}
- #app.mobile .visitbar{margin:6px 0}
- #app.mobile .visitlink{min-height:54px}
- #app.mobile .intro .facts{margin-block:8px}
- #app.mobile .arealine{margin-bottom:6px}
- #app.mobile .lwrap .kmaptop,#app.mobile .kmapview .kmaptop{left:10px;right:52%;top:6px}
- #app.mobile .lwrap .mapcanvas.kmap,#app.mobile .kmapview .mapcanvas.kmap{width:50%;height:100%;min-height:0;inset:0 auto 0 0}
- #app.mobile .lwrap .lsheet{width:50%;height:100%;border-radius:0;left:auto;right:0}
- #app.mobile .lwrap.at2 .kmaptop{visibility:visible}
- #app.mobile .lsheet>.grab{min-height:32px;height:32px;padding:0 12px;pointer-events:none}
- #app.mobile .lsheet>.grab small,#app.mobile .lsheet>.grab .grip,#app.mobile .lsheet .lbody .toolbar>span{display:none}
- #app.mobile .lsheet .lbody{visibility:visible;padding-inline:10px;overflow:auto}
- #app.mobile .lsheet .lbody .toolbar{justify-content:flex-end;margin-top:0;min-height:38px}
- #app.mobile .lsheet>.grab b{font-size:13px}
- #app.mobile .lwrap .lpicked{display:none}
- #app.mobile .ltiles .cardphoto{aspect-ratio:1.46}
- #app.mobile .ltiles .onphoto:not(:has(.badgeline)){display:none}
- #app.mobile .kmapview .mapcards{left:50%;top:4px;bottom:4px;align-items:center}
- #app.mobile .mapcards .mapcard{flex-basis:90%}
- #app.mobile .mcopen>.image{height:clamp(65px,25dvh,126px)}
- #app.mobile .kmapview .floatpill{bottom:10px;left:0;width:50%}
- #app.mobile .lwrap .mapcanvas .zoom,#app.mobile .kmapview .mapcanvas .zoom{top:auto!important;bottom:12px!important;right:10px!important}
- #app.mobile .mbrowse{display:grid;grid-template-columns:42% 58%;align-items:start}
- #app.mobile .mbrowse>.mtop{grid-column:1/-1}
- #app.mobile .mbrowse .mhead{position:sticky;top:50px;height:calc(100dvh - 135px)}
- #app.mobile .mhead .mmapin{height:100%!important}
- #app.mobile .mbrowse .mspace{display:none}
- #app.mobile .mbrowse .mphoto .cardphoto{aspect-ratio:2.4}
- #app.mobile .mbrowse .mname{font-size:19px}
- #app.mobile .mbrowse .mband{padding-block:10px}
- #app.mobile .mbrowse .mmeta{flex-wrap:wrap}
+ html:not(.phonebody) #app.mobile{width:100%;max-width:none!important;height:100%;margin:0;border:0;border-radius:0}
+ html:not(.phonebody) #app.mobile .paper{overflow-x:hidden}
+ html:not(.phonebody) #app.mobile .bottomnav button{min-height:40px}
+ html:not(.phonebody) #app.mobile.screen-browse .browse:not(.mapview,.listview)>header{padding:0 15px}
+ html:not(.phonebody) #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;grid-template-rows:auto auto;align-content:start;padding:0}
+ html:not(.phonebody) #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch{padding:4px 8px 4px 13px;min-width:0;background:white;top:auto;position:static;transform:none}
+ html:not(.phonebody) #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .searchbar{background:white;border:1px solid var(--line);min-width:0}
+ html:not(.phonebody) #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .lookup{min-width:0}
+ html:not(.phonebody) #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .lookup span{flex-wrap:nowrap;overflow:hidden}
+ html:not(.phonebody) #app.mobile .lookup b,html:not(.phonebody) #app.mobile .lookup small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html:not(.phonebody) #app.mobile .browse>.collection,html:not(.phonebody) #app.mobile .browse>.empty,html:not(.phonebody) #app.mobile .browse>.gtray{grid-column:1/-1;width:100%;max-width:none}
+ html:not(.phonebody) #app.mobile .browse .collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding-inline:14px}
+ html:not(.phonebody) #app.mobile .browse .collection.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html:not(.phonebody) #app.mobile .browse .kfeed .kcard+.kcard{padding:0;border:none}
+ html:not(.phonebody) #app.mobile .browse .kfeed .cardphoto,html:not(.phonebody) #app.mobile .browse .collection .cardphoto{aspect-ratio:auto;height:clamp(105px,34dvh,190px)}
+ html:not(.phonebody) #app.mobile .kcard .kline b{font-size:16px}
+ html:not(.phonebody) #app.mobile .kcard .kline span{font-size:14px}
+ html:not(.phonebody) #app.mobile .browse .featurecard .cardphoto{height:clamp(173px,56dvh,234px)}
+ html:not(.phonebody) #app.mobile .browse .featurecard .cardname{font-size:20px}
+ html:not(.phonebody) #app.mobile .kmust,html:not(.phonebody) #app.mobile .musthead,html:not(.phonebody) #app.mobile .toolbar>b small{display:none}
+ html:not(.phonebody) #app.mobile .trustbar{background:#fff;margin:0;padding:0 12px}
+ html:not(.phonebody) #app.mobile .toolbar .ic{width:16px}
+ html:not(.phonebody) #app.mobile .toolbar button{font-size:13px}
+ html:not(.phonebody) #app.mobile .detail-content :is(.intro,.mtitle) h1{font-size:22px;margin:4px 0}
+ html:not(.phonebody) #app.mobile:is(.J,.K,.L,.M) .detail-content{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:start}
+ html:not(.phonebody) #app.mobile:is(.J,.K,.L,.M) .detail-content>.mast{grid-area:1/1/2/-1}
+ html:not(.phonebody) #app.mobile:is(.J,.K,.L,.M) .detail-content>:is(.hero,.kmosaic,.mhero){grid-area:2/1;min-height:0;height:clamp(160px,58dvh,281px);margin:0 0 0 12px;border-radius:8px}
+ html:not(.phonebody) #app.mobile:is(.J,.K,.L,.M) .detail-content>:is(.intro,.mtitle){grid-column:2;padding:7px 15px}
+ html:not(.phonebody) #app.mobile:is(.J,.K,.L,.M) .detail-content .mhero .hero{height:100%;border-radius:8px}
+ html:not(.phonebody) #app.mobile:is(.J,.K,.L,.M) .detail-content>.roomstrip,html:not(.phonebody) #app.mobile:is(.J,.K,.L,.M) .detail-content>.roomstrip+.intro{grid-column:1/-1}
+ html:not(.phonebody) #app.mobile .visitbar{margin:6px 0}
+ html:not(.phonebody) #app.mobile .visitlink{min-height:54px}
+ html:not(.phonebody) #app.mobile .intro .facts{margin-block:8px}
+ html:not(.phonebody) #app.mobile .arealine{margin-bottom:6px}
+ html:not(.phonebody) #app.mobile .lwrap .kmaptop,html:not(.phonebody) #app.mobile .kmapview .kmaptop{left:10px;right:52%;top:6px}
+ html:not(.phonebody) #app.mobile .lwrap .mapcanvas.kmap,html:not(.phonebody) #app.mobile .kmapview .mapcanvas.kmap{width:50%;height:100%;min-height:0;inset:0 auto 0 0}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet{width:50%;height:100%;border-radius:0;left:auto;right:0}
+ html:not(.phonebody) #app.mobile .lwrap.at2 .kmaptop{visibility:visible}
+ html:not(.phonebody) #app.mobile .lsheet>.grab{min-height:32px;height:32px;padding:0 12px;pointer-events:none}
+ html:not(.phonebody) #app.mobile .lsheet>.grab small,html:not(.phonebody) #app.mobile .lsheet>.grab .grip,html:not(.phonebody) #app.mobile .lsheet .lbody .toolbar>span{display:none}
+ html:not(.phonebody) #app.mobile .lsheet .lbody{visibility:visible;padding-inline:10px;overflow:auto}
+ html:not(.phonebody) #app.mobile .lsheet .lbody .toolbar{justify-content:flex-end;margin-top:0;min-height:38px}
+ html:not(.phonebody) #app.mobile .lsheet>.grab b{font-size:13px}
+ html:not(.phonebody) #app.mobile .lwrap .lpicked{display:none}
+ html:not(.phonebody) #app.mobile .ltiles .cardphoto{aspect-ratio:1.46}
+ html:not(.phonebody) #app.mobile .ltiles .onphoto:not(:has(.badgeline)){display:none}
+ html:not(.phonebody) #app.mobile .kmapview .mapcards{left:50%;top:4px;bottom:4px;align-items:center}
+ html:not(.phonebody) #app.mobile .mapcards .mapcard{flex-basis:90%}
+ html:not(.phonebody) #app.mobile .mcopen>.image{height:clamp(65px,25dvh,126px)}
+ html:not(.phonebody) #app.mobile .kmapview .floatpill{bottom:10px;left:0;width:50%}
+ html:not(.phonebody) #app.mobile .lwrap .mapcanvas .zoom,html:not(.phonebody) #app.mobile .kmapview .mapcanvas .zoom{top:auto!important;bottom:12px!important;right:10px!important}
+ html:not(.phonebody) #app.mobile .mbrowse{display:grid;grid-template-columns:42% 58%;align-items:start}
+ html:not(.phonebody) #app.mobile .mbrowse>.mtop{grid-column:1/-1}
+ html:not(.phonebody) #app.mobile .mbrowse .mhead{position:sticky;top:50px;height:calc(100dvh - 135px)}
+ html:not(.phonebody) #app.mobile .mhead .mmapin{height:100%!important}
+ html:not(.phonebody) #app.mobile .mbrowse .mspace{display:none}
+ html:not(.phonebody) #app.mobile .mbrowse .mphoto .cardphoto{aspect-ratio:2.4}
+ html:not(.phonebody) #app.mobile .mbrowse .mname{font-size:19px}
+ html:not(.phonebody) #app.mobile .mbrowse .mband{padding-block:10px}
+ html:not(.phonebody) #app.mobile .mbrowse .mmeta{flex-wrap:wrap}
 }
 .wide .pcTop{height:68px}
 .wide .pcTop .brand{height:36px;width:90px}
@@ -2124,62 +2127,62 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
 .mband .mmeta{justify-content:flex-start}
 .mobile .mcard .mmeta{font-size:13px}
 .app .mfoot{padding-top:8px;margin-top:7px}
-#app.mobile.L.screen-browse .paper>.browse{height:100%!important;min-height:0;display:block;overflow:hidden}
-#app.mobile .searchbar.pill .iconbtn{height:44px;min-height:44px}
-#app.mobile .searchbar.pill sup{top:0}
-#app.mobile .browse .shieldbtn .brand.shieldmark{width:22px;height:25px}
-#app.mobile .lwrap.at1 .mapcanvas{height:calc(34% - 59px);top:59px;min-height:0}
-#app.mobile .lwrap.at1 .mapcanvas .zoom{top:6px!important;bottom:auto!important}
+:is(#app,.frame>.app).mobile.L.screen-browse .paper>.browse{height:100%!important;min-height:0;display:block;overflow:hidden}
+:is(#app,.frame>.app).mobile .searchbar.pill .iconbtn{height:44px;min-height:44px}
+:is(#app,.frame>.app).mobile .searchbar.pill sup{top:0}
+:is(#app,.frame>.app).mobile .browse .shieldbtn .brand.shieldmark{width:22px;height:25px}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas{height:calc(34% - 59px);top:59px;min-height:0}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas .zoom{top:6px!important;bottom:auto!important}
 .mobile .lwrap .mapcanvas .zoom .iconbtn{width:36px;height:38px;min-height:38px;flex-basis:38px}
 .mobile .lwrap.at1 .kmaptop{top:5px}
-#app.mobile .lwrap.at1 .mapcanvas>.areabtn{top:auto;bottom:5px}
-#app.mobile .lwrap.at1 .mapcanvas .pin{margin:0}
-#app.mobile .lwrap.at1 .mapcanvas .maplabel{display:none}
-#app.mobile .lwrap.at1 .mapcanvas .pin b{font-size:12px}
-#app.mobile .lwrap.at1 .lsheet{box-shadow:0 -2px 12px #0a2a2f1c}
-#app.mobile .lwrap.at1 .mapcanvas{overflow:visible}
-#app.mobile .lwrap.at1 .mapcanvas .mapart{overflow:visible}
-#app.mobile .detail-content>.intro h1{margin-bottom:6px}
-#app.mobile .detail-content .facts{margin:14px 0}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas>.areabtn{top:auto;bottom:5px}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas .pin{margin:0}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas .maplabel{display:none}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas .pin b{font-size:12px}
+:is(#app,.frame>.app).mobile .lwrap.at1 .lsheet{box-shadow:0 -2px 12px #0a2a2f1c}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas{overflow:visible}
+:is(#app,.frame>.app).mobile .lwrap.at1 .mapcanvas .mapart{overflow:visible}
+:is(#app,.frame>.app).mobile .detail-content>.intro h1{margin-bottom:6px}
+:is(#app,.frame>.app).mobile .detail-content .facts{margin:14px 0}
 .mobile .intro .arealine{margin-top:0}
 .wide .pcFind{max-height:56px}
 .app.wide .pcTop{min-height:72px}
 .wide .pcFind button{min-height:48px}
 .wide .pcFind .where{padding-block:4px}
 .wide .pricebox.strip .pricegraph{align-self:center}
-#app .hitgroup .hitarea{background:transparent;box-shadow:none;border:0;text-indent:-999px;margin:0}
-#app .hitgroup .hitarea:focus-visible{outline:3px solid #cc7713;outline-offset:-3px}
-#app .hitgroup .hitarea{min-height:0}
-#app .hitgroup .hitarea:hover{background:#06554c05}
-#app.mobile .tile .cardtext .status{min-height:31px}
-#app .ltiles .ltile .cardphoto{position:relative}
+:is(#app,.frame>.app) .hitgroup .hitarea{background:transparent;box-shadow:none;border:0;text-indent:-999px;margin:0}
+:is(#app,.frame>.app) .hitgroup .hitarea:focus-visible{outline:3px solid #cc7713;outline-offset:-3px}
+:is(#app,.frame>.app) .hitgroup .hitarea{min-height:0}
+:is(#app,.frame>.app) .hitgroup .hitarea:hover{background:#06554c05}
+:is(#app,.frame>.app).mobile .tile .cardtext .status{min-height:31px}
+:is(#app,.frame>.app) .ltiles .ltile .cardphoto{position:relative}
 @media(min-width:515px) and (max-height:560px) and (orientation:landscape){
- #app.mobile .lwrap.at1 .mapcanvas{top:0;height:100%}
- #app.mobile .lwrap.at1 .mapcanvas .zoom{top:auto!important;bottom:16px!important;right:10px!important}
- #app.mobile .lwrap .lsheet .lbody .ltiles .cardphoto{height:clamp(78px,25dvh,126px);aspect-ratio:auto}
- #app.mobile .lwrap .lsheet .lbody .ltiles .ltext{padding-top:3px}
- #app.mobile .lwrap .lsheet .lbody .ltiles .ltext small{font-size:11px}
- #app.mobile .lwrap .lsheet .lbody .ltiles .ltext b{font-size:14px}
- #app.mobile .lwrap .lsheet .lbody .ltiles .ltext span{font-size:13px}
- #app.mobile .lwrap .lsheet .lbody .toolbar{justify-content:flex-end;padding:0;min-height:42px}
- #app.mobile .lwrap .lsheet .grab{height:0;min-height:0;z-index:2}
- #app.mobile .lwrap .lsheet .grab b{position:absolute;top:14px;left:12px}
- #app.mobile .lwrap.at0 .lsheet,#app.mobile .lwrap.at0 .lbody{height:100%;visibility:visible}
- #app.mobile.J .browse .collection.findlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
- #app.mobile.J .browse .collection.findlist .findrow{padding-top:8px}
- #app.mobile .browse .collection.tiles .cardphoto{width:100%}
- #app.mobile .detail-content .facts{margin-block:8px}
- #app.mobile.M .detail-content>.mhero{grid-row:2/4}
- #app.mobile.M .detail-content>.quickvisit{grid-area:3/2}
- #app.mobile.M .detail-content>.roomstrip{grid-row:4}
- #app.mobile .browse header.mtop .searchbar{margin:0}
- #app.mobile .browse .collection .trustcard .cardtext{margin-block:4px}
- #app.mobile .browse .collection .trustcard{display:flex;flex-direction:column}
- #app.mobile .browse .collection .trustcard .bottomline{order:1;padding-block:2px}
- #app.mobile .browse .collection .trustcard .proof{order:2}
- #app.mobile .browse .collection .trustcard .cardphoto{flex-shrink:0}
- #app.mobile .browse .collection .trustcard .cardcost{display:flex;align-items:center;gap:10px}
- #app.mobile .browse .collection .trustcard .cardcost small{font-size:11px}
+ html:not(.phonebody) #app.mobile .lwrap.at1 .mapcanvas{top:0;height:100%}
+ html:not(.phonebody) #app.mobile .lwrap.at1 .mapcanvas .zoom{top:auto!important;bottom:16px!important;right:10px!important}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .lbody .ltiles .cardphoto{height:clamp(78px,25dvh,126px);aspect-ratio:auto}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .lbody .ltiles .ltext{padding-top:3px}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .lbody .ltiles .ltext small{font-size:11px}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .lbody .ltiles .ltext b{font-size:14px}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .lbody .ltiles .ltext span{font-size:13px}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .lbody .toolbar{justify-content:flex-end;padding:0;min-height:42px}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .grab{height:0;min-height:0;z-index:2}
+ html:not(.phonebody) #app.mobile .lwrap .lsheet .grab b{position:absolute;top:14px;left:12px}
+ html:not(.phonebody) #app.mobile .lwrap.at0 .lsheet,html:not(.phonebody) #app.mobile .lwrap.at0 .lbody{height:100%;visibility:visible}
+ html:not(.phonebody) #app.mobile.J .browse .collection.findlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ html:not(.phonebody) #app.mobile.J .browse .collection.findlist .findrow{padding-top:8px}
+ html:not(.phonebody) #app.mobile .browse .collection.tiles .cardphoto{width:100%}
+ html:not(.phonebody) #app.mobile .detail-content .facts{margin-block:8px}
+ html:not(.phonebody) #app.mobile.M .detail-content>.mhero{grid-row:2/4}
+ html:not(.phonebody) #app.mobile.M .detail-content>.quickvisit{grid-area:3/2}
+ html:not(.phonebody) #app.mobile.M .detail-content>.roomstrip{grid-row:4}
+ html:not(.phonebody) #app.mobile .browse header.mtop .searchbar{margin:0}
+ html:not(.phonebody) #app.mobile .browse .collection .trustcard .cardtext{margin-block:4px}
+ html:not(.phonebody) #app.mobile .browse .collection .trustcard{display:flex;flex-direction:column}
+ html:not(.phonebody) #app.mobile .browse .collection .trustcard .bottomline{order:1;padding-block:2px}
+ html:not(.phonebody) #app.mobile .browse .collection .trustcard .proof{order:2}
+ html:not(.phonebody) #app.mobile .browse .collection .trustcard .cardphoto{flex-shrink:0}
+ html:not(.phonebody) #app.mobile .browse .collection .trustcard .cardcost{display:flex;align-items:center;gap:10px}
+ html:not(.phonebody) #app.mobile .browse .collection .trustcard .cardcost small{font-size:11px}
 }
 
 
@@ -2219,32 +2222,33 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
 @media(max-height:560px) and (orientation:landscape){
  #bar .cmpbar>.switches{flex:1;order:0;width:auto}
  #bar .cmpbar .badgepick,#bar .cmpbar .notes,#bar .cmpbar .cmptitle{display:none}
- .app.mobile .kmapview .floatpill{width:auto;left:12px;bottom:22px}
- #app.mobile .kmapview .mapcards .mcopen>.image{height:clamp(65px,25dvh,125px)}
- #app.mobile .kmapview .mapcards .mctext{padding:6px 9px}
- #app.mobile .kmapview .mapcards .mctext small{line-height:1.2}
+ html:not(.phonebody) .app.mobile:not(.frame>.app) .kmapview .floatpill{width:auto;left:12px;bottom:22px}
+ html:not(.phonebody) #app.mobile .kmapview .mapcards .mcopen>.image{height:clamp(65px,25dvh,125px)}
+ html:not(.phonebody) #app.mobile .kmapview .mapcards .mctext{padding:6px 9px}
+ html:not(.phonebody) #app.mobile .kmapview .mapcards .mctext small{line-height:1.2}
 }
 @media(orientation:portrait) and (max-width:740px){
  #app.mobile .kmapview .mapcards{padding:6px 12px}
  #app.mobile .kmapview .mapcard{flex:0 0 87%}
  #app.mobile .kmapview .mcopen>.image{height:108px}
 }
-#app.mobile .kmapview .floatpill{right:auto;width:auto;left:14px;bottom:auto;top:77px}
-#app.mobile .kmapview .floatpill .pill{min-height:42px}
-#app.mobile .kmapview>.mapcanvas{bottom:160px;height:auto;overflow:visible}
-#app.mobile .kmapview>.mapcanvas .mapart{overflow:visible}
-#app.mobile .kmapview>.mapcanvas>small{bottom:auto;top:4px}
-#app.mobile .kmapview .mapcards{width:100%}
+:is(#app,.frame>.app).mobile .kmapview .floatpill{right:auto;width:auto;left:14px;bottom:auto;top:77px}
+:is(#app,.frame>.app).mobile .kmapview .floatpill .pill{min-height:42px}
+:is(#app,.frame>.app).mobile .kmapview>.mapcanvas{bottom:160px;height:auto;overflow:visible}
+:is(#app,.frame>.app).mobile .kmapview>.mapcanvas .mapart{overflow:visible}
+:is(#app,.frame>.app).mobile .kmapview>.mapcanvas>small{bottom:auto;top:4px}
+:is(#app,.frame>.app).mobile .kmapview .mapcards{width:100%}
 @media(max-height:560px) and (orientation:landscape){
- #app.mobile .kmapview>.mapcanvas{bottom:0}
- #app.mobile .kmapview .floatpill{top:auto;bottom:18px}
- #app.mobile .kmapview .mapcards{width:50%}
+ html:not(.phonebody) #app.mobile .kmapview>.mapcanvas{bottom:0}
+ html:not(.phonebody) #app.mobile .kmapview .floatpill{top:auto;bottom:18px}
+ html:not(.phonebody) #app.mobile .kmapview .mapcards{width:50%}
 }
 .app.mobile.L .ltiles .onphoto .badgeline{max-width:calc(100cqw / 2 - 71px);gap:3px}
 .app.mobile.L .ltile .bmini{flex-shrink:0}
 .app.mobile .kmapview .mcopen .onphoto{max-width:calc(100% - 57px)}
-.app.mobile .kmapview .mapcard .mctext .kline{flex-wrap:wrap}
-/* Separate ways to choose a home */
+.app.mobile .kmapview .mapcard .mctext .kline{flex-wrap:wrap}/* Separate ways to choose a home */
+
+
 .glancephoto,.filmstage{position:relative}
 .glance{position:absolute;left:11px;top:11px;color:#fff;background:#09262cce;border:1px solid #ffffff4f;display:flex;align-items:center;gap:6px;min-height:38px;border-radius:30px;padding:0 13px;font-size:13px;font-weight:600;z-index:2}
 .glance .ic{width:16px}
@@ -2317,12 +2321,12 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
  .mobile .lsheet>.switchrail button{padding-inline:8px}
 }
 @media(max-height:560px) and (orientation:landscape){
- #app.mobile .switchrail.splitmode{display:none}
- #app.mobile .featurecard .cardphoto{height:315px}
- #app.mobile .featurecard .hook{margin:2px 0 5px}
- #app.mobile .criteria>strong{display:none}
- #app.mobile .criteria{padding-top:0}
- #app.mobile .towns{padding-block:2px}
+ html:not(.phonebody) #app.mobile .switchrail.splitmode{display:none}
+ html:not(.phonebody) #app.mobile .featurecard .cardphoto{height:315px}
+ html:not(.phonebody) #app.mobile .featurecard .hook{margin:2px 0 5px}
+ html:not(.phonebody) #app.mobile .criteria>strong{display:none}
+ html:not(.phonebody) #app.mobile .criteria{padding-top:0}
+ html:not(.phonebody) #app.mobile .towns{padding-block:2px}
 }
 
 .peekphotos button{position:relative}
@@ -2345,14 +2349,14 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
 .shortslot:empty{display:none}
 .comparetools{flex:none;display:flex;align-items:center;flex-direction:column}
 @media(max-height:560px) and (orientation:landscape){
- #app.mobile .browse>:is(.criteria,.splittools,.roommenu,.shortslot){grid-column:1/-1;min-width:0}
- #app.mobile .browse>.criteria{grid-row:2}
- #app.mobile .browse>.trustbar{grid-row:1;grid-column:2}
- #app.mobile .browse>.criteria .tripchips{margin:0}
- #app.mobile .browse>.splittools{margin-block:0;padding-block:2px}
- #app.mobile .browse .featurecard .cardphoto{height:300px}
- #app.mobile .browse .featurecard .caption{padding-bottom:14px}
- #app.mobile .browse .featurecard .hook{max-width:100%}
+ html:not(.phonebody) #app.mobile .browse>:is(.criteria,.splittools,.roommenu,.shortslot){grid-column:1/-1;min-width:0}
+ html:not(.phonebody) #app.mobile .browse>.criteria{grid-row:2}
+ html:not(.phonebody) #app.mobile .browse>.trustbar{grid-row:1;grid-column:2}
+ html:not(.phonebody) #app.mobile .browse>.criteria .tripchips{margin:0}
+ html:not(.phonebody) #app.mobile .browse>.splittools{margin-block:0;padding-block:2px}
+ html:not(.phonebody) #app.mobile .browse .featurecard .cardphoto{height:300px}
+ html:not(.phonebody) #app.mobile .browse .featurecard .caption{padding-bottom:14px}
+ html:not(.phonebody) #app.mobile .browse .featurecard .hook{max-width:100%}
 }
 
 .app .tableresult.hitgroup{display:grid;align-items:center}
@@ -2381,18 +2385,18 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
  .compactboard .promptline{font-size:12px;min-height:32px;margin-bottom:6px}
 }
 @media(max-height:560px) and (orientation:landscape){
- #app.mobile .browse .kfeed .kcard{min-width:0}
- #app.mobile .browse .kfeed .kcard .filmstage{min-width:0}
- #app.mobile .browse .kfeed .kcard .ktext{max-width:100%}
- #app.mobile .browse .kfeed .kcard .ktext small{white-space:normal}
+ html:not(.phonebody) #app.mobile .browse .kfeed .kcard{min-width:0}
+ html:not(.phonebody) #app.mobile .browse .kfeed .kcard .filmstage{min-width:0}
+ html:not(.phonebody) #app.mobile .browse .kfeed .kcard .ktext{max-width:100%}
+ html:not(.phonebody) #app.mobile .browse .kfeed .kcard .ktext small{white-space:normal}
 }
 
 @media(max-height:560px) and (orientation:landscape){
- #app.mobile.J .browse .collection.findlist{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #app.mobile.J .findrow{min-width:0}
+ html:not(.phonebody) #app.mobile.J .browse .collection.findlist{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:not(.phonebody) #app.mobile.J .findrow{min-width:0}
 }
 @media(max-width:660px) and (max-height:560px) and (orientation:landscape){
- #app.mobile.J .browse .collection.findlist{grid-template-columns:1fr!important}
+ html:not(.phonebody) #app.mobile.J .browse .collection.findlist{grid-template-columns:1fr!important}
 }
 
 #bar .cmpbar .switches .segment button{width:auto;min-width:0;flex:none}
@@ -2406,6 +2410,11 @@ html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
 @media(min-width:366px) and (max-width:600px){
  .compactboard .promptline{min-height:29px;margin-bottom:5px}
 }
+
+/* The simulated phone and the board previews follow the portrait phone rules */
+:is(html.phonebody #app,.frame>.app).mobile .kmapview .mapcards{padding:6px 12px}
+:is(html.phonebody #app,.frame>.app).mobile .kmapview .mapcard{flex:0 0 87%}
+:is(html.phonebody #app,.frame>.app).mobile .kmapview .mcopen>.image{height:108px}
 </style>
 </head>
 <body>
@@ -5596,7 +5605,7 @@ function render(y=0,keepFocus=false){
   if(!keepFocus&&document.activeElement!==document.body)sc.focus({preventScroll:true})
  }
 }
-const sizer=new ResizeObserver(entries=>{for(const {target,contentRect} of entries)target.firstElementChild.style.transform=`scale(${contentRect.width/(target.firstElementChild.classList.contains("wide")?1280:390)})`;cancelAnimationFrame(tintWait);tintWait=requestAnimationFrame(previewTint)})
+const sizer=new ResizeObserver(entries=>{for(const {target,contentRect} of entries)target.firstElementChild.style.transform=`scale(${contentRect.width/(target.firstElementChild.classList.contains("wide")?1280:(phoneKind==="galaxy"?360:393))})`;cancelAnimationFrame(tintWait);tintWait=requestAnimationFrame(previewTint)})
 let tintWait=0
 function remember(){
  const y=page==='board'||page==='plan'?window.scrollY:scrollView()?.scrollTop||0

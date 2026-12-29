@@ -637,3 +637,15 @@ The photos and source material are for private internal review. Prices, availabi
 
 Tested in offline Chrome with emulated mobile sizes, landscape rotation, desktop layouts and the device previews. Physical iOS Safari and Android hardware were not tested. The prior HTML is saved in the Booking workspace as `GuestGuard-Massachusetts.before-mobile-priority.html`.
 
+
+## Phone previews on the board match the open phone again
+The board's phone previews had drifted from the open designs in three ways.
+- The previews were drawn at 390 by 844 for both phones. The open iPhone is 393 by 852 and the open Galaxy is 360 by 780, so on the Galaxy every preview was 30 px too wide and photos, sheets and Chrome's address bar sat in the wrong places. Previews now use the size of the phone picked in the Phone switch.
+- The mobile changes listed under "Mobile booking paths and company review" added 161 rules that styled only the open phone (`#app.mobile`). The board previews missed them, for example the 14 px space around the facts row on property pages. The 29 general rules now cover the previews too (`:is(#app,.frame>.app)`). The rules for short and landscape screens now apply only on a real phone (`html:not(.phonebody)`), so the laptop phone and the board stay the same size whatever the window height. The three portrait phone rules now also apply to the laptop phone and the previews.
+- The board's caption styles (`.study p`) also styled paragraphs inside the previews. On the compact board they hid every paragraph inside the phones, such as the neighbourhood line under each home's name. They now style only the caption under each preview (`.study>p`).
+
+The open phone also hides the laptop's scrollbar, which had narrowed its content by 10 px. Phones use overlay scrollbars.
+
+Checked all nine designs on the search and property boards, on the iPhone and the Galaxy, at a full laptop height: the previews match the open designs within 2 px, apart from up to 8 px where I's header shrinks on scroll and where text wraps at the bottom of the screen. In a shorter window H and I's search sheets differ because they size to the open phone's height. No script errors.
+
+The page before this change is `GuestGuard-Massachusetts.before-previewfix.html`.
