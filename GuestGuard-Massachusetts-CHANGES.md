@@ -649,3 +649,38 @@ The open phone also hides the laptop's scrollbar, which had narrowed its content
 Checked all nine designs on the search and property boards, on the iPhone and the Galaxy, at a full laptop height: the previews match the open designs within 2 px, apart from up to 8 px where I's header shrinks on scroll and where text wraps at the bottom of the screen. In a shorter window H and I's search sheets differ because they size to the open phone's height. No script errors.
 
 The page before this change is `GuestGuard-Massachusetts.before-previewfix.html`.
+
+
+## Badge filters and a shorter inspection row
+
+- Guests can filter by All-Star, Universal Access, Pet Friendly, Solo Traveler and Amenity Expert. A stay must have every selected badge. The count beside each badge shows how many homes would qualify with that badge added. All search results already have basic certification.
+- The Badges button replaces the price shortcut in the mobile results toolbar. A badge on a result card still opens its explanation. Guests can filter from that explanation too. Clearing badges keeps the trip dates, price limit and other preferences.
+- Filters now groups price under Trip total. The slider opens on demand. The host’s information about baby equipment, parking, entrances, transit and workspaces is separate from the inspection badges. Desktop results use the same filters. C and F also have a badge list in the sidebar.
+- B puts the full price beside the name, followed by location, length of stay and capacity. Badges, the inspection date and the report link share one row. The badge and report actions stay separate. On the 393 by 852 iPhone preview, Porter Square Barn’s inspection row went from 111 to 56 pixels. Its photo kept its height. The next card starts 197 pixels earlier.
+- The board uses the same badge controls as the open page, including the line spacing on the map card. The map height for I now uses the phone’s available space in both views.
+
+Checked the phone and desktop filters in offline Chrome. Compared the search and property previews for all nine designs with the open iPhone and Galaxy views. Checked B with all five artwork styles, including a home with five badges at 320 pixels wide. The previous file is `GuestGuard-Massachusetts.before-badgefilters.html`.
+
+
+
+## Phone layouts and checkout across A to I
+
+All stays in search are certified. Show only additional badges the property earned. A home with no extra badges gets no substitute label, checkmark, shield or photo overlay. In F the inspection date always uses the same type and color. B keeps the report and date on a single line when the home has no badges. G and H leave the photo clear. The report remains available from every property and checkout. Unresolved issues and missing reports still block booking.
+
+D moves the fee note above the room grid in portrait. F puts the price next to Compare and aligns inspection dates with badges where space allows. The phone property pages bring capacity, the inspection report, editable dates and cancellation terms together. The full report holds the inspection history and scope. The host, source, additional booking options and map are lower on the page. The map loads only when guests reach the bottom.
+
+At 360 by 740, Cambridge Garden Apartment's property pages measured 1,102 to 1,362 pixels before the map appeared, down from 2,119 to 2,516. All nine checkout pages fit in the available 625 pixels, including refund terms. Short screens use one editable date range. Taller screens show check-in and checkout weekdays. In landscape and on desktop the stay and price details sit side by side.
+
+Checked in offline Chrome with touch emulation, including rotation, iPhone and Galaxy preview frames, all nine desktop layouts and all five badge styles in F. The booking and inspection data are simulated. The prior page is GuestGuard-Massachusetts.before-phoneflow.html in the Booking workspace.
+
+I keeps the map and short description in search. Other rentals near this home appears below the property map at the bottom of the page. It shows up to three other matching rentals, using the approximate map positions.
+
+## Review controls back on the top bar, D room filter removed
+
+The Views menu is gone. Every review control is on the top bar again: design letters, Guest, Host and Inspector, Mobile and Desktop, iPhone and Galaxy, Choose a stay and Property, Compare, the Badges menu, Platform plan and Design notes. The board also shows Larger previews there. The bar wraps onto a second row at laptop widths and a third below 900 pixels, and no control is hidden at any width.
+
+D (Room tour) no longer has the All photos, Bedroom, Kitchen and Living chips above the results, on mobile or desktop. That filter came in with "Mobile booking paths and company review" and was not requested. Every home shows again. The D row in that section's test table no longer applies.
+
+A skipped page transition in I left an unhandled browser error. The transition now catches it.
+
+Checked in a local preview after ChatGPT's changes: every visible button in all nine designs, on search and property pages, on mobile and desktop, plus the sheets they open. Also host and inspector screens in F to I, Compare with three panes and linked searches, a 900 by 500 landscape window and the bar at 860, 1280 widths. No errors remained. The page before this change is `GuestGuard-Massachusetts.before-topbar.html`.
