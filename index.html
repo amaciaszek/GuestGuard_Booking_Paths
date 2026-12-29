@@ -7,13 +7,11 @@
 <title>GuestGuard · Boston design review</title>
 <!--
   GUESTGUARD / BOOKING DESIGN REVIEW
-  One offline document. Private three-person review. Real listing photos. Sample transactions and reports.
-  Start at #board/home or #board/browse. Try #A/home/0 or #F/browse.
-  Each letter has dedicated browse and property functions in the section SIX DIRECTIONS.
-  The comparison and full pages use the same functions. Shared flows follow the designs.
-  Both the left-hand choice of direction and the trip are independent.
-  All layout, notes, UX decisions and interaction code precede the large assets.
-  Search for END OF INTERFACE CODE to skip the embedded images and geography.
+  One offline file: style, design notes template, interface script, then embedded assets.
+  AGENT-HANDOFF.md next to this file explains the structure and the rules for editing it.
+  Routes: #board/browse/0, #board/home/0, #K/browse/0, #K/home/6, #plan, #compare/K,M/browse/6. Add /desktop for desktop.
+  Route letters are the internal keys A C D E F J K L M. People see them as A to I (see `shown`).
+  Search for END OF INTERFACE CODE to skip the embedded images, fonts and map geography.
 -->
 <style>
 /* COMPARISON BOARD */
@@ -1564,7 +1562,7 @@ body.comparing{background:#e3eae8}
 .pricebox.strip .pricegraph{margin:0}
 .pricebox.strip .hist{height:46px}
 .indexlist .pricebox.strip{grid-template-columns:1fr;row-gap:10px;padding:12px 0 14px;margin-bottom:12px}
-.widegrid>.pricebox.strip{margin-top:-6px}
+.widegrid>.pricebox.strip{margin-top:0}
 .kdtools .pricebox.strip{margin:4px 0 0;padding-bottom:4px;border-bottom:0}
 .trustBrowse:has(.pricebox){background:linear-gradient(#0b3238 0 334px,#f4f8f7 334px)}
 .trustBrowse .pricebox.strip{color:#fff;--bar:#3f6669;--on:var(--aqua);--knob:#0b3238;border-color:#2f5a5d;margin-bottom:28px}
@@ -1811,6 +1809,603 @@ html[data-badge="chips"] .tripchips .tripseal{display:none}
 .tripfit li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px}
 .tripfit li .ic{width:18px;height:18px;color:#0b6b56}.tripfit li.none .ic{color:var(--muted)}
 .tripfit li small{color:var(--muted);font-size:12.5px}
+.pricebox.strip{align-items:start}
+.badgerow li{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:10px 6px}
+.badgerow .bart{display:block;width:40px;height:40px;border-radius:50%;background-size:contain;background-position:center;background-repeat:no-repeat}
+html:not([data-badge="current"]) .badgerow .bart{border-radius:0}
+.badgerow li:not(.on) .bart,.badgerow li:not(.on) .chipicon{filter:grayscale(1);opacity:.45}
+.badgerow .chipicon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e9f6f6;border:1px solid #c6e7e6}.badgerow .chipicon svg{width:22px;height:22px;color:#067c7b}
+.badgeitem summary .bart{display:block;width:40px;height:40px;margin-bottom:6px;border-radius:50%;background-size:contain;background-position:center;background-repeat:no-repeat}
+html:not([data-badge="current"]) .badgeitem summary .bart{border-radius:0}
+.badgeitem summary .chipicon{display:grid;place-items:center;width:40px;height:40px;margin-bottom:6px;border-radius:50%;background:#e9f6f6;border:1px solid #c6e7e6}.badgeitem summary .chipicon svg{width:22px;height:22px;color:#067c7b}
+.badgeitem:not(.on) summary .bart,.badgeitem:not(.on) summary .chipicon{filter:grayscale(1);opacity:.45}
+.timeline p .badgeline,.jhead b .badgeline,.mresult b .badgeline,.recordrow .badgeline{vertical-align:middle}
+
+
+/* Booking review, one toolbar with the secondary controls in Views */
+#bar{z-index:120;overflow:visible}
+.reviewline,.reviewline .fastviews,.boardopts,.optrow,.moretools summary{display:flex;align-items:center;gap:12px}
+.reviewline{max-width:1740px;padding:5px 1.8vw;margin:auto;font-size:13px;position:relative;justify-content:space-between}
+.reviewline>*{flex:none}
+.reviewline .fastviews{margin-left:auto;gap:10px}
+.reviewline .segment{padding:3px}
+.reviewline .segment button,.reviewline .outline{font-size:13px;min-height:36px;padding-inline:11px}
+.reviewline .inline{font-size:13px;white-space:nowrap}
+.reviewline .letters{flex-shrink:1}
+.reviewline .dirlabel{display:none}
+.modemenu{display:none;flex:1;min-width:0}
+#bar #mode{height:36px;background:#f0f5f4;border:1px solid transparent;border-radius:8px;color:#0b3539;width:100%;max-width:none;padding:0 7px;font-weight:650;font-size:14px}
+.reviewline .identity>span:nth-child(2){padding-left:10px}
+.reviewline .identity{gap:12px}
+.headlinebar{padding:9px 3.2vw}
+.moretools{position:relative}
+.moretools summary{list-style:none;font-size:13px;cursor:pointer;gap:6px;min-height:40px;padding-inline:10px;border-radius:8px;font-weight:650;color:var(--accent)}
+.moretools summary::-webkit-details-marker{display:none}
+.moretools summary:hover,.moretools[open] summary{background:#e2f1ef}
+.moretools summary .ic{height:17px;width:17px}
+.controlpanel{position:absolute;right:0;top:calc(100% + 6px);width:min(365px,96vw);max-height:calc(100dvh - 65px);overflow:auto;background:#fff;padding:14px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #10272b26;display:flex;align-items:stretch;flex-direction:column;gap:9px;z-index:130}
+.controlpanel .segment{display:flex;width:100%;margin:0}
+.controlpanel .segment button{flex:1;min-height:38px}
+.controlpanel .badgepick{display:flex;justify-content:space-between;padding:7px 0}
+.controlpanel .inline{border-top:1px solid var(--line);justify-content:flex-start}
+.controlpanel small{line-height:1.5;font-size:12px}
+.reviewline .fastviews .segment button{white-space:nowrap}
+@media(max-width:1420px){.reviewline .fastviews .phoneseg{display:none}}
+@media(max-width:1240px){.reviewline .fastviews .modes3{display:none}.reviewline .letters button{min-width:28px}}
+@media(max-width:1024px){.reviewline .fastviews .stages,.headlinebar .boardopts>.inline{display:none}}
+@media(max-width:900px){
+ .reviewline .letters,.reviewline .dirlabel,.reviewline .fastviews,.reviewline .identity>span:nth-child(2){display:none}
+ .reviewline .modemenu{display:block}
+ .reviewline{padding:3px 12px;gap:10px}
+ .reviewline .inline{min-height:40px}
+ .reviewline .identity .brand{width:74px;height:32px}
+ .headlinebar .boardopts{gap:6px}
+ .reviewline .segment button{font-size:12px;padding-inline:8px}
+ .reviewline .moretools summary{padding-inline:5px}
+}
+@media(max-width:740px){
+ .reviewline{padding:2px 9px;gap:7px}
+ .reviewline>.inline{gap:6px;font-size:12px}
+ .reviewline>.inline .ic{width:17px}
+ .headlinebar .identity,.headlinebar .boardopts>.cmpbtn,.headlinebar .moretools summary span{display:none}
+ .headlinebar .switches{gap:8px!important;flex:1;justify-content:space-between}
+ .headlinebar .devices button{min-width:34px}
+ .headlinebar .moretools summary{justify-content:center;width:37px}
+ .headlinebar .segment button{font-size:12px;padding:0 7px}
+ .freshintro .boarddesc b{font-size:21px}
+ .freshintro .boarddesc small{font-size:12px}
+ .freshintro{padding:15px 3.2vw 10px;gap:4px}
+ .freshintro>.inline{justify-content:start;min-height:40px;font-size:13px}
+ .reviewline .controlpanel .segment button{padding-inline:5px}
+ .controlpanel .optrow{gap:6px}
+ .controlpanel .devices button{min-width:32px}
+ .controlpanel .optrow .devices{width:96px}
+}
+@media(max-width:365px){
+ .reviewline>.inline>span,.reviewline .moretools summary span{display:none}
+ .reviewline>.inline,.reviewline summary{min-width:37px;justify-content:center}
+ .headlinebar .segment button{padding-inline:4px;font-size:11px}
+ .headlinebar .devices button{min-width:29px}
+ .headlinebar .switches{gap:3px!important}
+}
+@media(min-width:1121px){
+ body:not(.showDesktop) .board.compactboard{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;max-width:1640px}
+ body:not(.showDesktop) .board-intro{max-width:1640px}
+}
+@media(max-width:600px){
+ body:not(.showDesktop) .board.compactboard{gap:18px 13px}
+ .board .study-name{align-items:center}
+ .board .study-name h2{line-height:1.15}
+}
+.hitgroup{display:flex;position:relative;isolation:isolate}
+.hitgroup>.hitarea{position:absolute;inset:0;z-index:1;height:100%;width:100%;border-radius:inherit}
+.hitgroup [role=button]{position:relative;z-index:2}
+[role=button]:focus-visible,summary:focus-visible{outline:3px solid #b65810;outline-offset:2px}
+.unbook{min-height:46px;font-size:14px}
+.nearby .compact+.compact{margin-top:8px}
+.visitbar,.visitlink{display:flex;align-items:center;gap:12px}
+.visitbar{border-block:1px solid var(--line);margin:14px 0}
+.visitlink{min-height:68px;text-align:left;flex:1;justify-content:space-between;font-weight:600}
+.visitlink small{display:block;font-weight:450;color:var(--muted);font-size:13px;margin-top:3px}
+.visitbar>.ic,.visitlink>.ic{color:var(--accent)}
+.evidence{font-size:13px;color:#08665a;display:flex;align-items:center;gap:5px;font-weight:600}
+.evidence .ic{width:16px;height:16px}
+.map-end>.where{border:0;padding:0;margin:0}
+.mobile .map-end>.where{padding-inline:0}
+.mobile .toolbar{gap:6px}
+.mobile .toolbar>div{gap:12px}
+.mobile .toolbar button{min-height:44px}
+.mobile .tripchips .chip{min-height:40px;padding-inline:13px;font-size:13px}
+.mobile .kcard .cardphoto{aspect-ratio:1.40;border-radius:12px}
+.mobile .kfeed{padding-top:2px;gap:20px}
+.kcard .ktext{padding:10px 0 0;gap:4px}
+.kcard .kribbon{margin-top:10px}
+.kcard .kline{gap:6px;align-items:baseline}
+.kcard .kline b{font-size:18px;letter-spacing:-.45px}
+.kcard .kline span{font-size:16px;color:#0a4c48;letter-spacing:-.25px}
+.kcard .ktext small{line-height:1.4}
+.mobile .kcard .kribbon .ribthumb{height:clamp(45px,15cqw,69px);border-radius:8px}
+.mobile .kcard .kribbon{gap:5px}
+.mobile .kcard+.kcard{border-top:1px solid var(--line);padding-top:19px}
+.mobile .kcard .onphoto{left:10px;top:9px}
+.mobile .topsearch .searchbar .iconbtn,.mobile .kmaptop .iconbtn{min-height:42px}
+.mobile .kmust .needchips,.mobile .musthead .needchips{padding-block:6px 2px}
+.mobile .tripchips .chiplabel{display:none}
+.mobile .findrow .findcopy{gap:4px}
+.mobile .findrow .findprice{margin-top:2px}
+.mobile .lsheet>.grab{display:flex;flex-direction:row;padding:14px 16px 3px;gap:12px;align-items:center;justify-content:space-between;height:46px;min-height:46px;position:relative}
+.mobile .lsheet>.grab .grip{position:absolute;left:50%;top:8px;transform:translateX(-50%);margin:0}
+.mobile .lsheet>.grab b{font-size:16px}
+.mobile .lsheet>.grab small{margin:0;font-size:13px}
+.mobile .at1 .lsheet{height:66%}
+.mobile .at0 .lsheet{height:53px}
+.mobile .lsheet .lbody .toolbar{min-height:44px;padding:0}
+.mobile .ltiles .cardphoto{aspect-ratio:1.14}
+.mobile .ltiles .onphoto{max-width:calc(100% - 38px)}
+.mobile .ltiles .onphoto:not(:has(.badgeline)){font-size:10px;white-space:normal}
+.mobile .ltiles .onphoto .badgeline{flex-wrap:wrap}
+.mobile .ltiles .ltext{display:flex;align-items:flex-start;flex-direction:column;gap:3px}
+.mobile .ltiles .ltext b{line-height:1.22}
+.mobile .tile .cardtext{height:auto}
+.mobile .tile .cardcost{margin-top:auto}
+.mobile .mcard .cardphoto{aspect-ratio:1.6}
+.mobile .mlist{gap:22px}
+.mobile .mspace{height:calc(var(--mmax,175px) - 86px)}
+.mobile .mhead{height:86px}
+.mobile .mhero .hero{height:78cqw;max-height:335px}
+.mobile .mcard .mband{padding-block:12px}
+.mobile .mcard .mname{font-size:22px}
+.mobile .kmapview .mapcards .mapcard{isolation:isolate}
+.mobile .kmosaic{height:79cqw;max-height:362px;grid-template-rows:1.65fr 1fr}
+.mobile .lhero{height:64cqw}
+.mobile .mtitle h1{font-size:27px}
+.mobile .quickvisit{padding-top:2px}
+:is(#app,.frame>.app).mobile .dock{min-height:70px;padding-block:9px max(9px,env(safe-area-inset-bottom))}
+:is(#app,.frame>.app).mobile .dock .primary{min-height:48px}
+:is(#app,.frame>.app).mobile .bottomnav{padding-block:4px max(4px,env(safe-area-inset-bottom))}
+.mobile .cardtext .lighttext,.mobile .ktext small{font-size:13.5px}
+.mobile .kcard .badgeLine,.mobile .onphoto .bmini{touch-action:manipulation}
+.mobile .onphoto .bmini::after{content:"";position:absolute;inset:-4px -2px}
+.mobile .onphoto .bmini{position:relative}
+.mobile .detail .mast{min-height:54px}
+.mobile .detail .mast .brand{width:80px;height:34px}
+.mobile .detail .intro h1{letter-spacing:-.7px;line-height:1.1}
+.mobile .jmust .tripfit li{flex-wrap:wrap}
+@container(max-width:365px){
+ .mobile .kcard .kline b{font-size:16px}
+ .mobile .kcard .kline span{font-size:14px}
+ .mobile .toolbar>div{gap:6px}
+ .mobile .toolbar button{gap:3px;font-size:12px}
+ .mobile .ltiles .cardphoto{aspect-ratio:1.3}
+ .mobile .ltiles .ltext b{font-size:13px}
+ .mobile .ltiles .ltext small{font-size:11px}
+ .mobile .ltiles .onphoto:not(:has(.badgeline)){display:none}
+}
+
+
+.reviewline .dirname{display:none}
+.reviewline .devices .ic{width:17px}
+#bar .reviewline .letters{flex-shrink:0}
+#bar .controlpanel .segment{min-width:0}
+#bar .reviewline .controlpanel .inline{display:flex}
+@media(min-width:901px) and (max-width:1100px){#bar .reviewline .fastviews .stages,#bar .fastviews .cmpbtn{display:none}}
+@media(min-width:901px) and (max-width:1370px){#bar .reviewline .fastviews .phoneseg{display:none}}
+@media(min-width:901px) and (max-width:1260px){#bar .reviewline .fastviews .modes3{display:none}}
+@media(min-width:901px) and (max-width:1280px){.reviewline .fastviews .segment button{padding-inline:8px}}
+#app.mobile .hitgroup.opencompact{display:flex}
+#app.mobile .featurecard .caption.hitgroup{position:absolute}
+.hitgroup .bmini{pointer-events:auto}
+.app.mobile.K .cardphoto .arrows{z-index:4}
+.mobile .lwrap.at1 .mapcanvas{height:42%;bottom:auto}
+.mobile .lwrap.at1 .mapcanvas .pin{margin-top:6px}
+.mobile .lwrap.at1 .mapcanvas.kmap .zoom{top:70px!important}
+:is(#app,.frame>.app).mobile.M .mmapin .mapcanvas .zoom{top:9px!important;left:10px!important;right:auto!important}
+:is(#app,.frame>.app).mobile.M .mmapin .zoom button{width:36px;min-height:37px;height:37px;flex-basis:37px}
+:is(#app,.frame>.app).mobile .mapbody .mapcanvas.kmap .zoom,:is(#app,.frame>.app).mobile .mapview .mapcanvas.kmap .zoom{top:10px!important}
+.app.mobile .onphoto .badgeline{max-width:100%}
+.app.mobile .kcard .kline{flex-wrap:wrap}
+.app.mobile .mmapin:not(.strip){min-height:120px}
+.mobile .ltiles .ltext small{color:#4b6664}
+.mobile .ltiles .ltext span{font-weight:660}
+@media(max-height:740px) and (orientation:portrait){
+ #app.mobile .kcard .cardphoto{aspect-ratio:1.64}
+ #app.mobile .lsheet .lbody .tripchips{display:none}
+ #app.mobile .lsheet .lbody .toolbar{margin-top:1px}
+ #app.mobile .kmosaic{height:63cqw}
+ #app.mobile .mcard .cardphoto{aspect-ratio:1.95}
+ #app.mobile .mcard .mband{margin:-12px 0 0;padding-block:8px}
+ #app.mobile .mcard .mname{font-size:18px}
+ #app.mobile .mcard .mmeta{margin-block:4px}
+}
+@media(min-width:515px) and (max-height:560px) and (orientation:landscape){
+ #bar .reviewline{padding-block:0;height:42px}
+ #bar .reviewline .modemenu{max-width:310px}
+ #app.mobile{width:100%;max-width:none!important;height:100%;margin:0;border:0;border-radius:0}
+ #app.mobile .paper{overflow-x:hidden}
+ #app.mobile .bottomnav button{min-height:40px}
+ #app.mobile.screen-browse .browse:not(.mapview,.listview)>header{padding:0 15px}
+ #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;grid-template-rows:auto auto;align-content:start;padding:0}
+ #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch{padding:4px 8px 4px 13px;min-width:0;background:white;top:auto;position:static;transform:none}
+ #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .searchbar{background:white;border:1px solid var(--line);min-width:0}
+ #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .lookup{min-width:0}
+ #app.mobile:is(.A,.C,.D,.E,.J,.K).screen-browse .browse>.topsearch .lookup span{flex-wrap:nowrap;overflow:hidden}
+ #app.mobile .lookup b,#app.mobile .lookup small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #app.mobile .browse>.collection,#app.mobile .browse>.empty,#app.mobile .browse>.gtray{grid-column:1/-1;width:100%;max-width:none}
+ #app.mobile .browse .collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding-inline:14px}
+ #app.mobile .browse .collection.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app.mobile .browse .kfeed .kcard+.kcard{padding:0;border:none}
+ #app.mobile .browse .kfeed .cardphoto,#app.mobile .browse .collection .cardphoto{aspect-ratio:auto;height:clamp(105px,34dvh,190px)}
+ #app.mobile .kcard .kline b{font-size:16px}
+ #app.mobile .kcard .kline span{font-size:14px}
+ #app.mobile .browse .featurecard .cardphoto{height:clamp(173px,56dvh,234px)}
+ #app.mobile .browse .featurecard .cardname{font-size:20px}
+ #app.mobile .kmust,#app.mobile .musthead,#app.mobile .toolbar>b small{display:none}
+ #app.mobile .trustbar{background:#fff;margin:0;padding:0 12px}
+ #app.mobile .toolbar .ic{width:16px}
+ #app.mobile .toolbar button{font-size:13px}
+ #app.mobile .detail-content :is(.intro,.mtitle) h1{font-size:22px;margin:4px 0}
+ #app.mobile:is(.J,.K,.L,.M) .detail-content{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:start}
+ #app.mobile:is(.J,.K,.L,.M) .detail-content>.mast{grid-area:1/1/2/-1}
+ #app.mobile:is(.J,.K,.L,.M) .detail-content>:is(.hero,.kmosaic,.mhero){grid-area:2/1;min-height:0;height:clamp(160px,58dvh,281px);margin:0 0 0 12px;border-radius:8px}
+ #app.mobile:is(.J,.K,.L,.M) .detail-content>:is(.intro,.mtitle){grid-column:2;padding:7px 15px}
+ #app.mobile:is(.J,.K,.L,.M) .detail-content .mhero .hero{height:100%;border-radius:8px}
+ #app.mobile:is(.J,.K,.L,.M) .detail-content>.roomstrip,#app.mobile:is(.J,.K,.L,.M) .detail-content>.roomstrip+.intro{grid-column:1/-1}
+ #app.mobile .visitbar{margin:6px 0}
+ #app.mobile .visitlink{min-height:54px}
+ #app.mobile .intro .facts{margin-block:8px}
+ #app.mobile .arealine{margin-bottom:6px}
+ #app.mobile .lwrap .kmaptop,#app.mobile .kmapview .kmaptop{left:10px;right:52%;top:6px}
+ #app.mobile .lwrap .mapcanvas.kmap,#app.mobile .kmapview .mapcanvas.kmap{width:50%;height:100%;min-height:0;inset:0 auto 0 0}
+ #app.mobile .lwrap .lsheet{width:50%;height:100%;border-radius:0;left:auto;right:0}
+ #app.mobile .lwrap.at2 .kmaptop{visibility:visible}
+ #app.mobile .lsheet>.grab{min-height:32px;height:32px;padding:0 12px;pointer-events:none}
+ #app.mobile .lsheet>.grab small,#app.mobile .lsheet>.grab .grip,#app.mobile .lsheet .lbody .toolbar>span{display:none}
+ #app.mobile .lsheet .lbody{visibility:visible;padding-inline:10px;overflow:auto}
+ #app.mobile .lsheet .lbody .toolbar{justify-content:flex-end;margin-top:0;min-height:38px}
+ #app.mobile .lsheet>.grab b{font-size:13px}
+ #app.mobile .lwrap .lpicked{display:none}
+ #app.mobile .ltiles .cardphoto{aspect-ratio:1.46}
+ #app.mobile .ltiles .onphoto:not(:has(.badgeline)){display:none}
+ #app.mobile .kmapview .mapcards{left:50%;top:4px;bottom:4px;align-items:center}
+ #app.mobile .mapcards .mapcard{flex-basis:90%}
+ #app.mobile .mcopen>.image{height:clamp(65px,25dvh,126px)}
+ #app.mobile .kmapview .floatpill{bottom:10px;left:0;width:50%}
+ #app.mobile .lwrap .mapcanvas .zoom,#app.mobile .kmapview .mapcanvas .zoom{top:auto!important;bottom:12px!important;right:10px!important}
+ #app.mobile .mbrowse{display:grid;grid-template-columns:42% 58%;align-items:start}
+ #app.mobile .mbrowse>.mtop{grid-column:1/-1}
+ #app.mobile .mbrowse .mhead{position:sticky;top:50px;height:calc(100dvh - 135px)}
+ #app.mobile .mhead .mmapin{height:100%!important}
+ #app.mobile .mbrowse .mspace{display:none}
+ #app.mobile .mbrowse .mphoto .cardphoto{aspect-ratio:2.4}
+ #app.mobile .mbrowse .mname{font-size:19px}
+ #app.mobile .mbrowse .mband{padding-block:10px}
+ #app.mobile .mbrowse .mmeta{flex-wrap:wrap}
+}
+.wide .pcTop{height:68px}
+.wide .pcTop .brand{height:36px;width:90px}
+.wide .kdhead h1{font-size:23px}
+.wide .kdtools{margin:10px 0 15px;gap:7px}
+.wide .kdtools .tripchips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:8px;padding-bottom:3px}
+.wide .kdtools .chiplabel{display:none}
+.wide .kdtools .tripchips .chip{flex:none;min-height:36px}
+.wide .kdtools .row{justify-content:flex-start}
+.wide .kdtools .row .chip:last-child{margin-left:auto}
+.wide .kdhead .row>span{font-size:12px}
+.wide .pricebox.strip .hist{height:30px}
+.wide .pricebox.strip{padding-block:4px 11px;margin-block:4px 14px}
+.wide .kdtools .pricebox.strip{padding-block:0;margin:0;grid-template-columns:minmax(145px,30%) 1fr;gap:18px}
+.wide .kdtools .pricebox.strip .pricecount{font-size:12px}
+.wide .kdtools .pricebox.strip .pricegraph{margin:0}
+.wide .kdesk .resultfeed,.wide .ldesk .resultfeed,.wide .mdesk .resultfeed{padding:16px 22px 45px}
+.wide .kcard .cardphoto,.wide .ltile .cardphoto{aspect-ratio:1.48}
+.wide .mcard .cardphoto{aspect-ratio:1.44}
+.wide .mcard .mname{font-size:21px}
+.wide .mcard .mband{padding:14px 16px}
+.wide .mdhero{height:clamp(240px,39vh,438px)}
+.wide .tourset.ktour{height:clamp(236px,38vh,440px)}
+.wide .trustBrowse{padding-top:24px}
+.wide .trustBrowse .pricebox.strip .limits,.wide .trustBrowse .pricebox.strip small{color:#d2ebe9}
+.wide .trustBrowse .filterstrip,.wide .resultfeed .filterstrip{height:62px}
+.wide .trustBrowse .trustcard .cardphoto,.wide .visualtile .cardphoto{aspect-ratio:1.65}
+.wide .pcDock{min-height:72px;padding-block:9px}
+.wide .pcDock .primary{min-height:48px}
+.wide:is(.K,.M) .pcColumns.reccols{display:block;max-width:840px;margin:auto}
+.wide:is(.K,.M) .pcColumns.reccols .pcBook{display:none}
+.wide .pcBook{padding:22px}
+.wide:is(.L,.J,.A) .pcBook .primary{display:none}
+.wide .pcBook .subtle{display:none}
+.wide .pricehome .calculator{padding-block:16px}
+.wide .pricehome .change{min-height:44px}
+@media(max-width:740px){#bar .cmpbar{gap:5px;padding:5px 10px}#bar .cmpbar .notes,#bar .cmpbar .badgepick,#bar .cmptitle{display:none}}
+
+
+.hitgroup.mband,.hitgroup.mcopen{display:block}
+.hitgroup.mband{width:auto}
+.mband .mmeta{justify-content:flex-start}
+.mobile .mcard .mmeta{font-size:13px}
+.app .mfoot{padding-top:8px;margin-top:7px}
+#app.mobile.L.screen-browse .paper>.browse{height:100%!important;min-height:0;display:block;overflow:hidden}
+#app.mobile .searchbar.pill .iconbtn{height:44px;min-height:44px}
+#app.mobile .searchbar.pill sup{top:0}
+#app.mobile .browse .shieldbtn .brand.shieldmark{width:22px;height:25px}
+#app.mobile .lwrap.at1 .mapcanvas{height:calc(34% - 59px);top:59px;min-height:0}
+#app.mobile .lwrap.at1 .mapcanvas .zoom{top:6px!important;bottom:auto!important}
+.mobile .lwrap .mapcanvas .zoom .iconbtn{width:36px;height:38px;min-height:38px;flex-basis:38px}
+.mobile .lwrap.at1 .kmaptop{top:5px}
+#app.mobile .lwrap.at1 .mapcanvas>.areabtn{top:auto;bottom:5px}
+#app.mobile .lwrap.at1 .mapcanvas .pin{margin:0}
+#app.mobile .lwrap.at1 .mapcanvas .maplabel{display:none}
+#app.mobile .lwrap.at1 .mapcanvas .pin b{font-size:12px}
+#app.mobile .lwrap.at1 .lsheet{box-shadow:0 -2px 12px #0a2a2f1c}
+#app.mobile .lwrap.at1 .mapcanvas{overflow:visible}
+#app.mobile .lwrap.at1 .mapcanvas .mapart{overflow:visible}
+#app.mobile .detail-content>.intro h1{margin-bottom:6px}
+#app.mobile .detail-content .facts{margin:14px 0}
+.mobile .intro .arealine{margin-top:0}
+.wide .pcFind{max-height:56px}
+.app.wide .pcTop{min-height:72px}
+.wide .pcFind button{min-height:48px}
+.wide .pcFind .where{padding-block:4px}
+.wide .pricebox.strip .pricegraph{align-self:center}
+#app .hitgroup .hitarea{background:transparent;box-shadow:none;border:0;text-indent:-999px;margin:0}
+#app .hitgroup .hitarea:focus-visible{outline:3px solid #cc7713;outline-offset:-3px}
+#app .hitgroup .hitarea{min-height:0}
+#app .hitgroup .hitarea:hover{background:#06554c05}
+#app.mobile .tile .cardtext .status{min-height:31px}
+#app .ltiles .ltile .cardphoto{position:relative}
+@media(min-width:515px) and (max-height:560px) and (orientation:landscape){
+ #app.mobile .lwrap.at1 .mapcanvas{top:0;height:100%}
+ #app.mobile .lwrap.at1 .mapcanvas .zoom{top:auto!important;bottom:16px!important;right:10px!important}
+ #app.mobile .lwrap .lsheet .lbody .ltiles .cardphoto{height:clamp(78px,25dvh,126px);aspect-ratio:auto}
+ #app.mobile .lwrap .lsheet .lbody .ltiles .ltext{padding-top:3px}
+ #app.mobile .lwrap .lsheet .lbody .ltiles .ltext small{font-size:11px}
+ #app.mobile .lwrap .lsheet .lbody .ltiles .ltext b{font-size:14px}
+ #app.mobile .lwrap .lsheet .lbody .ltiles .ltext span{font-size:13px}
+ #app.mobile .lwrap .lsheet .lbody .toolbar{justify-content:flex-end;padding:0;min-height:42px}
+ #app.mobile .lwrap .lsheet .grab{height:0;min-height:0;z-index:2}
+ #app.mobile .lwrap .lsheet .grab b{position:absolute;top:14px;left:12px}
+ #app.mobile .lwrap.at0 .lsheet,#app.mobile .lwrap.at0 .lbody{height:100%;visibility:visible}
+ #app.mobile.J .browse .collection.findlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #app.mobile.J .browse .collection.findlist .findrow{padding-top:8px}
+ #app.mobile .browse .collection.tiles .cardphoto{width:100%}
+ #app.mobile .detail-content .facts{margin-block:8px}
+ #app.mobile.M .detail-content>.mhero{grid-row:2/4}
+ #app.mobile.M .detail-content>.quickvisit{grid-area:3/2}
+ #app.mobile.M .detail-content>.roomstrip{grid-row:4}
+ #app.mobile .browse header.mtop .searchbar{margin:0}
+ #app.mobile .browse .collection .trustcard .cardtext{margin-block:4px}
+ #app.mobile .browse .collection .trustcard{display:flex;flex-direction:column}
+ #app.mobile .browse .collection .trustcard .bottomline{order:1;padding-block:2px}
+ #app.mobile .browse .collection .trustcard .proof{order:2}
+ #app.mobile .browse .collection .trustcard .cardphoto{flex-shrink:0}
+ #app.mobile .browse .collection .trustcard .cardcost{display:flex;align-items:center;gap:10px}
+ #app.mobile .browse .collection .trustcard .cardcost small{font-size:11px}
+}
+
+
+.quickpanes,.mobileword{display:none}
+.panehead .inline{min-width:40px}
+.mobile .ltiles .onphoto:not(:has(.badgeline)){font-size:11px;max-width:calc(100% - 54px);padding:4px 6px}
+.mobile .ltiles .onphoto .ic{width:12px;height:12px}
+.ltile.atpin .cardphoto{outline:2px solid var(--accent);outline-offset:1px}
+.kcard .ktext small{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
+.kcard .ktext .factbreak{display:inline-block;height:12px;border-left:1px solid #a5bcb8;margin-inline:8px}
+.app .kcard .ktext small{font-size:13px}
+@container(max-width:370px){.kcard .ktext .factbreak{display:block;width:100%;height:0;margin:0}.kcard .ktext small{gap:0}}
+@media(max-width:740px){
+ #bar .cmpbar{display:flex;align-items:center;flex-wrap:wrap;padding:4px 10px;justify-content:space-between;gap:4px}
+ #bar .cmpbar>.inline{display:flex;min-height:38px;padding:0 4px}
+ #bar .cmpbar .switches{order:3;display:flex;width:100%;gap:5px!important;margin:0;justify-content:space-between}
+ #bar .cmpbar .switches .segment{flex:none}
+ #bar .cmpbar .switches button{font-size:12px;padding:0 7px;white-space:nowrap}
+ #bar .cmpbar .linkbox{font-size:12px;gap:3px}
+ #bar .cmpbar .switches .outline{font-size:0;padding:4px;min-width:33px;gap:0}
+ .quickpanes{display:flex;gap:6px;align-items:center}
+ .quickpanes:before{content:"View";font-size:12px;color:var(--muted)}
+ .quickpanes button{width:37px;min-height:36px;border:1px solid #bdcfcb;border-radius:8px;font-weight:660;color:#0d5353}
+ .quickpanes button:focus,.quickpanes button:hover{background:var(--deep);color:#fff}
+ body.comparing #root>.comparewrap{position:relative;justify-content:start;padding:6px 10px 10px;gap:12px;margin:0;scroll-snap-type:x mandatory;scroll-padding-left:10px;overflow-y:hidden}
+ body.comparing .pane.mb,body.comparing .pane.dk{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+ body.comparing .pane .panehead{gap:4px}
+ body.comparing .pane .panehead button{min-height:35px}
+ body.comparing .pane .panehead .segment button{padding:0 6px}
+ body.comparing .pane .panehead select{font-size:13px;max-width:100%}
+ html body.comparing .pane.mb iframe,html.android body.comparing .pane.mb iframe{margin:0;border-radius:10px;box-shadow:0 0 0 1px #cbdbd9}
+ .freshintro .mobileword{display:block;width:72px;height:34px}
+ .freshintro .boarddesc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+ .freshintro .boarddesc b{font-size:18px;border-left:1px solid #c7d5d3;padding-left:11px}
+ .freshintro .boarddesc small{grid-column:1/-1;margin-top:4px;line-height:1.3}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #bar .cmpbar>.switches{flex:1;order:0;width:auto}
+ #bar .cmpbar .badgepick,#bar .cmpbar .notes,#bar .cmpbar .cmptitle{display:none}
+ .app.mobile .kmapview .floatpill{width:auto;left:12px;bottom:22px}
+ #app.mobile .kmapview .mapcards .mcopen>.image{height:clamp(65px,25dvh,125px)}
+ #app.mobile .kmapview .mapcards .mctext{padding:6px 9px}
+ #app.mobile .kmapview .mapcards .mctext small{line-height:1.2}
+}
+@media(orientation:portrait) and (max-width:740px){
+ #app.mobile .kmapview .mapcards{padding:6px 12px}
+ #app.mobile .kmapview .mapcard{flex:0 0 87%}
+ #app.mobile .kmapview .mcopen>.image{height:108px}
+}
+#app.mobile .kmapview .floatpill{right:auto;width:auto;left:14px;bottom:auto;top:77px}
+#app.mobile .kmapview .floatpill .pill{min-height:42px}
+#app.mobile .kmapview>.mapcanvas{bottom:160px;height:auto;overflow:visible}
+#app.mobile .kmapview>.mapcanvas .mapart{overflow:visible}
+#app.mobile .kmapview>.mapcanvas>small{bottom:auto;top:4px}
+#app.mobile .kmapview .mapcards{width:100%}
+@media(max-height:560px) and (orientation:landscape){
+ #app.mobile .kmapview>.mapcanvas{bottom:0}
+ #app.mobile .kmapview .floatpill{top:auto;bottom:18px}
+ #app.mobile .kmapview .mapcards{width:50%}
+}
+.app.mobile.L .ltiles .onphoto .badgeline{max-width:calc(100cqw / 2 - 71px);gap:3px}
+.app.mobile.L .ltile .bmini{flex-shrink:0}
+.app.mobile .kmapview .mcopen .onphoto{max-width:calc(100% - 57px)}
+.app.mobile .kmapview .mapcard .mctext .kline{flex-wrap:wrap}
+/* Separate ways to choose a home */
+.glancephoto,.filmstage{position:relative}
+.glance{position:absolute;left:11px;top:11px;color:#fff;background:#09262cce;border:1px solid #ffffff4f;display:flex;align-items:center;gap:6px;min-height:38px;border-radius:30px;padding:0 13px;font-size:13px;font-weight:600;z-index:2}
+.glance .ic{width:16px}
+.hook{display:block;font-size:14px;line-height:1.38;font-weight:400;max-width:42ch}
+.featurecard .caption{background:linear-gradient(transparent,#071f24ed 36%,#061f23);padding-top:68px}
+.featurecard .caption .cardname{margin-bottom:5px}
+.featurecard .hook{margin-bottom:14px;color:#f4f7f6}
+.featurecard .dots{top:26px;bottom:auto}
+.featurecard .cardphoto .dots{display:none}
+.peekphotos{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 16px}
+.peekphotos button:first-child{grid-column:1/-1;aspect-ratio:2.1}
+.peekphotos button{aspect-ratio:1.33;border-radius:6px;overflow:hidden}
+.peek .facts{margin-block:16px}.peek p{line-height:1.5}
+.peekfoot{position:sticky;bottom:0;padding:12px 0;background:white}.peekfoot .primary{flex:1}
+.criteria{padding:13px var(--pad,16px) 0;color:var(--ink);font-size:16px}
+.criteria .tripchips{margin:4px 0 0;padding:0;min-height:47px;gap:6px}
+.criteria .tripchips .chiplabel{display:none}
+.sourced{display:grid;padding:0 14px 8px}
+.sourced button{display:flex;gap:10px;align-items:center;min-height:52px;color:#095553;font-size:14px;font-weight:650;text-align:left}
+.sourced button .ic:last-child{margin-left:auto}
+.sourced button small{display:block;color:#456160;font-weight:450;margin-top:3px}
+.trustBrowse .criteria{padding-left:0}
+.app .splittools,.headcount,.switchrail,.perperson{display:flex;align-items:center}
+.app .splittools,.perperson{justify-content:space-between;gap:4px;flex-wrap:wrap}
+.mobile .splittools{margin:0 var(--pad,16px) 6px;padding-block:7px;border-block:1px solid #d9e7e6}
+.switchrail{border-radius:10px;background:#e7efef;padding:3px;gap:2px;width:max-content}
+.switchrail button{font-weight:600;font-size:13px;min-height:38px;padding-inline:11px;white-space:nowrap;border-radius:8px;color:#254848}
+.switchrail button[aria-pressed=true]{color:white;background:#155c5b}
+.headcount{font-size:14px;gap:4px;white-space:nowrap}
+.headcount button{height:42px;width:40px;display:grid;place-items:center;color:#076661}
+.headcount button:disabled{opacity:.35}.headcount .ic{width:18px}
+.share{text-align:right;margin-left:auto;display:grid;gap:2px}
+.share strong{color:#075954;white-space:nowrap}.share small{white-space:nowrap}
+.perperson{color:#0d5855;background:#e4f4f1;font-size:14px;padding:13px;border-radius:8px;margin-bottom:12px}
+.roommenu,.towns{overflow:auto;display:flex;gap:8px;scrollbar-width:none;min-width:0;max-width:100%;flex:none;align-items:center;padding:2px 0 14px}
+.mobile :is(.roommenu,.towns){padding:4px var(--pad,16px) 10px}
+.roommenu button,.towns button,.savedcompare{display:inline-flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap;font-weight:600;gap:6px;min-height:42px;color:#264343;padding-inline:12px;border:1px solid #cfdfdd;border-radius:9px}
+.roommenu button[aria-pressed=true],.towns button[aria-pressed=true]{background:#e1f3ef;border:1px solid #127570;color:#0a5350}
+.roommenu small,.towns small{font-size:12px;color:inherit;opacity:.85}
+.towns button:disabled,.roommenu button:disabled{color:#6a7374;background:#f3f6f6}
+.app.mobile .towns{padding-block:7px;border-bottom:1px solid var(--line)}
+.indexlist .towns{padding-top:14px;flex-wrap:wrap}
+.showrooms{margin:16px}
+.app .savedcompare{margin:6px var(--pad,16px);color:#005e59}
+.bestprice{padding:12px 14px;color:#0c504d;background:#e5f4f2;border-radius:10px;font-size:14px;margin-bottom:15px}
+.lowmark{color:#016660;display:block;font-size:12px;margin:4px 0}
+.traypics .unpick{position:relative;display:grid;place-items:center;width:43px;height:44px}
+.unpick .ic{position:absolute;width:17px;top:0;right:0;background:#173e40;border-radius:50%;padding:2px;color:white}
+.app .kcard .kribbon{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.kribbon .ribthumb[aria-pressed=true]{outline:2px solid #047972;outline-offset:1px}
+.filmcap:not([hidden]){position:absolute;bottom:10px;left:10px;font-size:13px;line-height:1.4;background:#061c23d9;color:white;padding:5px 10px;border-radius:7px;max-width:90%;pointer-events:none}
+.mobile .lsheet>.switchrail{position:absolute;top:9px;right:12px;z-index:2}
+.mobile .lsheet>.switchrail button{min-height:34px;padding-inline:12px}
+.mobile .lsheet>.grab{min-height:54px;height:54px}
+.mobile .at0 .lsheet{height:55px}
+.mobile .lsheet>.grab .grip{top:3px}
+.wide .ldesk.ratio0{grid-template-columns:minmax(0,1fr) max(412px,35%)}
+.wide .ldesk.ratio1{grid-template-columns:50% minmax(0,1fr)}
+.wide .ldesk.ratio2{grid-template-columns:32% minmax(0,1fr)}
+.wide .ldesk.ratio0 .ltiles{grid-template-columns:1fr}
+.wide .ldesk.ratio2 .ltiles{grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}
+.wide .splitmode{margin-bottom:10px}
+.mcard .localnote{font-size:14px;line-height:1.45;padding:12px 14px 0 18px;margin-left:14px;border-left:3px solid var(--tint)}
+.localnote p{margin:0}
+.localnote button{display:flex;align-items:center;gap:6px;min-height:42px;color:#0c6660;font-size:14px;font-weight:600}
+.localnote button .ic{width:16px}
+@container(max-width:370px){
+ .splittools .switchrail button{padding-inline:7px;font-size:12px}.headcount button{width:33px}.headcount{font-size:13px;gap:2px}
+ .app .gtray{gap:5px;font-size:12px}.app .gtray .primary{padding-inline:10px}.traypics .unpick{width:34px}
+ .mobile .lsheet>.switchrail button{padding-inline:8px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #app.mobile .switchrail.splitmode{display:none}
+ #app.mobile .featurecard .cardphoto{height:315px}
+ #app.mobile .featurecard .hook{margin:2px 0 5px}
+ #app.mobile .criteria>strong{display:none}
+ #app.mobile .criteria{padding-top:0}
+ #app.mobile .towns{padding-block:2px}
+}
+
+.peekphotos button{position:relative}
+.app .kcard .kribbon .ribthumb{min-width:0;width:100%;aspect-ratio:auto;height:54px}
+.app.mobile .kcard .kribbon .ribthumb{height:clamp(43px,13cqw,65px)}
+.app .featurecard .cardphoto>.dots{display:none!important}
+.app .kcard .filmstage .cardphoto>.dots{display:none!important}
+.app .trustBrowse .criteria>strong{display:none}
+.app.wide .trustBrowse{background:#f4f8f7;padding-top:0}
+.app .trustBrowse .wrapPC{background:linear-gradient(#0b3238 0 0) top/100% 200px no-repeat}
+.app.wide .trustBrowse{background:linear-gradient(#0b3238 0 225px,#f4f8f7 225px);padding-top:20px}
+.app.wide .trustBrowse .wrapPC{background:none}
+.app.wide .trustBrowse .wrapPC>p{display:none}
+.app.wide .trustBrowse .wrapPC h1{font-size:29px}
+.app.wide .trustBrowse .criteria .tripchips{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+.app.wide .trustBrowse .criteria .tripchips button{flex:none}
+.app .trustbar .toolbar>b{display:block}
+.app .trustbar{padding-block:0}
+.app .trustbar>.toolbar{display:flex;justify-content:space-between}
+.shortslot:empty{display:none}
+.comparetools{flex:none;display:flex;align-items:center;flex-direction:column}
+@media(max-height:560px) and (orientation:landscape){
+ #app.mobile .browse>:is(.criteria,.splittools,.roommenu,.shortslot){grid-column:1/-1;min-width:0}
+ #app.mobile .browse>.criteria{grid-row:2}
+ #app.mobile .browse>.trustbar{grid-row:1;grid-column:2}
+ #app.mobile .browse>.criteria .tripchips{margin:0}
+ #app.mobile .browse>.splittools{margin-block:0;padding-block:2px}
+ #app.mobile .browse .featurecard .cardphoto{height:300px}
+ #app.mobile .browse .featurecard .caption{padding-bottom:14px}
+ #app.mobile .browse .featurecard .hook{max-width:100%}
+}
+
+.app .tableresult.hitgroup{display:grid;align-items:center}
+.app .tableresult .summary{text-align:left}
+.app .tableresult .share{font-size:16px}
+.app .tableresult .share small{font-size:13px}
+.app .hitgroup.cardtext{display:block;text-align:left}
+.app .comparetools{min-width:94px}
+.app .comparetools .iconbtn{align-self:flex-end}
+.app .peekfoot,.peekfoot{bottom:-22px;padding-bottom:22px}
+.app .kcard .kline>span{max-width:100%}
+.app .widegrid .roommenu{margin-top:12px}
+@container(max-width:1050px){
+ .wide .tableresult .share{font-size:14px}
+}
+
+.promptline{display:block;font-size:13px;line-height:1.35;color:#405c5d;margin-bottom:10px}
+.board .study-name{margin-bottom:4px}
+.comparehome{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:12px 0}
+.comparehome button{min-height:43px;font-size:14px}
+.app .localmore{padding-block:2px}.localmore button{min-height:42px}
+.app.mobile.K .kmosaic{max-height:clamp(190px,64cqw,280px)}
+.app.mobile.K .intro .facts,.app.mobile.L .intro .facts,.app.mobile.M .mtitle .facts{margin-block:13px;min-height:34px}
+.app.mobile.K .intro h1,.app.mobile.L .intro h1{margin-top:6px}
+@media(max-width:700px){
+ .compactboard .promptline{font-size:12px;min-height:32px;margin-bottom:6px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #app.mobile .browse .kfeed .kcard{min-width:0}
+ #app.mobile .browse .kfeed .kcard .filmstage{min-width:0}
+ #app.mobile .browse .kfeed .kcard .ktext{max-width:100%}
+ #app.mobile .browse .kfeed .kcard .ktext small{white-space:normal}
+}
+
+@media(max-height:560px) and (orientation:landscape){
+ #app.mobile.J .browse .collection.findlist{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app.mobile.J .findrow{min-width:0}
+}
+@media(max-width:660px) and (max-height:560px) and (orientation:landscape){
+ #app.mobile.J .browse .collection.findlist{grid-template-columns:1fr!important}
+}
+
+#bar .cmpbar .switches .segment button{width:auto;min-width:0;flex:none}
+@media(max-width:365px){
+ #bar .cmpbar{padding-inline:5px}
+ #bar .cmpbar .switches .segment{padding:2px}
+ #bar .cmpbar .switches .segment button{padding-inline:5px;font-size:11.5px}
+ #bar .cmpbar .switches .linkbox{font-size:11.5px}
+ #bar .cmpbar .switches .linkbox input{margin:0}
+}
+@media(min-width:366px) and (max-width:600px){
+ .compactboard .promptline{min-height:29px;margin-bottom:5px}
+}
 </style>
 </head>
 <body>
@@ -1933,15 +2528,15 @@ html[data-badge="chips"] .tripchips .tripseal{display:none}
 const shown={A:'A',C:'B',D:'C',E:'D',F:'E',J:'F',K:'G',L:'H',M:'I'}
 const relabel=html=>html.split(/(<!--keep-->[\s\S]*?<!--\/keep-->|<[^>]*>)/).map(x=>x[0]==='<'?x:x.replace(/(?<![\w#'"/.$=:&;-])([CDEFJKLM])(?![\w'"(=&;-])/g,c=>shown[c])).join('')
 const directions={
- A:['Photo first','Open each home with one large photograph. Keep the trip controls together below it.'],
- C:['Inspection first','Compare inspection dates and read what was checked before opening a listing.'],
- D:['Total cost','Compare full trip costs in a compact list. Show every charge on the property page.'],
- E:['Room tour','Browse a visual grid, then explore the rooms and outdoor spaces together.'],
- F:['Map & guide','Choose by location, then jump between sections of the property guide.'],
- J:['Merged candidate','See each home’s badges in the list, narrow it to what your trip needs and open a dated inspection record.'],
- K:['Photo tour, map on request','Large photos with a strip of rooms on every card. The inspection result sits on the photo. A Map button swaps to the map with photo cards.'],
- L:['Map with a photo sheet','Opens on the map. Photo tiles sit in a sheet you pull up or push down. Tapping a price shows that home over the map.'],
- M:['Color and motion','Each home takes its color from its own photos. The map sits above the list, shrinks into a strip as you scroll and follows the home in view. Opening a home grows its photo into the page.']
+ A:['Photo first','Scan a short story for each home. Open a quick look without losing your place.'],
+ C:['Inspection first','Choose what you need and see which details came from the inspection or the host.'],
+ D:['Total cost','Change the group size and compare the whole bill or each guest’s share.'],
+ E:['Room tour','Compare bedrooms, kitchens and outdoor spaces across homes.'],
+ F:['Area guide','Pick a city, then explore prices and homes on the map.'],
+ J:['Compare stays','Shortlist up to three homes to compare costs, space and inspections.'],
+ K:['Photo tour','Preview each room in place and keep the price and report in sight.'],
+ L:['Map and list','Choose how much space to give the map, then tap a price or a home.'],
+ M:['Local color','Follow the map as you scroll and discover stays nearby.'],
 }
 // Public home descriptions, shortened for this private review. Prices and reports are fictional.
 const homes=[
@@ -3670,10 +4265,10 @@ function fullDetails(h){
  <dl class="factlist">${fact('Type','Entire '+h.type)}${fact('Sleeps',h.max)}${fact('Bedrooms',h.beds||'Studio')}${fact('Bathrooms',h.baths)}${fact('Nightly rate',usd(h.rate)+' a night')}${fact('Location',h.city)}${certified(h)&&!expired?'':fact('Status',state)}${fact('Last inspected',longDate(dayOf(r.visit)))}${fact('Report valid until',longDate(expiresOn(h)))}</dl>
  <p class="hint">A report counts for 365 days after the visit. After that the home shows “Inspection expired” until it is inspected again.</p>
  <h4>Book this property</h4><div class="booklinks"><a class="outline" href="${h.url}" target="_blank" rel="noopener noreferrer">Airbnb${icon('arrow-up-right')}</a><span class="outline off">Booking.com<small>Not linked</small></span></div></details>`
- const chip=([k,title,,ic])=>{const st=badgeStat(h,k),on=badgeEarned(h,k),na=!st.list.length;return `<li class="${on?'on':''}">${ic?bIcon(ic):icon('shield-check')}<span>${title.replace(' Badge','')}<small>${na?'Not assessed':on?'Earned':'Not earned'}</small></span></li>`}
+ const chip=([k,title,,ic])=>{const st=badgeStat(h,k),on=badgeEarned(h,k),na=!st.list.length;return `<li class="${on?'on':''}">${badgeArt(k,title.replace(' Badge',''))}<small>${na?'Not assessed':on?'Earned':'Not earned'}</small></li>`}
  const crit=c=>`<li class="${c.ok?'pass':'fail'}"><details><summary>${icon(c.ok?'circle-check':'circle-x')}<span>${c.name}</span></summary><p><b>Checked in:</b> ${checkedIn(h,c.types)}</p>${c.desc?`<p>${c.desc}</p>`:''}</details></li>`
  const badge=([k,title,desc])=>{const st=badgeStat(h,k),na=!st.list.length,cats=[...new Set(st.list.map(c=>c.cat))].sort()
-  return `<details class="badgeitem${badgeEarned(h,k)?' on':''}"><summary><span><b>${title}</b>${na?'':`<span class="bar" aria-hidden="true"><i style="width:${st.pct}%"></i></span><small class="pct">${badgeEarned(h,k)?'Earned':st.ok===st.list.length&&k!=='core'?'Needs Basic Certification first':'Not earned'}</small>`}<small>${na?'This assessment was not performed on the property':desc}</small></span>${icon('chevron-down')}</summary>
+  return `<details class="badgeitem${badgeEarned(h,k)?' on':''}"><summary><span>${badgeArt(k,title.replace(' Badge',''))}${na?'':`<span class="bar" aria-hidden="true"><i style="width:${st.pct}%"></i></span><small class="pct">${badgeEarned(h,k)?'Earned':st.ok===st.list.length&&k!=='core'?'Needs Basic Certification first':'Not earned'}</small>`}<small>${na?'This assessment was not performed on the property':desc}</small></span>${icon('chevron-down')}</summary>
   ${na?'<p class="hint">No criteria were assessed for this badge during the inspection.</p>':cats.map(cat=>`<h5>${cat}</h5><ul class="crit">${st.list.filter(c=>c.cat===cat).map(crit).join('')}</ul>`).join('')}</details>`}
  const earned=BADGES.filter(([k])=>badgeEarned(h,k)).length
  const badges=`<details class="more"><summary><span><b>Badges</b><small>${earned} of ${BADGES.length} earned, with every check behind them</small></span>${icon('chevron-down')}</summary>
@@ -3689,6 +4284,10 @@ function fullDetails(h){
  <p class="hint">${icon('circle-check')} passed, ${icon('circle-x')} needs attention, ${icon('info')} for information only. Accessibility questions were not asked on these visits.</p></details>`
  return `<h3>Full inspection details</h3>${facts}${badges}${rooms}`
 }
+const BADGE_ART={core:['emblem','cert'],allstar:['allstar','star'],solo_traveler:['seal-solo','solo'],accessibility:['seal-access','access'],pet_friendly:['pets','pet'],amenities:['seal-amenities','amen']}
+const badgeArt=(k,label)=>{const [c,ic]=BADGE_ART[k]||[];return badgeStyle==='chips'||!c?`<span class="chipicon" role="img" aria-label="${label}">${bIcon(ic||'cert')}</span>`:`<i class="bart ${c}" role="img" aria-label="${label}"></i>`}
+// Badges show as their images. Text names stay only where a badge is explained.
+const findHTML=h=>{const f=findOf(h);return f.cls==='ok'&&extraBadges(h).length?badgeLine(h):f.text}
 const fixDue=h=>h.rep&&h.rep.due&&h.openItems.length?`Fixes due ${h.rep.due}${h.rep.overdue?', now past due':''}`:''
 const badgeNames=h=>{const b=h.rep?h.rep.badges:{};return [b.certified&&'GuestGuard Certified',b.allstar&&'All-Star',b.amenities&&'Amenity Expert',b.pet_friendly&&'Pet Friendly',b.accessibility&&'Universal Access',b.solo_traveler&&'Solo Traveler'].filter(Boolean)}
 const extraBadges=h=>badgeNames(h).filter(n=>n!=='GuestGuard Certified')
@@ -3696,7 +4295,10 @@ const certified=h=>!!(h.rep&&h.rep.badges.certified)
 
 const tags=['Kitchen','Wi-Fi','Washer & dryer','Fireplace','Hot tub','Garden','Bathtub']
 // Trip needs: what the guest's group needs, in their words. Pets, solo and step-free follow the inspection badges, the rest follow the listing.
-const NEEDS=[['baby','With a baby',h=>/crib|pack ?n ?play|high chair/i.test(h.good+' '+h.story)],['pets','With pets',h=>!!(h.rep&&h.rep.badges.pet_friendly),'pets'],['solo','Traveling solo',h=>!!(h.rep&&h.rep.badges.solo_traveler),'seal-solo'],['step','Step-free',h=>!!(h.rep&&h.rep.badges.accessibility),'seal-access'],['park','Parking',h=>h.tags.includes('Parking')],['entry','Private entrance',h=>h.tags.includes('Private entrance')],['t','Near the T',h=>h.tags.includes('Near the T')],['work','Workspace',h=>h.tags.includes('Workspace')]]
+const babyGear={12:'Crib and travel crib',19:'Crib and high chair',21:'Crib on request'}
+const partyLimit=Math.max(...homes.filter(certified).map(h=>h.max))
+const canBook=(h,t=q)=>certified(h)&&available(h,t)
+const NEEDS=[['baby','With a baby',h=>!!babyGear[h.id]],['pets','With pets',h=>!!(h.rep&&h.rep.badges.pet_friendly),'pets'],['solo','Traveling solo',h=>!!(h.rep&&h.rep.badges.solo_traveler),'seal-solo'],['step','Step-free',h=>!!(h.rep&&h.rep.badges.accessibility),'seal-access'],['park','Parking',h=>h.tags.includes('Parking')],['entry','Private entrance',h=>h.tags.includes('Private entrance')],['t','Near the T',h=>h.tags.includes('Near the T')],['work','Workspace',h=>h.tags.includes('Workspace')]]
 const needOk=(h,id)=>NEEDS.find(n=>n[0]===id)[2](h)
 const needsOf=t=>t.needs||(t.needs=[])
 const needLabel=id=>NEEDS.find(n=>n[0]===id)[1]
@@ -3706,10 +4308,10 @@ const inPrice=(h,t=q)=>{const c=cost(h,t).total;return (!t.minp||c>=t.minp)&&(!t
 const priceOn=(t=q)=>!!(t.minp||t.budget)
 // Price range. Bars count the homes that match every other filter. The scale runs from the cheapest to the dearest home for the chosen dates.
 const priceStep=10,priceBins=18
-function priceScale(t=q){const all=homes.map(h=>cost(h,t).total);return {lo:Math.floor(Math.min(...all)/50)*50,hi:Math.ceil(Math.max(...all)/50)*50}}
+function priceScale(t=q){const all=homes.map(h=>cost(h,t).total);return {lo:Math.floor(Math.min(...all,t.minp||Infinity,t.budget||Infinity)/50)*50,hi:Math.ceil(Math.max(...all,t.minp||0,t.budget||0)/50)*50}}
 function priceSpan(t=q){const {lo,hi}=priceScale(t),a=Math.max(lo,Math.min(hi,t.minp||lo)),b=Math.max(a,Math.min(hi,t.budget||hi));return {lo,hi,a,b}}
 const priceText=(a,b,lo,hi)=>a<=lo&&b>=hi?'Any price':a===b?usd(a):a<=lo?'Up to '+usd(b):b>=hi?usd(a)+' and up':usd(a)+'–'+usd(b)
-const priceLabel=(t=q)=>{const p=priceSpan(t);return priceText(p.a,p.b,p.lo,p.hi)}
+const priceLabel=(t=q)=>{const p=priceSpan(t);return t.minp&&t.budget?usd(t.minp)+'–'+usd(t.budget):t.budget?'Up to '+usd(t.budget):t.minp?usd(t.minp)+' and up':'Any price'}
 const priceChip=(cls='')=>btn('price',icon('price')+'Price'+(priceOn()?' •':''),cls+(priceOn()&&cls?' chosen':''),'',`aria-label="Price, ${priceLabel()}"`)
 function priceCount(t,a,b){const base=results({...t,minp:0,budget:0});return [base.filter(h=>{const c=cost(h,t).total;return c>=a&&c<=b}).length,base.length]}
 const binIn=(i,a,b,lo,hi)=>{const w=(hi-lo)/priceBins;return lo+(i+1)*w>a&&lo+i*w<=b}
@@ -3720,7 +4322,7 @@ function priceBox(t=q,kind='rail'){
  const range=(k,v,label)=>`<input type="range" data-price="${k}" min="${lo}" max="${hi}" step="${priceStep}" value="${v}" aria-label="${label}" aria-valuetext="${usd(v)}">`
  const field=(k,v,label)=>`<label>${label}<span class="money">$<input type="number" data-price="${k}" inputmode="numeric" min="${lo}" max="${hi}" step="${priceStep}" value="${v}"></span></label>`
  return `<section class="pricebox ${kind}" data-scope="${t===q?'q':'draft'}" data-lo="${lo}" data-hi="${hi}" style="--af:${f(a)};--bf:${f(b)}" aria-label="Price">
- <div class="pricetext"><div class="pricehead"><h3>Price</h3><b class="pricevalue">${priceText(a,b,lo,hi)}</b></div>
+ <div class="pricetext"><div class="pricehead"><h3>Price</h3><b class="pricevalue">${priceLabel(t)}</b></div>
  <p class="pricenote"><span class="pricecount">${n} of ${plural(of,'stay')}</span> in this range. Trip totals for ${cost(homes[0],t).nights}, taxes and fees included.</p>
  ${kind==='strip'?btn('clearprice','Any price','under pricereset','',a<=lo&&b>=hi?'hidden':''):''}</div>
  <div class="pricegraph"><div class="hist" aria-hidden="true">${counts.map((c,i)=>`<i class="${binIn(i,a,b,lo,hi)?'in':''}" style="height:${c?Math.round(16+84*c/top):0}%"></i>`).join('')}</div>
@@ -3783,13 +4385,13 @@ function results(t=q){
  if(t.sort==='Most guests')list.sort((a,b)=>b.max-a.max)
  if(t.sort==='Most bedrooms')list.sort((a,b)=>b.beds-a.beds)
  if(t.sort==='Highest total')list.sort((a,b)=>b.rate-a.rate)
- return list
+ return mode==="E"&&roomView&&["map","list"].includes(page)&&t===q?byRoom(list):list
 }
 const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('gg-boston-private-v1-'+key))??fallback}catch{return fallback}}
 const saveLocal=(key,data)=>{try{localStorage.setItem('gg-boston-private-v1-'+key,JSON.stringify(data))}catch{}}
 let saved=readLocal('saved',[]), trips=readLocal('trips',[]), messages=readLocal('messages',{}),q=init()
 let mode='A',page='board',stage='home',home=homes.find(certified),origin='browse',draft,month,photoIndex=0,photoHome,thread
-let compact=innerWidth>=1121||innerWidth<=600
+let compact=true
 let pin=0,scale=1,center=[50,454],phoneOnly=false,positions={},focusBefore,lastFocus,toastTimer
 function notify(text){const el=$('#toast');el.textContent=text;el.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),2400)}
 const logo=(light=false)=>btn(newNav.includes(mode)?'start':'browse',`<span class="brand ${light?'light':'dark'}-logo" role="img" aria-label="GuestGuard"></span>`,'logo','GuestGuard, Find a stay')
@@ -3817,14 +4419,14 @@ badgePaths.solo='M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0
 badgePaths.access='M15 4a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18 19l1-7-6 1M5 8l3-3 5.5 3-2.36 3.5M4.24 14.5a5 5 0 0 0 6.88 6M13.76 17.5a5 5 0 0 0-6.88-6'
 const bIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${badgePaths[k]}"/></svg>`
 const stampList=h=>{const b=h.rep?h.rep.badges:{};return [...(b.allstar?[['allstar','All-Star','star']]:[]),...(b.amenities?[['seal-amenities','Amenity Expert','amen']]:[]),...(b.pet_friendly?[['pets','Pet Friendly','pet']]:[]),...(b.accessibility?[['seal-access','Universal Access','access']]:[]),...(b.solo_traveler?[['seal-solo','Solo Traveler','solo']]:[])]}
-const emblem=h=>!certified(h)?'':badgeStyle==='chips'?`<span class="gchip cert">${bIcon('cert')}GuestGuard Certified</span>`:`<span class="emblem" role="img" aria-label="GuestGuard Certified"></span>`
+const emblem=h=>!certified(h)?'':badgeStyle==='chips'?`<span class="gchip cert chipicon" role="img" aria-label="GuestGuard Certified">${bIcon('cert')}</span>`:`<span class="emblem" role="img" aria-label="GuestGuard Certified"></span>`
 const badgePick=()=>`<label class="badgepick">Badges<select id="badgepick">${Object.entries(badgeStyles).map(([k,t])=>`<option value="${k}" ${k===badgeStyle?'selected':''}>${t}</option>`).join('')}</select></label>`
 function setBadge(v){
  badgeStyle=badgeStyles[v]?v:'current';saveLocal('badge',badgeStyle);document.documentElement.dataset.badge=badgeStyle
  if(page==='compare')root.querySelectorAll('.pane iframe').forEach(f=>f.contentWindow?.postMessage({gg:1,badge:badgeStyle},'*'))
  else rerender()
 }
-const seals=h=>!stampList(h).length?'':`<div class="stamps">${stampList(h).map(([c,label,k])=>badgeStyle==='chips'?`<span class="gchip">${bIcon(k)}${label}</span>`:`<span ${badgeTap(h,c,label)} class="${c}"></span>`).join('')}</div>`
+const seals=h=>!stampList(h).length?'':`<div class="stamps">${stampList(h).map(([c,label,k])=>badgeStyle==='chips'?`<span class="gchip chipicon" ${badgeTap(h,c,label)}>${bIcon(k)}</span>`:`<span ${badgeTap(h,c,label)} class="${c}"></span>`).join('')}</div>`
 function proof(h,kind=''){
  return btn('proof:'+h.id,icon(h.report?'shield-check':'file-check-corner')+`<span><b>${h.report?'Inspection report':'No inspection report'}</b><small>${h.report?'Inspected '+h.report:'Ask about this property'}</small>${kind==='withbadges'&&showBadges(h)?badgeLine(h):''}</span>`+(kind==='seals'&&h.report?seals(h):'')+icon('chevron-right'),'proof '+kind+(h.report?'':' missing'))
 }
@@ -3844,7 +4446,7 @@ function bill(h,t=q){
  return `<dl class="bill"><div><dt>${usd(h.rate)} × ${c.nights}</dt><dd>${usd(c.rent)}</dd></div><div><dt>Cleaning fee</dt><dd>$60</dd></div><div><dt>Estimated tax</dt><dd>${usd(c.tax)}</dd></div><div><dt>Total in USD</dt><dd>${usd(c.total)}</dd></div></dl>`
 }
 const total=h=>btn('bill',`<b>${price(h)} total ${icon('chevron-up')}</b><small>${cost(h).nights} incl. taxes &amp; fees</small>`,'total','View price breakdown, '+price(h)+' total')
-const reserve=(h,label='Reserve')=>available(h,q)?btn('review',label,'primary'):btn('stay','Edit stay','primary')
+const reserve=(h,label='Reserve')=>!certified(h)?btn('proof:'+h.id,'Booking unavailable','outline unbook'):available(h,q)?btn('review',label,'primary'):btn('stay','Edit stay','primary')
 function dock(h,d){
  if(d==='D')return `<footer class="dock">${reserve(h,'Reserve for '+price(h))}<small>Includes taxes &amp; fees, ${cost(h).nights}</small></footer>`
  if(d==='B')return `<footer class="dock">${btn('stay',`<b>${span(q)}, ${party(q)}</b><small>${icon('pencil')} Edit stay</small>`,'textstay')}${reserve(h,'Reserve for '+price(h))}</footer>`
@@ -3864,7 +4466,7 @@ function below(h,d){
  ${photoDirs.includes(d)?'':`<section id="tour"><div class="row"><h2>Explore the space</h2>${btn('photo:'+h.id+':0','All '+h.photos.length+' photos','under')}</div>
  <div class="rooms">${h.photos.slice(1).map((text,i)=>btn('photo:'+h.id+':'+(i+1),image(h,i+1)+'<span>'+text+'</span>','room')).join('')}</div></section>`}
  ${newNav.includes(d)?'':`<section id="inspection"><h2>Safety inspection</h2>
- <p>This is a preview of how a report would appear. GuestGuard inspection status is unknown for this listing.</p>
+ <p>${h.report?'Last inspected '+h.report+'.':'Ask the host for inspection information.'}</p>
  ${h.report?btn('proof:'+h.id,icon('file-check-corner')+'What was checked','inline'):''}
  ${btn('message:'+h.id,icon('chat')+'Ask the host','outline')}</section>`}
  <section id="reviews"><h2>Original listing</h2><p>Photos and property details from ${h.source}. The name and description have been shortened for this review.</p><p>${h.rating==='New'?'New listing':h.rating+' rating from '+h.reviews+' reviews'}. Hosted by ${h.host}.</p><a href="${h.url}" target="_blank" rel="noopener noreferrer" class="inline">See the listing ${icon('arrow-up-right')}</a></section>
@@ -3872,7 +4474,7 @@ function below(h,d){
  ${cancel()}<p>After the deadline, the full stay is nonrefundable.</p>
  ${btn('bill','Price breakdown'+icon('chevron-right'),'linkline')}
  ${btn('other','Other booking options'+icon('chevron-right'),'linkline')}</section>
- ${photoDirs.includes(d)?'':`<div class="map-end" hidden><h2>Where you’ll stay</h2><p>${h.city}, Approximate location</p></div>`}</div>`
+ <div class="map-end" hidden><h2>Where you’ll stay</h2><p>${areaOf(h)}, approximate location</p></div></div>`
 }
 
 
@@ -3902,7 +4504,7 @@ function collection(list,render,cls=''){
 // A • Photo first. Large image feed and a single uninterrupted cover.
 function browseA(list){
  return `${topSearch()}<header>${toolbar(list)}</header>`+
- collection(list,h=>`<article class="featurecard">${cardPicture(h)}${btn('open:'+h.id,`<span class="row">${place(h)}${stars(h)}</span><b class="cardname">${h.name}</b><span class="row">${cardPrice(h)}${status(h)}</span>`,'caption')}</article>`)
+ collection(list,h=>`<article class="featurecard">${cardPicture(h)}${glance(h)}${btn('open:'+h.id,`<span class="row">${place(h)}${stars(h)}</span><b class="cardname">${h.name}</b><span class="hook">${hook(h)}</span><span class="row">${cardPrice(h)}${status(h)}</span>`,'caption')}</article>`)
 }
 function detailA(h){
  return hero(h,'full',mast(h,true)+`<div class="headline">${sub(h)}<h1>${h.name}</h1></div>`)+
@@ -3924,13 +4526,13 @@ function detailB(h){
 
 // C • Inspection first. Evidence is readable from the list and independent of reviews.
 function browseC(list){
- return `${topSearch(true)}
+ return `${topSearch(true)}${evidenceStrip()}
  <div class="trustbar">${toolbar(list)}</div>`+
- collection(list,h=>`<article class="trustcard">${cardPicture(h)}${btn('open:'+h.id,`<span class="row"><b class="cardname">${h.name}</b>${stars(h)}</span><span class="lighttext">${h.city}, Sleeps ${h.max}</span>`,'cardtext')}${proof(h,'withbadges')}${btn('open:'+h.id,cardPrice(h),'row bottomline')}</article>`)
+ collection(list,h=>`<article class="trustcard">${cardPicture(h)}${btn('open:'+h.id,`<span class="row"><b class="cardname">${h.name}</b>${stars(h)}</span><span class="lighttext">${h.city}, Sleeps ${h.max}</span>`,'cardtext')}${matchLine(h)}${proof(h,'withbadges')}${btn('open:'+h.id,cardPrice(h),'row bottomline')}</article>`)
 }
 function detailC(h){
  return `${mast(h,true)}${hero(h,'wide')}<div class="intro">
- <div class="row">${place(h)}${stars(h)}</div><h1>${h.name}</h1>${facts(h)}
+ <div class="row">${place(h)}${stars(h)}</div><h1>${h.name}</h1>${facts(h)}${matchLine(h)}
  ${h.report?`<div class="reportblock">
  <div class="row"><div><b>${icon('shield-check')}Inspection</b><small>${h.report}</small></div>${emblem(h)}</div>
  ${h.checks.filter(c=>c[1]!=='pass').slice(0,2).map(c=>`<p>${icon('file-check-corner')}${c[0]}, needs attention</p>`).join('')}
@@ -3940,30 +4542,31 @@ function detailC(h){
 
 // D • Total cost. Sortable, compact results and a quote guests can audit.
 function browseD(list){
- return `${topSearch()}<header><div class="toolbar"><b>${plural(list.length,'stay')}<small>${cost(homes[0]).nights}, taxes and fees in</small></b><div>${priceChip()}${btn('sort',icon('sort')+(q.sort==='Featured'?'Sort':q.sort))}${btn('map',icon('map')+'Map')}</div></div></header>`+collection(list,compactCard)
+ return `${topSearch()}<header><div class="toolbar"><b>${plural(list.length,'stay')}<small>${cost(homes[0]).nights}, fees included</small></b><div>${priceChip()}${btn('sort',icon('sort')+(q.sort==='Featured'?'Sort':q.sort))}${btn('map',icon('map')+'Map')}</div></div></header>${splitTools()}`+collection(list,costRow)
 }
 function detailD(h){
  return `${mast(h)}<div class="intro"><div class="quote-home">${btn('photo:'+h.id+':0',image(h)+icon('expand'),'thumb','See photos')}<div>${place(h)}<h1>${h.name}</h1><p>${brief(h)}</p>${baths(h)}</div></div>
  <div class="quotebox"><div class="row"><h2>Your stay</h2>${btn('stay',icon('pencil')+'Edit','inline')}</div>
  ${btn('stay',`<span>Check-in<b>${fmt(q.from)}</b></span><span>Checkout<b>${fmt(q.to)}</b></span><span>Guests<b>${q.guests}</b></span>`,'period')}
  <div class="quotetotal"><strong>${price(h)}</strong><span>total for ${cost(h).nights}<small>Includes taxes &amp; fees</small></span></div>
- ${bill(h)}${cancel()}</div>${proof(h,'line')}</div>`
+ ${bill(h)}${breakdown(h)}${cancel()}</div>${proof(h,'line')}</div>`
 }
 
 // E • Room tour. A compact visual index opens a tiled tour with individual photos.
 function browseE(list){
- return `${topSearch()}<header>${toolbar(list)}</header>`+
- collection(list,h=>`<article class="tile">${cardPicture(h)}${btn('open:'+h.id,`<b>${h.name}</b><small>${h.city.split(',')[0]}, ${stars(h)}</small>${status(h)}${cardPrice(h)}`,'cardtext')}</article>`,'tiles')
+ const pool=list;list=byRoom(pool)
+ return `${topSearch()}<header>${toolbar(list)}</header>${roomBar(pool)}`+
+ (pool.length&&!list.length?"":collection(list,h=>`<article class="tile">${roomPic(h)}${btn('open:'+h.id,`<b>${h.name}</b><small>${h.city.split(',')[0]}, ${stars(h)}</small>${status(h)}${cardPrice(h)}`,'cardtext')}</article>`,'tiles'))
 }
 function detailE(h){
  return `${mast(h)}<div class="intro"><h1>${h.name}</h1>${sub(h)}</div>
- <div class="mosaic ${h.photos.length===2?'duo':''}">${h.photos.slice(0,3).map((label,i)=>btn('photo:'+h.id+':'+i,image(h,i)+(i===Math.min(2,h.photos.length-1)?`<span>${icon('grid')} All ${h.photos.length}</span>`:''),'tilephoto','View '+label)).join('')}</div>
+ <div class="mosaic ${h.photos.length===2?'duo':''}">${roomOrder(h).slice(0,3).map((i,j)=>btn('photo:'+h.id+':'+i,image(h,i)+(j===Math.min(2,h.photos.length-1)?`<span>${icon('grid')} All ${h.photos.length}</span>`:''),'tilephoto','View '+h.photos[i])).join('')}</div>
  <div class="intro">${facts(h)}${proof(h)}${stay()}${cancel()}</div>`
 }
 
 // F • Map and guide. Pins and preview cards share IDs. On a detail page the map is last.
 function browseF(list){
- return `<header>${searchBar(true)}</header><div class="mapbody">${list.length?mapPanel(list):empty()}</div>`
+ return `<header>${searchBar(true)}</header>${districtMenu()}<div class="mapbody">${list.length?mapPanel(list):empty()}</div>`
 }
 function detailF(h){
  const jump=(id,text)=>btn('jump:'+id,text,'jump')
@@ -3994,7 +4597,7 @@ const byOutcome=list=>outcome==='all'?list:list.filter(outcomeTest[outcome])
 const outcomeCount=(list,k)=>(k==='all'?list:list.filter(outcomeTest[k])).length
 const outcomeChips=list=>`<div class="outcomes" role="group" aria-label="Badges">${outcomes.map(([k,label])=>btn('outcome:'+k,`${label}<b>${outcomeCount(list,k)}</b>`,'chip'+(outcome===k?' chosen':''),'',`aria-pressed="${outcome===k}"`)).join('')}</div>`
 const pickBtn=h=>{const on=picked.includes(h.id);return btn('gpick:'+h.id,icon(on?'check':'plus')+'Compare','pickbtn'+(on?' on':''),(on?'Remove ':'Add ')+h.name+(on?' from':' to')+' the comparison',`aria-pressed="${on}"`)}
-const trayG=()=>picked.length?`<div class="gtray" aria-live="polite"><span class="traypics">${picked.map(id=>image(homes[id])).join('')}</span><span>${picked.length} of 3 picked</span>${btn('gcompare','Compare','primary','',picked.length<2?'disabled':'')}</div>`:''
+const trayG=()=>picked.length?`<div class="gtray" aria-live="polite"><span class="traypics">${picked.map(id=>btn("gpick:"+id,image(homes[id])+icon("x"),"unpick","Remove "+homes[id].name)).join('')}</span><span>${picked.length} of 3</span>${btn('gcompare','Compare','primary','',picked.length<2?'disabled':'')}</div>`:''
 const emptyG=all=>needsOf(q).length?`<div class="empty">${icon('search')}<h2>No homes fit everything you picked</h2><p>${plural(results({...q,needs:[]}).length,'stay')} match your search without them.</p>${btn('tneedclear','Clear your trip picks','primary')}</div>`:empty()
 function browseG(all){
  const list=byOutcome(all)
@@ -4018,10 +4621,10 @@ function compareG(){
  const names=[...new Set(items.flatMap(h=>h.checks.map(c=>c[0])))].sort((a,b)=>items.filter(h=>h.checks.some(c=>c[0]===b)).length-items.filter(h=>h.checks.some(c=>c[0]===a)).length)
  const cell=(h,k)=>{const c=h.checks.find(c=>c[0]===k);return c?`<td class="${c[1]==='pass'?'ok':'warn'}">${signOf(c[1]==='pass'?'ok':'warn')}${c[1]==='pass'?'Passed':'Needs attention'}</td>`:`<td class="none">${h.report?'Not checked':'No report'}</td>`}
  const line=(label,fn,cls='')=>`<tr><th scope="row">${label}</th>${items.map(h=>`<td class="${cls}">${fn(h)}</td>`).join('')}</tr>`
- panel('Compare homes',`<p>${span(q,true)}, ${party(q)}.</p><div class="comparewrap"><table class="gtable"><thead><tr><td></td>${items.map(h=>`<th scope="col">${btn('open:'+h.id,image(h)+'<span>'+h.name+'</span>','gopen')}</th>`).join('')}</tr></thead><tbody>
- ${line('Trip total',h=>price(h),'num')}${line('Sleeps',h=>h.max,'num')}${line('Bedrooms',h=>rooms(h))}${line('Area',h=>areaOf(h))}${line('Inspected',h=>h.report||'None')}
- ${names.map(k=>`<tr><th scope="row">${k}</th>${items.map(h=>cell(h,k)).join('')}</tr>`).join('')}
- </tbody></table></div>${btn('gclear','Clear the comparison','outline fullwidth')}`,'comparesheet')
+ panel('Compare homes',`<p>${span(q,true)}, ${party(q)}.</p>${compareIntro(items)}<div class="comparewrap"><table class="gtable"><thead><tr><td></td>${items.map(h=>`<th scope="col">${btn('open:'+h.id,image(h)+'<span>'+h.name+'</span>','gopen')}</th>`).join('')}</tr></thead><tbody>
+ ${line('Trip total',h=>price(h)+(cost(h).total===Math.min(...items.map(a=>cost(a).total))&&items.some(a=>cost(a).total>cost(h).total)?'<small class="lowmark">Lowest</small>':''),'num')}${needsOf(q).map(id=>line(needLabel(id),h=>needOk(h,id)?id==='baby'?babyGear[h.id]:'Yes':'No')).join('')}${line('Sleeps',h=>h.max,'num')}${line('Bedrooms',h=>rooms(h))}${line('Area',h=>areaOf(h))}${line('Inspected',h=>h.report||'None')}${line('Badges',h=>showBadges(h)?badgeLine(h):'None shown')}
+ ${names.filter(k=>!items.every(h=>h.checks.some(c=>c[0]===k&&c[1]==='pass'))).map(k=>`<tr><th scope="row">${k}</th>${items.map(h=>cell(h,k)).join('')}</tr>`).join('')}
+ </tbody></table></div><p>All totals include taxes and fees. Free cancellation before ${cutoff(q)}.</p>${btn('gclear','Clear the comparison','outline fullwidth')}`,'comparesheet')
 }
 function pcFindResults(all){
  const list=all
@@ -4113,7 +4716,7 @@ function recordDoc(h){
  <ol class="timeline">
  ${open.length?`<li class="warn"><b>Open, waiting on the host</b>${open.map(t=>`<p><strong>${t[0]}.</strong> ${t[2]}${t.stateText?' '+t.stateText:''}</p>`).join('')}</li>`:''}
  ${days.map(d=>`<li><b>${d}</b>${ev[d].map(x=>`<p>${x}</p>`).join('')}</li>`).join('')}
- <li><b>${h.report}, inspection visit</b>${h.checks.some(c=>c[1]!=='pass')?`<ul>${h.checks.filter(c=>c[1]!=='pass').map(([k])=>`<li class="warn">${signOf('warn')}<span>${k}</span><small>Needs attention</small></li>`).join('')}</ul>`:extraBadges(h).length?`<p>Earned ${extraBadges(h).join(', ')}.</p>`:''}</li>
+ <li><b>${h.report}, inspection visit</b>${h.checks.some(c=>c[1]!=='pass')?`<ul>${h.checks.filter(c=>c[1]!=='pass').map(([k])=>`<li class="warn">${signOf('warn')}<span>${k}</span><small>Needs attention</small></li>`).join('')}</ul>`:extraBadges(h).length?`<p>Earned ${badgeLine(h)}</p>`:''}</li>
  ${h.notProvided.length?`<li><b>Not provided</b><p>${h.notProvided.join(', ')}</p></li>`:''}
  ${h.safety.filter(x=>!/smoke alarm|fire extinguisher/i.test(x)).length?`<li><b>What the listing names</b><p>${h.safety.filter(x=>!/smoke alarm|fire extinguisher/i.test(x)).join(', ')}</p></li>`:''}
  </ol><p class="scope">The visit followed GuestGuard checklist ${r.rubric}. Conditions can change after a visit.</p>
@@ -4143,37 +4746,37 @@ function mustLine(h){
  return `<span class="mustline ${cls}">${icon('list-checks')}Must-haves: ${parts.join(', ')}</span>`
 }
 const visitLine=h=>`<small class="visitline">${h.report?'Inspected '+h.report:'No visit on file'}</small>`
-const jRows=list=>`<div class="collection findlist">${list.map(h=>`<article class="findrow">${btn('open:'+h.id,`${image(h)}<span class="findcopy"><b>${h.name}</b><small>${areaOf(h)}, ${brief(h)}</small>${findLine(h)}${mustLine(h)}${visitLine(h)}<span class="findprice"><strong>${price(h)}</strong><small>total</small></span></span>`,'openfind')}<div class="findtools">${heart(h)}${pickBtn(h)}</div></article>`).join('')}</div>`
+const jRows=list=>`<div class="collection findlist">${list.map(h=>`<article class="findrow">${btn('open:'+h.id,`${image(h)}<span class="findcopy"><b>${h.name}</b><small>${areaOf(h)}, ${brief(h)}</small>${findLine(h)}${mustLine(h)}${showBadges(h)?visitLine(h):""}<span class="findprice"><strong>${price(h)}</strong><small>total</small></span></span>`,'openfind')}<div class="findtools">${heart(h)}${pickBtn(h)}</div></article>`).join('')}</div>`
 const resultBtn=()=>''
 function browseJ(all){
  const list=all
  return `${topSearch()}<header><div class="musthead">${tripChips()}</div>
- <div class="toolbar"><b>${plural(list.length,'stay')}</b><div>${resultBtn()}${priceChip()}${btn('sort',icon('sort')+(q.sort==='Featured'?'Sort':q.sort))}</div></div></header>`+
- (list.length?jRows(list):emptyG(all))+trayG()
+ <div class="toolbar"><b>${plural(list.length,'stay')}</b><div>${priceChip()}${btn('sort',icon('sort')+(q.sort==='Featured'?'Sort':q.sort))}${btn('map',icon('map')+'Map')}</div></div></header>`+
+ `<div class="shortslot">${shortlist(list)}</div>`+(list.length?jRows(list):emptyG(all))+trayG()
 }
 function jHead(h){
  const f=findOf(h)
- return `<div class="jhead ${f.cls}">${icon(f.glyph)}<div><b>${h.report?f.text:'No inspection on file'}</b><small>${h.report?'Inspected '+h.report+'.':'Ask the host about alarms and the way out before you book.'}</small></div></div>`
+ return certified(h)?compactRecord(h):`<div class="jhead ${f.cls}">${icon(f.glyph)}<div><b>${h.report?findHTML(h):'No inspection on file'}</b><small>${h.report?'Inspected '+h.report+'.':'Ask the host about alarms and the way out before you book.'}</small></div></div>`
 }
 function jMust(h){
  if(!needsOf(q).length)return ''
- return `<section class="jmust"><h2>Fits your trip</h2><ul class="tripfit">${needsOf(q).map(id=>{const [,label,,seal]=NEEDS.find(n=>n[0]===id),ok=needOk(h,id);return `<li class="${ok?'ok':'none'}">${icon(ok?'circle-check':'minus')}<span>${label}</span><small>${ok?(seal?'Badge earned at the inspection':'Listed by the host'):'Not listed'}</small></li>`}).join('')}</ul></section>`
+ return `<section class="jmust"><h2>Fits your trip</h2><ul class="tripfit">${needsOf(q).map(id=>{const [,label,,seal]=NEEDS.find(n=>n[0]===id),ok=needOk(h,id);return `<li class="${ok?'ok':'none'}">${icon(ok?'circle-check':'minus')}<span>${label}</span><small>${ok?(seal?'Inspection badge':(id==='baby'?babyGear[h.id]+' (host)':'Listed by the host')):'Not listed'}</small></li>`}).join('')}</ul></section>`
 }
 function detailJ(h){
- return `${mast(h)}${hero(h)}<div class="intro"><h1>${h.name}</h1><p class="arealine">${areaOf(h)}</p>${facts(h)}${jHead(h)}${jMust(h)}${recordDoc(h)}<h2>Your stay</h2>${stay()}${cancel()}</div>`
+ return `${mast(h)}${hero(h)}<div class="intro"><h1>${h.name}</h1><p class="arealine">${areaOf(h)}</p>${facts(h)}${jHead(h)}${stay()}${cancel()}${compareAtHome(h)}${jMust(h)}${recordDoc(h)}</div>`
 }
 function pcJResults(all){
  const list=all
  return `<div class="wrapPC budgetlayout glayout jlayout"><aside class="choicesRail">${tripRail()}
  ${priceBox(q,'rail')}
  ${btn('reset','Clear all filters','under')}</aside>
- <div class="tablelist"><h1>Stays in ${q.area}</h1>${filterstrip(list,`<small>${cost(homes[0]).nights}, Includes taxes &amp; fees</small>`)}
- <div class="roomtable"><div class="headingrow g"><span>Home</span><span>Inspection</span><span>Sleeps</span><span>Trip total</span></div>
- ${list.map(h=>`<div class="tablerow g">${btn('open:'+h.id,`<span class="summary">${image(h)}<span><b>${h.name}</b><small>${areaOf(h)}</small><small>${brief(h)}</small></span></span><span class="findcell">${findLine(h)}${mustLine(h)}<small>${h.report?'Visit '+h.report:'Ask the host'}</small></span><span>${h.max}</span><span class="amount">${price(h)}<small>${usd(h.rate)} / night</small></span>`,'tableresult g')}${pickBtn(h)}</div>`).join('')}
+ <div class="tablelist"><h1>Stays in ${q.area}</h1>${filterstrip(list,`<small>${cost(homes[0]).nights}, includes taxes &amp; fees</small>`)}
+ <div class="shortslot">${shortlist(list)}</div><div class="roomtable"><div class="headingrow g"><span>Home</span><span>Inspection</span><span>Sleeps</span><span>Trip total</span></div>
+ ${list.map(h=>`<div class="tablerow g">${btn('open:'+h.id,`<span class="summary">${image(h)}<span><b>${h.name}</b><small>${areaOf(h)}</small><small>${brief(h)}</small></span></span><span class="findcell">${findLine(h)}${mustLine(h)}${showBadges(h)?'<small>Inspected '+h.report+'</small>':''}</span><span>${h.max}</span><span class="amount">${price(h)}<small>${usd(h.rate)} / night</small></span>`,'tableresult g')}<div class="comparetools">${heart(h)}${pickBtn(h)}</div></div>`).join('')}
  ${list.length?'':emptyG(all)}</div>${trayG()}</div></div>`
 }
 function pcJHome(h){
- return `<div class="wrapPC">${pcReturn(h)}<div class="pcColumns reccols"><div class="reading"><h1>${h.name}</h1>${pcInfo(h)}${jHead(h)}${jMust(h)}${recordDoc(h)}${pcMore(h)}</div><div class="recside">${hero(h,'costphoto')}${pcBook(h)}</div></div></div>`
+ return `<div class="wrapPC">${pcReturn(h)}<div class="pcColumns reccols"><div class="reading"><h1>${h.name}</h1>${pcInfo(h)}${jHead(h)}${compareAtHome(h)}${jMust(h)}${recordDoc(h)}${pcMore(h)}</div><div class="recside">${hero(h,'costphoto')}${pcBook(h)}</div></div></div>`
 }
 
 
@@ -4184,24 +4787,24 @@ const hostIds=[6,18,16]
 const hostHomes=()=>hostIds.map(i=>homes[i])
 function shortFind(h,tiny=false){
  const f=findOf(h),n=issuesOf(h).length
- const text=!h.report?(tiny?'No report':'No inspection on file'):n?(tiny?plural(n,'open item'):plural(n,'item')+' need'+(n>1?'':'s')+' attention'):(tiny?'Nothing open':findOf(h).text)
+ const text=!h.report?(tiny?'No report':'No inspection on file'):n?(tiny?plural(n,'open item'):plural(n,'item')+' need'+(n>1?'':'s')+' attention'):(tiny?h.report:findOf(h).text)
  return {cls:f.cls,glyph:f.glyph,text}
 }
 const onPhoto=(h,tiny=false)=>{if(showBadges(h))return `<span class="onphoto ok">${badgeLine(h,tiny?'imgsonly':'')}</span>`;const f=shortFind(h,tiny);return `<span class="onphoto ${f.cls}">${icon(f.glyph)}${f.text}</span>`}
 const kPicture=(h,tiny=false)=>cardPicture(h).replace(/<\/div>$/,onPhoto(h,tiny)+'</div>')
 const ribbon=h=>`<div class="kribbon">${h.photos.slice(1,5).map((t,i)=>btn('photo:'+h.id+':'+(i+1),image(h,i+1),'ribthumb','See '+t+' at '+h.name)).join('')}</div>`
-const kCard=h=>`<article class="kcard" data-link="${h.id}">${kPicture(h)}${ribbon(h)}${btn('open:'+h.id,`<span class="kline"><b>${h.name}</b><span>${price(h)} total</span></span><small>${areaOf(h)}, ${brief(h)}</small>${mustLine(h)}`,'ktext')}</article>`
+const kCard=h=>`<article class="kcard" data-link="${h.id}"><div class="filmstage">${kPicture(h)}<span class="filmcap" aria-live="polite" hidden></span></div>${btn('open:'+h.id,`<span class="kline"><b>${h.name}</b><span>${price(h)} total</span></span><small>${areaOf(h)}<span class="factbreak"></span>${brief(h)}</small>${tripReason(h)}${mustLine(h)}`,'ktext')}${film(h)}</article>`
 const lTile=h=>`<article class="ltile" data-link="${h.id}">${kPicture(h,true)}${btn('open:'+h.id,`<b>${h.name}</b><small>${areaOf(h)}</small><span>${price(h)} total</span>${mustLine(h)}`,'ltext')}</article>`
 const kList=all=>all
-const tripChips=()=>`<div class="needchips tripchips" role="group" aria-label="Your trip"><span class="chiplabel">Your trip</span>${NEEDS.map(([id,label,,seal])=>{const on=needsOf(q).includes(id),n=on?0:tripCount(q,id);return btn('tneed:'+id,(on?icon('check'):seal?`<i class="tripseal ${seal}" aria-hidden="true"></i>`:icon('plus'))+label+(on?'':`<b>${n}</b>`),'chip'+(on?' chosen':''),'',`aria-pressed="${on}"${!on&&!n?' disabled':''}`)}).join('')}</div>`
+const tripChips=()=>`<div class="needchips tripchips" role="group" aria-label="Your trip"><span class="chiplabel">Your trip</span>${[...NEEDS].sort((a,b)=>Number(needsOf(q).includes(b[0]))-Number(needsOf(q).includes(a[0]))).map(([id,label,,seal])=>{const on=needsOf(q).includes(id),n=on?0:tripCount(q,id);return btn('tneed:'+id,(on?icon('check'):seal?`<i class="tripseal ${seal}" aria-hidden="true"></i>`:icon('plus'))+label+(on?'':`<b>${n}</b>`),'chip'+(on?' chosen':''),'',`aria-pressed="${on}"${!on&&!n?' disabled':''}`)}).join('')}</div>`
 const tripRail=()=>`<h2>Your trip</h2>${NEEDS.map(([id,label])=>{const on=needsOf(q).includes(id),n=on?0:tripCount(q,id);return btn('tneed:'+id,`<span>${on?icon('check'):''}</span>${label}${on?'':`<b>${n}</b>`}`,'picktag','',`aria-pressed="${on}"${!on&&!n?' disabled':''}`)}).join('')}`
 const labelled=()=>tripChips()
 const kTools=list=>`<div class="toolbar"><b>${plural(list.length,'stay')}</b><div>${resultBtn()}${priceChip()}${btn('sort',icon('sort')+(q.sort==='Featured'?'Sort':q.sort))}</div></div>`
 function browseK(all){
  const list=kList(all)
- return `${topSearch()}<header><div class="kmust">${labelled()}</div>${kTools(list)}</header>`+
+ return `${topSearch()}<header><div class="kmust">${labelled()}</div>${toolbar(list)}</header>`+
  (list.length?`<div class="collection kfeed">${list.map(kCard).join('')}</div>`:emptyG(all))+
- `<div class="floatpill">${btn('map',icon('map')+'Map','pill')}</div>`
+ ''
 }
 function kPins(list){
  return list.map(a=>{const f=findOf(a);return `<button class="pin kpin ${f.cls} ${a.id===pin?'here':''}" data-act="pin:${a.id}" aria-label="${a.name}, ${price(a)}, ${shortFind(a).text}" aria-pressed="${a.id===pin}"><b>${icon(f.glyph)}${price(a)}</b></button>`}).join('')
@@ -4226,21 +4829,21 @@ function browseL(all){
  const hint=sheetAt===2?'Pull down for the map':sheetAt===0?'Pull up for the list':'Pull up for more'
  return `<div class="lwrap at${sheetAt}"><div class="kmaptop">${searchBar()}</div>${kCanvas(list)}
  ${sheetAt===0&&sel?`<div class="lpicked">${mapCard(sel)}</div>`:''}
- <section class="lsheet" aria-label="Stays">${btn('sheet',`<i class="grip"></i><b>${plural(list.length,'stay')}</b><small>${hint}</small>`,'grab','',`aria-label="${plural(list.length,'stay')}. ${sheetAt===2?'Show the map':'Show more of the list'}"`)}
+ <section class="lsheet" aria-label="Stays">${layoutRail()}${btn('sheet',`<i class="grip"></i><b>${plural(list.length,'stay')}</b>`,'grab','',`aria-label="${plural(list.length,'stay')}. ${sheetAt===2?'Show the map':'Show more of the list'}"`)}
  <div class="lbody"><div class="kmust">${labelled()}</div><div class="toolbar"><span></span><div>${resultBtn()}${priceChip()}${btn('sort',icon('sort')+(q.sort==='Featured'?'Sort':q.sort))}</div></div>
  ${list.length?`<div class="ltiles">${list.map(h=>lTile(h)).join('')}</div>`:emptyG(all)}</div></section>
- ${sheetAt===2?`<div class="floatpill">${btn('sheetto:0',icon('map')+'Map','pill')}</div>`:''}</div>`
+ </div>`
 }
 const roomStrip=h=>`<section class="roomstrip"><h2>Room tour</h2><div class="tourstrip">${h.photos.map((t,i)=>btn('photo:'+h.id+':'+i,image(h,i)+'<span>'+t+'</span>','room')).join('')}</div></section>`
 const whereBlock=h=>`<section class="where"><div class="row"><h2>Where you’ll stay</h2>${btn('mapat:'+h.id,'Open map','inline')}</div><p>${areaOf(h)}. The exact address comes with the booking.</p>${btn('mapat:'+h.id,`<span class="minimap">${terrain(h.x,h.y,46,20,false)}<span class="localpin">${icon('map-pin')}${h.hood}</span></span>`,'mapbtn','Open '+h.name+' on the map')}</section>`
-const kBody=h=>`<div class="intro"><h1>${h.name}</h1><p class="arealine">${areaOf(h)}</p>${facts(h)}${jHead(h)}</div>${roomStrip(h)}<div class="intro">${whereBlock(h)}${jMust(h)}${recordDoc(h)}<h2>Your stay</h2>${stay()}${cancel()}</div>`
+const kBody=(h,showRooms=false)=>`<div class="intro"><h1>${h.name}</h1><p class="arealine">${areaOf(h)}</p>${facts(h)}${jHead(h)}${stay()}${cancel()}</div>${showRooms?roomStrip(h):""}<div class="intro">${jMust(h)}${recordDoc(h)}</div>`
 function detailK(h){
  return `${mast(h)}<div class="mosaic kmosaic">${h.photos.slice(0,3).map((label,i)=>btn('photo:'+h.id+':'+i,image(h,i)+(i===2?`<span>${icon('grid')} All ${h.photos.length}</span>`:''),'tilephoto','View '+label)).join('')}${onPhoto(h)}</div>${kBody(h)}`
 }
-function detailL(h){return `${mast(h)}${hero(h,'lhero',onPhoto(h))}${kBody(h)}`}
+function detailL(h){return `${mast(h)}${hero(h,'lhero',onPhoto(h))}${kBody(h,true)}`}
 function pcKHead(list,hide=true){
  return `<div class="kdhead"><div class="row"><h1>Stays in ${q.area}</h1><span>${plural(list.length,'stay')}, totals include taxes and fees</span></div>
- <div class="kdtools">${labelled()}<div class="row">${resultBtn()}${btn('sort',icon('sort')+q.sort,'chip')}${btn('filters',icon('filter')+'Filters','chip')}${hide?btn('togglemap',icon('map')+(mapHidden?'Show map':'Hide map'),'chip'):''}</div>${priceBox(q,'strip')}</div></div>`
+ <div class="kdtools">${labelled()}<div class="row">${resultBtn()}${btn('sort',icon('sort')+q.sort,'chip')}${btn('filters',icon('filter')+'Filters'+(filterNumber()?' ('+filterNumber()+')':''),'chip')}${hide?btn('togglemap',icon('map')+(mapHidden?'Show map':'Hide map'),'chip'):''}</div>${priceBox(q,'strip')}</div></div>`
 }
 function pcKResults(all){
  const list=kList(all)
@@ -4248,21 +4851,26 @@ function pcKResults(all){
 }
 function pcLResults(all){
  const list=kList(all)
- return `<div class="ldesk"><div class="maprail kmaprail">${kCanvas(list)}</div><div class="resultfeed">${pcKHead(list,false)}${list.length?`<div class="ltiles">${list.map(h=>lTile(h)).join('')}</div>`:emptyG(all)}</div></div>`
+ return `<div class="ldesk ratio${mapRatio}"><div class="maprail kmaprail">${kCanvas(list)}</div><div class="resultfeed">${layoutRail(true)}${pcKHead(list,false)}${list.length?`<div class="ltiles">${list.map(h=>lTile(h)).join('')}</div>`:emptyG(all)}</div></div>`
 }
 function pcKHome(h){
  return `<div class="wrapPC wideset">${pcReturn(h)}<div class="row tourtitle"><h1>${h.name}</h1>${btn('photo:'+h.id+':0',icon('grid')+'Room tour','outline')}</div>
  <div class="tourset ktour">${h.photos.map((_,i)=>pcPhoto(h,i)).join('')}${onPhoto(h)}</div>
- <div class="pcColumns reccols"><div class="reading">${pcInfo(h)}${jHead(h)}${whereBlock(h)}${jMust(h)}${recordDoc(h)}${below(h,'K')}</div>${pcBook(h)}</div></div>`
+ <div class="pcColumns reccols"><div class="reading">${pcInfo(h)}${jHead(h)}${jMust(h)}${recordDoc(h)}${below(h,'K')}</div>${pcBook(h)}</div></div>`
 }
 function pcLHome(h){
- return `<div class="wrapPC">${pcReturn(h)}<div class="pcColumns reccols"><div class="reading"><h1>${h.name}</h1>${pcInfo(h)}${jHead(h)}${roomStrip(h)}${whereBlock(h)}${jMust(h)}${recordDoc(h)}${below(h,'L')}</div><div class="recside">${hero(h,'costphoto',onPhoto(h))}${pcBook(h)}</div></div></div>`
+ return `<div class="wrapPC">${pcReturn(h)}<div class="pcColumns reccols"><div class="reading"><h1>${h.name}</h1>${pcInfo(h)}${jHead(h)}${roomStrip(h)}${jMust(h)}${recordDoc(h)}${below(h,'L')}</div><div class="recside">${hero(h,'costphoto',onPhoto(h))}${pcBook(h)}</div></div></div>`
 }
 function kPinClick(b,n){
  const h=homes[n]
  if(b.dataset.cluster&&scale<3){scale=Math.min(3,scale+1);center=[h.x,h.y];pin=n;moved=true;rerender();return true}
  pin=n
- if(mode==='L'&&!desktop){sheetAt=0;rerender();$('#app .pin.here')?.focus({preventScroll:true});return true}
+ if(mode==='L'&&!desktop){if(matchMedia('(max-height:560px) and (orientation:landscape)').matches){
+  all('#app .ltiles .ltile').forEach(t=>t.classList.toggle('atpin',+t.dataset.link===n))
+  $('#app .ltile.atpin')?.scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'})
+  all('#app .lwrap .pin').forEach(t=>{t.classList.toggle('here',t===b);t.setAttribute('aria-pressed',String(t===b))})
+  return true
+ }sheetAt=0;rerender();$('#app .pin.here')?.focus({preventScroll:true});return true}
  pinChange(n)
  const card=$('#app .mapcard[data-card="'+n+'"]')
  all('#app .mapcard').forEach(c=>c.classList.toggle('on',c===card))
@@ -4430,7 +5038,7 @@ function loadTints(){
  })()
 }
 const mCard=h=>{const f=shortFind(h);return `<article class="mcard" data-link="${h.id}" data-tint="${h.id}" style="${tintStyle(h)}"><div class="mphoto" data-vt="${h.id}">${cardPicture(h)}</div>
- ${btn('open:'+h.id,`<span class="mname">${h.name}</span><span class="mmeta"><span>${areaOf(h)}</span><span>${brief(h)}</span></span><span class="mfoot">${showBadges(h)?badgeLine(h,'mres'):`<span class="mres">${icon(f.glyph)}${f.text}</span>`}<b>${price(h)}</b></span>${mustLine(h)}`,'mband')}</article>`}
+ ${btn('open:'+h.id,`<span class="mname">${h.name}</span><span class="mmeta"><span>${areaOf(h)}</span><span>${brief(h)}</span></span><span class="mfoot">${showBadges(h)?badgeLine(h,'mres'):`<span class="mres">${icon(f.glyph)}${f.text}</span>`}<b>${price(h)}</b></span>${mustLine(h)}`,'mband')}${localNote(h)}</article>`}
 function browseM(all){
  const list=kList(all)
  return `<div class="mbrowse"><header class="mtop">${searchBar()}</header>
@@ -4440,12 +5048,12 @@ function browseM(all){
 }
 function mResultBand(h){
  const f=shortFind(h)
- return `<div class="mresult">${icon(f.glyph)}<span><b>${findOf(h).text}</b><small>${h.report?'Inspected '+h.report+'. The full record is below.':'Ask the host whether an inspection is booked.'}</small></span></div>`
+ return `<div class="mresult">${icon(f.glyph)}<span><b>${findHTML(h)}</b><small>${h.report?'Inspected '+h.report+'. The full record is below.':'Ask the host whether an inspection is booked.'}</small></span></div>`
 }
 function detailM(h){
  return `${mast(h)}<div class="mhero" data-vt="${h.id}">${hero(h,'mheroimg')}</div>
- <div class="mtitle" data-tint="${h.id}" style="${tintStyle(h)}"><h1>${h.name}</h1><p>${areaOf(h)}</p>${facts(h)}${mResultBand(h)}</div>
- ${roomStrip(h)}<div class="intro">${whereBlock(h)}${jMust(h)}${recordDoc(h)}<h2>Your stay</h2>${stay()}${cancel()}</div>`
+ <div class="mtitle" data-tint="${h.id}" style="${tintStyle(h)}"><h1>${h.name}</h1><p>${areaOf(h)}</p>${facts(h)}</div>
+ <div class="intro quickvisit">${compactRecord(h)}${stay()}${cancel()}</div><div class="intro localmore">${btn("neighbors:"+h.id,icon("map-pin")+"Explore nearby stays"+icon("chevron-right"),"inline")}</div>${roomStrip(h)}<div class="intro">${jMust(h)}${recordDoc(h)}</div>`
 }
 function pcMResults(all){
  const list=kList(all)
@@ -4454,7 +5062,7 @@ function pcMResults(all){
 function pcMHome(h){
  return `<div class="wrapPC">${pcReturn(h)}<div class="mdhero" data-vt="${h.id}">${[0,1,2].map(i=>pcPhoto(h,i)).join('')}</div>
  <div class="mtitle mwide" data-tint="${h.id}" style="${tintStyle(h)}"><div><h1>${h.name}</h1><p>${areaOf(h)}</p>${facts(h)}</div>${mResultBand(h)}</div>
- <div class="pcColumns reccols"><div class="reading">${roomStrip(h)}${whereBlock(h)}${jMust(h)}${recordDoc(h)}${below(h,'M')}</div>${pcBook(h)}</div></div>`
+ <div class="pcColumns reccols"><div class="reading">${btn("neighbors:"+h.id,icon("map-pin")+"Explore nearby stays"+icon("chevron-right"),"inline")}${roomStrip(h)}${jMust(h)}${recordDoc(h)}${below(h,'M')}</div>${pcBook(h)}</div></div>`
 }
 const mAim=(h,box)=>[h.x,h.y-.16*mapBounds(box)[1]]
 function mFollow(id,box){
@@ -4475,8 +5083,8 @@ function mEnhance(el){
  mFollow(pin)
  const head=el.querySelector('.mhead')
  if(!head||desktop)return
- const inner=head.firstElementChild,box=inner.querySelector('.mapcanvas'),min=104
- const max=Math.round(Math.min(340,sc.clientHeight*.46))
+ const inner=head.firstElementChild,box=inner.querySelector('.mapcanvas'),min=86
+ const max=Math.round(Math.max(110,Math.min(208,sc.clientHeight*.27)))
  el.querySelector('.mbrowse').style.setProperty('--mmax',max+'px')
  let top=0;for(let n=head;n&&n!==sc;n=n.offsetParent)top+=n.offsetTop
  let last=-1,ticking=false
@@ -4485,7 +5093,7 @@ function mEnhance(el){
   const hgt=Math.max(min,Math.min(max,max-Math.max(0,sc.scrollTop-top)))
   if(hgt===last)return
   last=hgt;inner.style.height=hgt+'px'
-  const strip=hgt<150
+  const strip=hgt<104
   inner.classList.toggle('strip',strip)
   if(strip!==mStrip){mStrip=strip;if(strip){scale=2;center=mAim(homes[pin],box)}else{scale=1;center=[50,454]}}
   paintMap(box)
@@ -4686,6 +5294,7 @@ function nextPage(target){
 function switchDir(target){
  if(!directions[target]||target===mode)return
  const next=nextPage(target)
+ if(!newNav.includes(target))role='travel'
  route(next,home.id,target,next===page)
 }
 function setDevice(dk){
@@ -4704,13 +5313,23 @@ function paneHTML(x,i){
  <select data-panedir="${i}" aria-label="Design in pane ${i+1}">${Object.entries(directions).map(([k,[t]])=>`<option value="${k}" ${k===x.d?'selected':''}>${shown[k]}: ${t}</option>`).join('')}</select>
  <div class="segment">${btn('panedev:'+i+':0',icon('phone'),x.dk?'':'on','Mobile',`aria-pressed="${!x.dk}"`)}${btn('panedev:'+i+':1',icon('desktop'),x.dk?'on':'','Desktop',`aria-pressed="${x.dk}"`)}</div>
  ${btn('paneopen:'+i,'Open','inline','Open this design on its own')}${panes.length>1?ib('paneclose:'+i,'x','Remove this pane'):''}</div>
- <iframe src="${paneSrc(x)}" title="${x.d}: ${directions[x.d][0]}, ${x.dk?'desktop':'mobile'}"></iframe></section>`
+ <iframe src="${paneSrc(x)}" title="${shown[x.d]}: ${directions[x.d][0]}, ${x.dk?'desktop':'mobile'}"></iframe></section>`
 }
 const compareHTML=()=>`<div class="comparewrap">${panes.map(paneHTML).join('')}</div>`
 function openCompare(){
  if(page!=='board'){const other=Object.keys(directions).find(k=>k!==mode&&photoDirs.includes(k))||'K';panes=[{d:mode,dk:desktop},{d:other,dk:desktop}];cmpPage=['map','list'].includes(page)?'browse':page;cmpId=home.id}
  else{panes=[{d:'K',dk:desktop},{d:'M',dk:desktop}];cmpPage=stage;cmpId=home.id}
  remember();page='compare';history.pushState({origin,y:0},'',cmpHash());render()
+}
+let suppressTripUntil=0,applyingPeer=false
+function syncTrip(){return {trip:q,areas:areaIds,who:role}}
+function receiveTrip(m){
+ if(!m.trip)return false
+ const changed=JSON.stringify(q)!==JSON.stringify(m.trip)||JSON.stringify(areaIds)!==JSON.stringify(m.areas)
+ q=m.trip;areaIds=m.areas||[]
+ if(m.who&&newNav.includes(mode))role=m.who
+ if(changed){pin=results()[0]?.id||0;scale=1;center=[50,454]}
+ return changed
 }
 const paneFrame=i=>root.querySelector(`.pane[data-pane="${i}"] iframe`)
 function tellPane(i,msg){paneFrame(i)?.contentWindow?.postMessage({gg:1,...msg},'*')}
@@ -4721,13 +5340,19 @@ window.addEventListener('message',e=>{
  if(!m||!m.gg)return
  if(embedded&&e.source===window.parent){
   if(m.badge){badgeStyle=m.badge;document.documentElement.dataset.badge=m.badge;rerender();return}
+   if(m.state){
+    applyingPeer=true
+    const changed=receiveTrip(m.state)
+    if(changed)render()
+    applyingPeer=false
+   }
   if(m.go){
    if(m.role&&newNav.includes(mode))role=m.role
    let to=m.go
    if(rolePages[to]&&!newNav.includes(mode))return
    if(to==='map'&&!photoDirs.includes(mode))to='browse'
    if(to===page&&m.id===home.id)return
-   route(to,m.id)
+   applyingPeer=true;routeNow(to,m.id);applyingPeer=false
   }
   if(m.dir)switchDir(m.dir)
   if('device' in m)setDevice(m.device)
@@ -4736,11 +5361,13 @@ window.addEventListener('message',e=>{
  if(page!=='compare'||!m.nav)return
  const i=[...root.querySelectorAll('.pane iframe')].findIndex(f=>f.contentWindow===e.source)
  if(i<0)return
+  if(m.first){tellPane(i,{state:syncTrip()});return}
+  if(m.state&&cmpLinked){q=m.state.trip;areaIds=m.state.areas||[];persistTrip()}
  if(m.mode)panes[i].d=m.mode
  if(['browse','home','map','saved','trips','messages',...Object.keys(rolePages)].includes(m.nav)){cmpPage=m.nav;cmpId=m.id}
  history.replaceState(history.state,'',cmpHash())
  const sel=root.querySelector(`[data-panedir="${i}"]`);if(sel)sel.value=panes[i].d
- if(cmpLinked)syncPanes({go:m.nav,id:m.id,role:m.role},i)
+ if(cmpLinked)syncPanes({go:m.nav,id:m.id,role:m.role,state:m.state},i)
 })
 if(embedded)document.body.classList.add('embedded')
 
@@ -4770,9 +5397,9 @@ function terrain(x,y,w,h,labels){
 function mapPanel(list){
  const selected=list.find(h=>h.id===pin)||list[0]
  const w=115/scale,h=80/scale, [cx,cy]=center
- const pins=list.map(a=>`<button class="pin point${a.id} ${a===selected?'here':''}" data-act="pin:${a.id}" style="left:${50+(a.x-cx)*100/w}%;top:${50+(a.y-cy)*100/h}%" aria-label="${a.name}, ${price(a)}" aria-pressed="${a===selected}"><b>${price(a)}</b></button>`).join('')
+ const pins=list.map(a=>`<button class="pin kpin point${a.id} ${a===selected?'here':''}" data-act="pin:${a.id}" style="left:${50+(a.x-cx)*100/w}%;top:${50+(a.y-cy)*100/h}%" aria-label="${a.name}, ${price(a)}" aria-pressed="${a===selected}"><b>${price(a)}</b></button>`).join('')
  return `<div class="row maphead">${btn('list',icon('list')+'List ('+list.length+')','inline')}${btn('sort',icon('sort')+'Sort','inline')}${scale===1?'<small>Totals incl. taxes &amp; fees</small>':btn('fit','Show all pins','inline')}</div>
- <div class="mapcanvas" role="group" tabindex="0" aria-label="Approximate property locations. Zoom in to pan with arrow keys or drag." data-scale="${scale}">${terrain(cx,cy,w,h,true)}${pins}
+ <div class="mapcanvas kmap" role="group" tabindex="0" aria-label="Approximate property locations. Zoom in to pan with arrow keys or drag." data-scale="${scale}">${terrain(cx,cy,w,h,true)}${pins}
  <div class="zoom">${ib('zoom:1','plus','Zoom in')}${ib('zoom:-1','minus','Zoom out')}</div>${scale>1?btn('fit','Show all pins','recenter'):''}
  <small>Approximate, Natural Earth</small></div>
  <div class="mapchoice" aria-live="polite">${compactCard(selected)}<div class="cycle">${ib('cycle:-1','back','Previous home')}<span>${list.indexOf(selected)+1} of ${list.length}</span>${ib('cycle:1','chevron-right','Next home')}</div></div>`
@@ -4781,13 +5408,14 @@ function revealMap(){
  const paper=$('#app .paper'),box=paper?.querySelector('.map-end')
  if(!box||!box.hidden||paper.scrollHeight-paper.scrollTop-paper.clientHeight>2)return
  box.hidden=false
- box.insertAdjacentHTML('beforeend',`<div class="mini-map" role="img" aria-label="Approximate area near ${home.city}">${terrain(home.x,home.y,420,266,false)}<span class="localpin">${icon('map-pin')}${home.city.split(',')[0]}</span><small>Natural Earth</small></div>`)
+ if(photoDirs.includes(mode))box.innerHTML=whereBlock(home);else box.insertAdjacentHTML('beforeend',`<div class="mini-map" role="img" aria-label="Approximate area near ${home.city}">${terrain(home.x,home.y,420,266,false)}<span class="localpin">${icon('map-pin')}${home.city.split(',')[0]}</span><small>Natural Earth</small></div>`)
  paper.scrollTop=paper.scrollHeight
 }
 function panel(title,html,key='',focus=''){
  if(!sheet.open)focusBefore=document.activeElement
  sheet.className=key
  sheet.innerHTML=`<div class="sheet-top"><h2 id="sheetTitle">${title}</h2>${ib('close','x','Close')}</div><div class="inside">${html}</div>`
+ restructureBadges(sheet)
  if(!sheet.open)sheet.showModal()
  fitSheet()
  sheet.querySelector('.inside').scrollTop=0
@@ -4801,9 +5429,9 @@ function policy(t=q){return cancel(t)+'<p>After the deadline the full total is n
 function inspection(h){
  const r=h.rep,names=badgeNames(h)
  const item=t=>{const ok=t.state==='fixed';return `<div class="checkrow ${ok?'pass':'attention'}">${icon(ok?'circle-check':'file-check-corner')}<div><b>${t[0]} <small${ok?' class="fixed"':''}>${ok?'Fixed':'Needs attention'}</small></b><p>${t[2]}</p>${t.stateText?`<p class="itemstate">${t.stateText}</p>`:''}</div></div>`}
- const text=r?`<div class="record">${emblem(h)}<div><b>${certified(h)?'GuestGuard Certified':'Inspection'}</b><small>Inspected ${r.visit}</small></div></div>
+ const text=r?`<div class="record">${emblem(h)}<div>${certified(h)?`<b>Inspected ${r.visit}</b>`:`<b>Inspection</b><small>Inspected ${r.visit}</small>`}</div></div>
  <p class="repline">${h.openItems.length?`${plural(h.openItems.length,'safety item')} open. ${fixDue(h)}.`:''}</p>
- ${stampList(h).length?`<h3>Badges</h3><div class="badgegrid">${stampList(h).map(([c,label,k])=>`<div class="badgecell" ${badgeTap(h,c,label)}>${badgeStyle==='chips'?`<span class="gchip">${bIcon(k)}${label}</span>`:`<span role="img" aria-label="${label} badge" class="stampimg ${c}"></span><b>${label}</b>`}</div>`).join('')}</div>`:''}
+ ${tripEvidence(h)}${stampList(h).length?`<h3>Badges</h3><div class="badgegrid">${stampList(h).map(([c,label,k])=>`<div class="badgecell" ${badgeTap(h,c,label)}>${badgeStyle==='chips'?`<span class="gchip chipicon" role="img" aria-label="${label} badge">${bIcon(k)}</span>`:`<span role="img" aria-label="${label} badge" class="stampimg ${c}"></span>`}</div>`).join('')}</div>`:''}
  ${h.openItems.length?`<h3>Open items</h3>${h.openItems.map(item).join('')}`:''}
  <h3>Results by area</h3>
  ${h.checks.map(([k,st,v])=>`<div class="checkrow ${st}">${icon(st==='pass'?'circle-check':'file-check-corner')}<div><b>${k}${st==='pass'?'':' <small>Needs attention</small>'}</b><p>${st==='pass'?v:'See the open items above.'}</p></div></div>`).join('')}
@@ -4829,7 +5457,7 @@ function searchStart(){
  <input id="destination" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="true" autocomplete="off" type="search" placeholder="Back Bay, Cambridge, North End…" value="${q.area}">
  <div id="suggestions" role="listbox" aria-label="Matching destinations">${suggestions('')}</div>
  ${btn('dates',icon('calendar-days')+span(q,true)+icon('chevron-right'),'linkline')}
- <div id="counter">${counter(18)}</div><div id="searchaction" aria-live="polite"></div>`,'findSheet','input')
+ <div id="counter">${counter(partyLimit)}</div><div id="searchaction" aria-live="polite"></div>`,'findSheet','input')
  $('#destination').select()
  updateSearch()
 }
@@ -4894,7 +5522,7 @@ function paintDates(){
  const advisory=h&&q.guests>h.max?'<p class="capacity">This home sleeps '+h.max+'. Applying will update the guest count.</p>':''
  $('#editor').innerHTML=`${advisory}<div class="datesummary"><b>${fmt(draft.from)}</b>${icon('arrow-right')}<b>${draft.to?fmt(draft.to):'Checkout'}</b>${btn('newdates','Reset','under')}</div>
  <small>${draft.to?'Choose a new check-in date':'Choose checkout or an earlier start'}${h?', Gray dates unavailable':''}</small>
- <div class="calendarBox">${calendar(h)}</div>${counter(h?h.max:18)}
+ <div class="calendarBox">${calendar(h)}</div>${counter(h?h.max:partyLimit)}
  <div class="dateActions"><div class="quote" aria-live="polite">${amount?amount.nights+(h?', '+price(h,draft)+' incl. taxes & fees':', '+plural(results(draft).length,'stay')):draft.to?'Choose available dates.':'Select a checkout date.'}</div>
  ${btn(h?'applystay':'applysearch',h?'Apply changes':'Show stays','primary fullwidth','',valid?'':'disabled')}</div>`
  if(last)$('#editor [data-act="'+last+'"]')?.focus({preventScroll:true})
@@ -4939,7 +5567,10 @@ function paintChat(){
 // REVIEW SHELL • Choose any direction, then switch layouts without resetting the search.
 function render(y=0,keepFocus=false){
  closeSheet()
- if(embedded&&page!=='board')setTimeout(()=>parent.postMessage({gg:1,nav:page,id:home.id,mode,role},'*'))
+ if(embedded&&page!=='board'&&!applyingPeer){
+  const first=!window.announced;window.announced=true
+  parent.postMessage({gg:1,nav:page,id:home.id,mode,role,first,state:syncTrip()},'*')
+ }
  $('#toast').classList.remove('on')
  sizer.disconnect()
  persistTrip()
@@ -4992,9 +5623,9 @@ function loadRoute(){
  const [d,k,i]=location.hash.slice(1).split('/')
  if(Object.hasOwn(directions,d)){
   mode=d;page=['home','browse','list','map','saved','review','trips','messages','done',...Object.keys(rolePages)].includes(k)?k:'browse'
-  role=hostPages.includes(page)?'host':inspectPages.includes(page)?'inspect':['messages','account'].includes(page)?role:'travel'
+  role=hostPages.includes(page)?'host':inspectPages.includes(page)?'inspect':['messages','account'].includes(page)?(history.state?.role||role):'travel'
   home=homes[Number(i)]||homes[0]
-  if(page==='review'&&!available(home,q))page='home'
+  if(page==='review'&&!canBook(home,q))page='home'
  }else{page='board';stage=k==='home'?'home':'browse';home=homes[Number(i)]||homes[0]}
  desktop=location.hash.endsWith('/desktop')
  origin=history.state?.origin||'browse'
@@ -5018,7 +5649,7 @@ function start(){
 }
 root.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:reduced()?'instant':'smooth'})})
 root.addEventListener('change',e=>{
- if(e.target.dataset.panedir!==undefined){const i=+e.target.dataset.panedir;panes[i].d=e.target.value;tellPane(i,{dir:e.target.value});history.replaceState(history.state,'',cmpHash());return}
+ if(e.target.dataset.panedir!==undefined){const i=+e.target.dataset.panedir;panes[i].d=e.target.value;setBar();tellPane(i,{dir:e.target.value});history.replaceState(history.state,'',cmpHash());return}
  if(e.target.id==='sample'){
   home=homes[Number(e.target.value)]
   history.replaceState({origin,y:0},'','#board/home/'+home.id+(desktop?'/desktop':''))
@@ -5027,11 +5658,11 @@ root.addEventListener('change',e=>{
  }
 })
 bar.addEventListener('change',e=>{
- if(e.target.id==='cmplink'){cmpLinked=e.target.checked;return}
+ if(e.target.id==='cmplink'){cmpLinked=e.target.checked;if(cmpLinked)syncPanes({state:syncTrip()});return}
  if(e.target.id==='badgepick'){setBadge(e.target.value);$('#badgepick')?.focus();return}
  if(e.target.id==='mode'){
   const target=e.target.value
-  route(['list','map'].includes(page)||(rolePages[page]&&!newNav.includes(target))?'browse':page,home.id,target)
+  if(!newNav.includes(target))role='travel';route(['list','map'].includes(page)||(rolePages[page]&&!newNav.includes(target))?'browse':page,home.id,target)
   $('#mode').focus()
  }
 })
@@ -5040,14 +5671,19 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]')
  if(!b){if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)closeSheet()}return}
  const [a,v,w]=b.dataset.act.split(':'),n=Number(v),h=homes[n]
+ if(journeyClick(b,a,v,w))return
  studioClick(b,a,v,w)
  switch(a){
  case 'launch':origin='browse';route(stage,home.id,v);break
- case 'restart':q=init();requery();break
- case 'fitboard':compact=!compact;render();$('.fitboard').focus();break
+ case 'restart':roomView=0;q=init();requery();break
+ case 'fitboard':compact=!compact;render();$('.moretools summary')?.focus();break
  case 'board':route('board',v,mode,page!=='board');break
  case 'size':phoneOnly=!phoneOnly;rerender();break
  case 'dir':switchDir(v);break
+ case 'look':{
+  const list=root.querySelector('.comparewrap'),child=list.children[n]
+  if(child)list.scrollTo({left:child.offsetLeft-list.children[0].offsetLeft,behavior:reduced()?'instant':'smooth'})
+  break}
  case 'compareview':openCompare();break
  case 'cmpstage':cmpPage=v;syncPanes({go:v,id:cmpId});history.replaceState(history.state,'',cmpHash());setBar();break
  case 'panedev':{const i=n,dk=w==='1';panes[i].dk=dk;const el=root.querySelector(`.pane[data-pane="${i}"]`);el.classList.toggle('dk',dk);el.classList.toggle('mb',!dk);el.querySelectorAll('.panehead .segment button').forEach((x,j)=>{x.classList.toggle('on',j===Number(dk));x.setAttribute('aria-pressed',String(j===Number(dk)))});tellPane(i,{device:dk});history.replaceState(history.state,'',cmpHash());break}
@@ -5076,7 +5712,7 @@ document.addEventListener('click',e=>{
  case 'sheet':sheetAt=sheetAt===0?1:sheetAt===1?2:1;rerender();$('#app .grab')?.focus({preventScroll:true});break
  case 'sheetto':sheetAt=n;rerender();break
  case 'areasearch':{const box=$('#app .mapcanvas'),[bw,bh]=mapBounds(box),[cx,cy]=center;areaIds=homes.filter(x=>Math.abs(x.x-cx)<=bw/2&&Math.abs(x.y-cy)<=bh/2).map(x=>x.id);q.area='This map area';moved=false;positions.browse=0;rerender();notify(plural(results().length,'stay')+' in this area');break}
- case 'mapat':pin=n;scale=2;center=[h.x,h.y];mapScope='all';moved=false;if(desktop){route('browse')}else if(mode==='L'){sheetAt=0;route('browse')}else route('map');break
+ case 'mapat':closeSheet();pin=n;scale=2;center=[h.x,h.y];mapScope='all';moved=false;if(desktop){route('browse')}else if(mode==='L'){sheetAt=0;route('browse')}else route('map');break
  case 'savedmap':mapScope='saved';pin=saved[0];scale=1;center=[50,454];route('map');break
  case 'allstays':mapScope='all';if(mode==='L'){sheetAt=0;route('browse')}else route('map');break
  case 'home':route('home',home.id,mode,page==='review');break
@@ -5099,7 +5735,7 @@ document.addEventListener('click',e=>{
  case 'adjust':
   draft.guests+=n
   if($('#editor'))paintDates()
-  else{$('#counter').innerHTML=counter(18);updateSearch();$('#counter [data-act="adjust:'+n+'"]')?.focus()}
+  else{$('#counter').innerHTML=counter(partyLimit);updateSearch();$('#counter [data-act="adjust:'+n+'"]')?.focus()}
   break
  case 'pick':{
   const blocked=!draft.to&&v>draft.from&&editHome&&!available(editHome,{...draft,to:v})
@@ -5118,24 +5754,27 @@ document.addEventListener('click',e=>{
   else{q.minp=0;q.budget=0;rerender();persistTrip();$('#app .pricebox [data-price="lo"]')?.focus({preventScroll:true})}
   break
  case 'clearfilters':$('#orderBy').value='Featured';$('#rooms').value='0';all('.choices input').forEach(x=>x.checked=false);draft.minp=0;draft.budget=0;{const box=sheet.querySelector('.pricebox');if(box)box.outerHTML=priceBox(draft,'sheet')};updateFilters();break
- case 'reset':q={...init(),from:q.from,to:q.to,guests:q.guests};outcome='all';mustSet=[];requery();break
+ case 'reset':roomView=0;q={...init(),from:q.from,to:q.to,guests:q.guests};outcome='all';mustSet=[];requery();break
  case 'sort':panel('Sort stays',sorts.map(k=>btn('order:'+k,k+(q.sort===k?icon('check'):''),'linkline')).join(''));break
  case 'order':q.sort=v;requery();break
  case 'fit':scale=1;center=[50,454];rerender();$('#app [data-act="zoom:1"]')?.focus({preventScroll:true});break
- case 'zoom':scale=Math.max(1,Math.min(3,scale+n*.5));moved=scale>1;pin=(results().find(a=>a.id===pin)||results()[0]).id;center=scale===1?[50,454]:[homes[pin].x,homes[pin].y];rerender();$('#app .mapcanvas [data-act="zoom:'+v+'"]')?.focus({preventScroll:true});break
- case 'pin':if(photoDirs.includes(mode)&&kPinClick(b,n))break;pinChange(n);$('#app .pin.here')?.focus({preventScroll:true});motion($('#app .mapchoice .compact'),[{transform:'translateY(6px)',opacity:.6},{transform:'none',opacity:1}]);break
+ case 'zoom':if(!results().length)break;scale=Math.max(1,Math.min(3,scale+n*.5));moved=scale>1;pin=(results().find(a=>a.id===pin)||results()[0]).id;center=scale===1?[50,454]:[homes[pin].x,homes[pin].y];rerender();$('#app .mapcanvas [data-act="zoom:'+v+'"]')?.focus({preventScroll:true});break
+ case 'pin':if(b.dataset.cluster&&scale>=3){nearby(b);break}if((photoDirs.includes(mode)||b.dataset.cluster)&&kPinClick(b,n))break;pinChange(n);$('#app .pin.here')?.focus({preventScroll:true});motion($('#app .mapchoice .compact'),[{transform:'translateY(6px)',opacity:.6},{transform:'none',opacity:1}]);break
  case 'cycle':{const l=results(),i=Math.max(0,l.findIndex(h=>h.id===pin));pinChange(l[(i+l.length+n)%l.length].id);break}
  case 'save':{
   const liked=saved.includes(n)
   saved=liked?saved.filter(i=>i!==n):[...saved,n];saveLocal('saved',saved)
   if(page==='saved')rerender()
   else{const el=b.parentElement;b.outerHTML=heart(h);el.querySelector('.like')?.focus({preventScroll:true})}
-  if(desktop){const navBtn=$('.savednav');if(navBtn)navBtn.innerHTML=icon('heart')+'Saved'+(saved.length?'<b class="savedcount">'+saved.length+'</b>':'');all('#app .like[data-act="save:'+n+'"]').forEach(x=>{x.classList.toggle('liked',!liked);x.setAttribute('aria-pressed',String(!liked));x.setAttribute('aria-label',(liked?'Save ':'Unsave ')+h.name)})}
+  {const navBtn=$('.savednav');if(navBtn)navBtn.innerHTML=icon('heart')+'Saved'+(saved.length?'<b class="savedcount">'+saved.length+'</b>':'');all('#app .like[data-act="save:'+n+'"]').forEach(x=>{x.classList.toggle('liked',!liked);x.setAttribute('aria-pressed',String(!liked));x.setAttribute('aria-label',(liked?'Save ':'Unsave ')+h.name)})}
+  if(mode==='J'&&page==='browse'){
+   const box=$('#app .shortslot');if(box)box.innerHTML=shortlist(results())
+  }
   notify(liked?'Removed from saved stays':'Saved to your stays')
   break}
- case 'review':if(available(home,q))route('review');else editStay(home);break
+ case 'review':if(!certified(home)){inspection(home);break}if(canBook(home,q))route('review');else editStay(home);break
  case 'confirm':
-  if(!available(home,q)){editStay(home);return}
+  if(!certified(home)){route("home");break}if(!canBook(home,q)){editStay(home);return}
   trips.unshift({...q,id:home.id,key:Date.now()});saveLocal('trips',trips);route('done',home.id,mode,false,true);break
  case 'remove':panel('Remove this trip?',btn('erase:'+v,'Remove trip','primary fullwidth')+btn('close','Keep trip','outline fullwidth'));break
  case 'erase':trips=trips.filter(t=>t.key!==n);saveLocal('trips',trips);route('trips',home.id,mode,false,true);break
@@ -5242,13 +5881,13 @@ root.addEventListener('keydown',e=>{
 const pcNames={
  A:'Large photo cards sit next to a live map. The property opens on a wide, edge-to-edge cover.',
  C:'Compare the inspection summaries, then read the report alongside the home.',
- D:'Compare full stay prices in rows. Try different dates and guest counts on the property page.',
+ D:'Check the full price or each guest’s share, then change your dates to see the new total.',
  E:'Browse a wall of photos and open the five-image tour for any home.',
- F:'Explore the map alongside a linked list, then use a section guide on the property page.',
- J:'A results table with each home’s inspection result, a Your trip filter, and a three-home comparison. The property page puts the result first, then how the home fits your trip and the dated record beside the photo.',
- K:'Large photo cards with a room strip, beside a map you can hide. The property page opens on the full room tour with the result on the first photo.',
- L:'A large map beside photo tiles. Hovering a tile lights up its price on the map. The property page keeps the photo and booking panel beside the record.',
- M:'Staggered photo cards in each home’s own color beside a map that lights up the home you are reading about. The property page carries that color through the title.'
+ F:'Choose a city to narrow the map and results together.',
+ J:'Compare saved homes or build a shortlist from the results table.',
+ K:'Preview rooms on each card, then open the full gallery or hide the map for more space.',
+ L:'Adjust the width of the map and tap a price to find the corresponding home.',
+ M:'Explore nearby homes directly from each card. The map tracks the home in view.'
 }
 function pcTop(detail=false){
  return `<header class="pcTop">
@@ -5311,9 +5950,9 @@ function pcCheckHome(h){
  <div class="row"><span class="eyebrow">GuestGuard</span>${emblem(h)}</div>
  <h2>${h.report?'Inspection preview':'No inspection report'}</h2>
  ${h.report?`<p>Inspected ${h.report}</p>
- <div class="recordrow">${icon(issuesOf(h).length?'file-check-corner':'circle-check')} ${findOf(h).text}</div>
+ <div class="recordrow">${icon(issuesOf(h).length?'file-check-corner':'circle-check')} ${findHTML(h)}</div>
  ${h.checks.filter(c=>c[1]!=='pass').slice(0,3).map(c=>`<div class="recordrow">${icon('file-check-corner')} ${c[0]} <small>Needs attention</small></div>`).join('')}`:'<p>This home shows how a stay appears without an inspection on file.</p>'}
- ${btn('proof:'+h.id,(h.report?'Read the full report':'What this means'),'outline fullwidth')}
+ ${matchLine(h)}${btn('proof:'+h.id,(h.report?'Read the full report':'What this means'),'outline fullwidth')}
  </div>
  </div><div class="wrapPC readwide">${pcMore(h)}</div>`
 }
@@ -5327,7 +5966,7 @@ function pcCostHome(h){
  <div class="row change"><span>Length of stay</span>${stepButtons('nights',c.n,1,available(h,{...q,to:day(q.to,1)})?c.n+1:c.n)}</div>
  <div class="row change"><span>Guests</span>${stepButtons('people',q.guests,1,h.max)}</div>
  <div class="totalline">${total(h)}<span>${usd(h.rate)} / night</span></div>
- ${bill(h)}${cancel()}${reserve(h,'Reserve with GuestGuard')}
+ ${bill(h)}${breakdown(h)}${cancel()}${reserve(h,'Reserve with GuestGuard')}
  <small class="subtle">Illustrative quote, No charge</small></aside>
  </div></div>`
 }
@@ -5335,8 +5974,8 @@ function stepButtons(k,n,min,max){
  return `<div class="stepButtons">${btn('step:'+k+':-1',icon('minus'),'iconbtn','Decrease '+k,n<=min?'disabled':'')}<b>${n}</b>${btn('step:'+k+':1',icon('plus'),'iconbtn','Increase '+k,n>=max?'disabled':'')}</div>`
 }
 function pcTourHome(h){
- return `<div class="wrapPC wideset">${pcReturn(h)}<div class="row tourtitle"><h1>${h.name}</h1>${btn('photo:'+h.id+':0',icon('grid')+'View tour','outline')}</div>
- <div class="tourset">${h.photos.map((_,i)=>pcPhoto(h,i)).join('')}</div>
+ return `<div class="wrapPC wideset">${pcReturn(h)}<div class="row tourtitle"><h1>${h.name}</h1>${btn('photo:'+h.id+':'+roomOrder(h)[0],icon('grid')+'View tour','outline')}</div>
+ <div class="tourset">${roomOrder(h).map(i=>pcPhoto(h,i)).join('')}</div>
  <div class="reading">${pcInfo(h)}${proof(h,'line')}${pcMore(h)}</div></div>`
 }
 function pcGuideHome(h){
@@ -5363,10 +6002,10 @@ function maprail(list){
 }
 function pcPhotoResults(list){
  return `<div class="photoresults">
- <div class="resultfeed">${filterstrip(list)}${priceBox(q,'strip')}${collection(list,h=>`<article class="result linked" data-link="${h.id}">${cardPicture(h)}
- ${btn('open:'+h.id,`<span class="row">${place(h)}${stars(h)}</span><b class="cardname">${h.name}</b>
- <span class="row"><span>${brief(h)}</span>${status(h)}</span>
- <span class="row bottomline">${cardPrice(h)}</span>`,'cardtext')}</article>`)}</div>
+ <div class="resultfeed">${filterstrip(list)}${priceBox(q,'strip')}${collection(list,h=>`<article class="result linked" data-link="${h.id}"><div class="glancephoto">${cardPicture(h)}${glance(h)}</div>
+ ${btn('open:'+h.id,`<span class="row">${place(h)}${stars(h)}</span><b class="cardname">${h.name}</b><span class="hook">${hook(h)}</span>
+ <span class="row"><span>${cardPrice(h)}</span>${status(h)}</span>
+ `,'cardtext')}</article>`)}</div>
  ${list.length?maprail(list):''}</div>`
 }
 function pcJournalResults(list){
@@ -5378,18 +6017,18 @@ function pcJournalResults(list){
 }
 function pcCheckResults(list){
  return `<div class="trustBrowse"><div class="wrapPC">
- <h1>Check each stay</h1><p>Compare inspection reports and full trip prices in ${q.area}.</p>
- ${filterstrip(list,'')}${priceBox(q,'strip')}
+ <h1>Check each stay</h1><p>Choose what matters for your trip to ${q.area}.</p>${evidenceStrip()}
+ ${filterstrip(list,'')}
  ${collection(list,h=>`<article class="trustcard">${cardPicture(h)}
  ${btn('open:'+h.id,`<b class="cardname">${h.name}</b><span>${h.city}, Sleeps ${h.max}</span>`,'cardtext')}
- ${proof(h)}${h.report?`<div class="shortcheck">${(n=>n?`${icon('file-check-corner')} ${plural(n,'item')} need${n>1?'':'s'} attention`:showBadges(h)?badgeLine(h):`${icon('check')} ${findOf(h).text}`)(issuesOf(h).length)}</div>`:'<div class="shortcheck">Ask the host for details</div>'}
+ ${matchLine(h)}${proof(h)}${h.report?`<div class="shortcheck">${(n=>n?`${icon('file-check-corner')} ${plural(n,'item')} need${n>1?'':'s'} attention`:showBadges(h)?badgeLine(h):`${icon('check')} ${findHTML(h)}`)(issuesOf(h).length)}</div>`:'<div class="shortcheck">Ask the host for details</div>'}
  ${btn('open:'+h.id,cardPrice(h),'row bottomline')}</article>`)}</div></div>`
 }
 function tableContents(list){
- return `<div class="headingrow"><span>Home</span><span>Sleeps</span><span>Bedrooms</span><span>Trip total</span></div>
+ return `<div class="headingrow"><span>Home</span><span>Sleeps</span><span>Bedrooms</span><span>${splitBill?'Per guest':'Trip total'}</span></div>
  ${list.map(h=>`<div class="tablerow" data-sum="${cost(h).total}">
  ${btn('open:'+h.id,`<span class="summary">${image(h)}<span><b>${h.name}</b><small>${h.city}</small>${status(h)}</span></span><span>${h.max}</span><span>${h.beds}</span>
- <span class="amount">${price(h)}<small>${usd(h.rate)} / night</small></span>`,'tableresult')}${heart(h)}</div>`).join('')}
+ <span class="amount">${splitBill?estimate(h):price(h)+"<small>"+usd(h.rate)+" / night</small>"}</span>`,'tableresult')}${heart(h)}</div>`).join('')}
  ${list.length?'':empty()}`
 }
 function pcCostResults(list){
@@ -5397,27 +6036,28 @@ function pcCostResults(list){
  <h2>Refine your stay</h2>${priceBox(q,'rail')}
  <h3>Features</h3>${tags.slice(0,7).map(t=>btn('tag:'+t,`<span>${q.tags.includes(t)?icon('check'):''}</span>${t}`,'picktag','',`aria-pressed="${q.tags.includes(t)}"`)).join('')}
  ${btn('reset','Clear all filters','under')}</aside>
- <div class="tablelist"><h1>Compare totals</h1>
- ${filterstrip(list,`<small>${cost(homes[0]).nights}, Includes taxes &amp; fees</small>`)}
+ <div class="tablelist"><h1>Compare totals</h1>${splitTools()}
+ ${filterstrip(list,`<small>${cost(homes[0]).nights}, includes taxes &amp; fees</small>`)}
  <div class="roomtable">${tableContents(list)}</div></div></div>`
 }
 function pcTourResults(list){
- return `<div class="wrapPC widegrid"><div class="row"><h1>Explore ${q.area}</h1>${filterstrip(list)}</div>${priceBox(q,'strip')}
- ${collection(list,h=>`<article class="visualtile">
- ${cardPicture(h)}<div class="ribbon">${h.photos.slice(1).map((_,i)=>pcPhoto(h,i+1)).join('')}</div>
+ const pool=list;list=byRoom(pool)
+ return `<div class="wrapPC widegrid"><div class="row"><h1>Explore ${q.area}</h1>${filterstrip(list)}</div>${priceBox(q,'strip')}${roomBar(pool)}
+ ${(pool.length&&!list.length?"":collection(list,h=>`<article class="visualtile">
+ ${roomPic(h)}<div class="ribbon">${h.photos.map((_,i)=>i===roomIndex(h)?"":pcPhoto(h,i)).join('')}</div>
  ${btn('open:'+h.id,`<span class="row"><b class="cardname">${h.name}</b>${place(h)}</span>
- <span class="row bottomline">${cardPrice(h)}${status(h)}</span>`,'cardtext')}</article>`)}</div>`
+ <span class="row bottomline">${cardPrice(h)}${status(h)}</span>`,'cardtext')}</article>`))}</div>`
 }
 function pcMapResults(list){
  return `<div class="mapresults">
- <div class="indexlist">${filterstrip(list,'',true)}${priceBox(q,'strip')}
+ <div class="indexlist">${page==="browse"||page==="board"?districtMenu():""}${filterstrip(list,'',true)}${priceBox(q,'strip')}
  ${list.map(h=>`<div data-link="${h.id}" class="linked ${h.id===pin?'focusplace':''}">${compactCard(h)}</div>`).join('')||empty()}</div>
  ${list.length?maprail(list):''}</div>`
 }
 const pcBrowsers={A:pcPhotoResults,C:pcCheckResults,D:pcCostResults,E:pcTourResults,F:pcMapResults,J:pcJResults,K:pcKResults,L:pcLResults,M:pcMResults}
 function desktopPage(d,key,h=home){
  const top=pcTop(key==='home')
- if(key==='home')return [top,pcProperty(h,d),['B','C','E'].includes(d)?pcDock(h):'']
+ if(key==='home')return [top,pcProperty(h,d),['A','C','E','J','K','L','M'].includes(d)?pcDock(h):'']
  if(key==='browse')return [top,pcBrowsers[d](results()),'']
  if(key==='map')return [top,photoDirs.includes(d)?pcBrowsers[d](results()):pcMapResults(results()),'']
  if(key==='list')return [top,pcCostResults(results()),'']
@@ -5441,23 +6081,233 @@ function stages(){
  const board=page==='board'
  return `<div class="segment stages">${['browse','home'].map((k,i)=>{const on=(board?stage:page)===k;return btn((board?'board:':'')+k,i?'Property':'Choose a stay',on?'on':'','',`aria-pressed="${on}"`) }).join('')}</div>`
 }
+// Nine approaches to choosing a stay. Shared trip state is separate from presentation choices.
+let splitBill=false, roomView=0, mapRatio=1
+const hook=h=>({
+ 0:'An old barn with a quiet yard, half a mile from Porter Square.',
+ 1:'A private roof deck with a grill and hot tub in the North End.',
+ 3:'Vaulted ceilings in a Victorian apartment in Back Bay.',
+ 4:'A private entrance through a garden of roses and grapevines.',
+ 5:'High ceilings and polished concrete floors near Boston Common.',
+ 8:'A cottage within walking distance of Roslindale’s shops.',
+ 9:'A downtown loft with original wood floors and tall windows.',
+ 10:'Wake up on the water in a Boston Harbor marina.',
+ 11:'Two bedrooms tucked under the eaves on Prospect Hill.',
+ 12:'A garden view at breakfast, a 15-minute walk to Harvard Square.',
+ 13:'A private studio with a shared hot tub available by reservation.',
+ 15:'A bedroom fireplace and a gated courtyard in Beacon Hill.',
+ 16:'A private entrance just steps from Carson Beach.',
+ 19:'Original marble mantels in a Greek Revival house near Kendall Square.',
+ 20:'A street-level stay on a quiet street in Charlestown.',
+ 21:'A private balcony and parking for up to four cars.',
+ 22:'A third-floor suite with parking in a Victorian house.',
+ 24:'A Back Bay brownstone on Newbury Street with a king bed.'
+}[h.id]||h.story.split('. ')[0])
+const glance=h=>btn('glance:'+h.id,icon('expand')+'Quick look','glance','Quick look at '+h.name)
+function quickLook(h){
+ panel(h.name,`<div class="peek">
+ <div class="peekphotos">${h.photos.map((t,i)=>btn('photo:'+h.id+':'+i,image(h,i),'',t)).join('')}</div>
+ <b>${areaOf(h)}</b>${facts(h)}<p>${h.story}</p>${compactRecord(h)}
+ ${bill(h)}${cancel()}<div class="row peekfoot">${heart(h)}${btn('open:'+h.id,price(h)+' total  /  View home '+icon('chevron-right'),'primary')}</div></div>`)
+}
+function evidenceStrip(){
+ return `<section class="criteria"><strong>What matters for your stay?</strong>${tripChips()}</section>`
+}
+function matchLine(h){
+ const matches=needsOf(q)
+ if(!matches.length)return ''
+ return `<div class="sourced">${matches.map(id=>{
+  const source=NEEDS.find(row=>row[0]===id)[3]
+  return btn('proof:'+h.id,icon('check')+`<span>${id==='baby'?babyGear[h.id]:needLabel(id)}<small>${source?'Inspection badge':'Listed by host'}</small></span>`+icon('chevron-right'))
+ }).join('')}</div>`
+}
+function eachShare(h){
+ const v=cost(h).total/q.guests
+ return v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})
+}
+function splitTools(){
+ const step=(n,g)=>btn('partyshift:'+n,icon(g),'',n>0?'Add guest':'Remove guest',q.guests+n<1||q.guests+n>partyLimit?'disabled':'')
+ return `<div class="splittools"><div class="switchrail">${['Total','Per guest'].map((t,i)=>btn('split:'+i,t,'','',`aria-pressed="${i===+splitBill}"`)).join('')}</div><div class="headcount">${step(-1,'minus')}<b>${plural(q.guests,'guest')}</b>${step(1,'plus')}</div></div>`
+}
+const estimate=h=>`<span class="share"><strong>${eachShare(h)} each</strong><small>${price(h)} total</small></span>`
+const costRow=h=>splitBill?compactCard(h).replace(`<strong>${price(h)} total</strong>`,estimate(h)):compactCard(h)
+const breakdown=h=>q.guests>1?`<div class="perperson"><span>Split ${plural(q.guests,'way')}</span><b>≈ ${eachShare(h)} per guest</b></div>`:''
+const roomKinds=[['All photos',null],['Bedroom',/^(bed |bedroom(?! closet| doors)|queen bed|king |single bed)/i],['Kitchen',/kitchen/i],['Living room',/living|sitting room|sectional/i],['Outside',/deck|patio|balcony|garden$|backyard|at the dock/i],['Bathroom',/bathroom|shower/i]]
+const roomIndex=(h,i=roomView)=>i?h.photos.findIndex(t=>roomKinds[i][1].test(t)&&!/^dining nook over|toward the living/i.test(t)):0
+const byRoom=list=>list.filter(h=>roomIndex(h)>=0)
+function roomBar(list){
+ return `<nav class="roommenu" aria-label="Show homes with these room photos">${roomKinds.map(([t],i)=>{
+ const n=list.filter(h=>roomIndex(h,i)>=0).length
+ return btn('roomview:'+i,t+`<small>${n}</small>`,'',t+', '+n+' homes',`aria-pressed="${roomView===i}" ${!n&&i?'disabled':''}`)
+ }).join('')}</nav>`+(list.length&&!byRoom(list).length?btn('roomview:0','No matching photos. Show all homes','under showrooms'):'')
+}
+function roomPic(h){
+ const i=roomIndex(h)
+ return cardPicture(h).replace('data-index="0"',`data-index="${i}"`).replace(image(h),image(h,i)).replace(dots(h),dots(h,i))
+}
+function districtMenu(){
+ const choices=[areas[0],...new Set(homes.filter(certified).map(h=>h.city))]
+ const active=choices.indexOf(q.area)
+ return `<nav class="towns" aria-label="Choose a city">${choices.map((t,i)=>{
+ const n=results({...q,area:t}).length
+ return btn('town:'+i,(i?t.split(',')[0]:'All areas')+` <small>${n}</small>`,'','',`aria-pressed="${i===active}" ${!n&&i?'disabled':''}`)
+ }).join('')}</nav>`
+}
+function chooseTown(i){
+ const choices=[areas[0],...new Set(homes.filter(certified).map(h=>h.city))]
+ q.area=choices[i];areaIds=[];moved=false
+ requery()
+ if(i&&results().length){
+ const list=results(),xs=list.map(h=>h.x),ys=list.map(h=>h.y)
+ const middle=v=>(Math.max(...v)+Math.min(...v))/2
+ center=[middle(xs),middle(ys)]
+ scale=Math.min(3,Math.max(1,Math.floor(60/Math.max(1,Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)))))
+ rerender()
+ }
+}
+function compareIntro(items){
+ const totals=items.map(h=>cost(h).total),low=Math.min(...totals),diff=Math.max(...totals)-low
+ return `<div class="bestprice">${diff?`<b>${usd(diff)} difference</b> between the lowest and highest totals`:'Same total for every home'}</div>`
+}
+function shortlist(list){
+ const matches=list.filter(h=>saved.includes(h.id))
+ return matches.length>=2&&!picked.length?btn('usesaved','Compare saved homes ('+Math.min(3,matches.length)+')'+icon('chevron-right'),'savedcompare',matches.length>3?'Compare first three saved matches':'Compare saved homes'):''
+}
+function film(h,selected=0){
+ return `<div class="kribbon">${h.photos.map((t,i)=>btn('previewroom:'+h.id+':'+i,image(h,i),'ribthumb','Preview '+t+' at '+h.name,`aria-pressed="${i===selected}"`)).join('')}</div>`
+}
+function filmChanged(el,h,i){
+ const k=el.closest('.kcard')
+ if(!k)return
+ k.querySelectorAll('.ribthumb').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ const cap=k.querySelector('.filmcap')
+ if(cap){cap.textContent=h.photos[i];cap.hidden=i===0}
+}
+function layoutRail(wide=false){
+ return `<div class="switchrail splitmode">${(wide?['More map','Equal','More stays']:['Map','Split','List']).map((t,i)=>btn((wide?'ratio:':'sheetto:')+i,t,'','',`aria-pressed="${i===(wide?mapRatio:sheetAt)}"`)).join('')}</div>`
+}
+function localNote(h){
+ return `<div class="localnote"><p>${hook(h)}</p>${btn('neighbors:'+h.id,icon('map-pin')+'Nearby stays'+icon('chevron-right'),'','See stays near '+h.name)}</div>`
+}
+function neighbors(h){
+ const distance=a=>Math.hypot(h.x-a.x,h.y-a.y)
+ const choices=results().filter(a=>a!==h).sort((a,b)=>distance(a)-distance(b)).slice(0,3)
+ panel('Near '+h.hood,`<p>Closest matches to ${h.name} using approximate map locations.</p>${choices.map(compactCard).join('')||'<p>No other stays match your search.</p>'}${btn('mapat:'+h.id,'Show on map','outline')}`,'nearby')
+}
+function journeyClick(b,a,v,w){
+ const n=Number(v),h=homes[n]
+ switch(a){
+ case 'glance':quickLook(h);break
+ case 'split':splitBill=!!n;rerender();break
+ case 'partyshift':q.guests=Math.min(partyLimit,Math.max(1,q.guests+n));requery();break
+ case 'roomview':roomView=n;rerender();break
+ case 'town':chooseTown(n);break
+ case 'usesaved':picked=results().filter(h=>saved.includes(h.id)).slice(0,3).map(h=>h.id);rerender();compareG();break
+ case 'previewroom':{
+ const el=b.closest('.kcard').querySelector('.cardphoto')
+ slide(el,+w-Number(el.dataset.index))
+ break}
+ case 'ratio':mapRatio=n;rerender();break
+ case 'neighbors':neighbors(h);break
+ default:return false
+ }
+ const target=document.querySelector(`#app [data-act="${b.dataset.act}"]`)
+ if(target&&!sheet.open){target.focus({preventScroll:true});if(['roomview','town'].includes(a))target.scrollIntoView({block:'nearest',inline:'nearest'})}
+ return true
+}
+
+function roomOrder(h){
+ const first=roomIndex(h)
+ return [first,...h.photos.map((t,i)=>i).filter(i=>i!==first)].filter(i=>i>=0)
+}
+function compareAtHome(h){
+ if(!canBook(h,q))return ''
+ const added=picked.includes(h.id)
+ return '<div class="comparehome">'+(added?btn('gpick:'+h.id,icon('check')+'Added','pickbtn on','Remove from comparison'):btn('gpick:'+h.id,icon('plus')+'Add to comparison','pickbtn'))+
+ (picked.length>1?btn('gcompare','Compare '+picked.length+' homes'+icon('chevron-right'),'inline'):added?btn('browse','Find a second home'+icon('chevron-right'),'inline'):'')+'</div>'
+}
+const testPrompt={A:'Preview without leaving results',C:'Check who verified each feature',D:'Split the price per guest',E:'Compare rooms across homes',F:'Explore one city at a time',J:'Compare up to three homes',K:'Tour rooms right in the list',L:'Adjust the map and list',M:'Explore nearby stays'}
+
+// Review controls stay outside the guest interface.
+function compactTools(onBoard=false){
+ return `<details class="moretools">
+ <summary aria-label="Review settings">${icon('filter')}<span>Views</span></summary>
+ <div class="controlpanel">
+ ${!onBoard?`<div class="optrow">${devices()}${phoneSeg()}</div>${stages()}${newNav.includes(mode)?modeButtons():''}`:''}
+ ${badgePick()}
+ ${onBoard?btn('fitboard',compact?'Larger previews':'Smaller previews','inline'):''}
+ ${btn('compareview','Compare designs','inline')}
+ ${btn('plan','Platform plan','inline')}${btn('notes','Design notes','inline')}
+ <small>Private prototype. Trips, prices and inspection records are fictional.</small>
+ </div></details>`
+}
+function previewBar(){
+ const listing=['browse','map','list'].includes(page)
+ const choice=`<label class="modemenu"><select id="mode" aria-label="Design">${Object.entries(directions).map(([d,[title]])=>`<option value="${d}"${d===mode?' selected':''}>${shown[d]}: ${title}</option>`).join('')}</select></label>`
+ return `<div class="reviewline">${btn('board:'+(listing?'browse':'home'),icon('grid')+'<span>All designs</span>','inline','All designs')}
+ ${letterTabs()}${choice}
+ <div class="fastviews">${newNav.includes(mode)?modeButtons():''}${devices()}${phoneSeg()}${stages()}${btn('compareview','Compare','outline cmpbtn')}</div>
+ ${compactTools()}</div>`
+}
+function boardBar(ident){
+ return `<div class="reviewline headlinebar">${ident}<div class="switches">${devices()}${stages()}</div><div class="boardopts">${btn('compareview','Compare','outline cmpbtn')}${btn('plan','Platform plan','inline')}${compactTools(true)}</div></div>`
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.moretools'))bar.querySelector('.moretools')?.removeAttribute('open')})
+document.addEventListener('keydown',e=>{const open=bar.querySelector('.moretools[open]');if(e.key==='Escape'&&open){open.open=false;open.querySelector('summary').focus()}})
+bar.addEventListener('click',e=>{if(e.target.closest('[data-act]'))bar.querySelector('.moretools')?.removeAttribute('open')})
+function filterNumber(){return needsOf(q).length+q.tags.length+Number(!!q.rooms)+Number(priceOn())}
+function nearby(b){
+ const ids=[b.dataset.act.split(':')[1],...b.dataset.nearby.slice(1).split(',')]
+ panel('Stays nearby',ids.map(i=>compactCard(homes[+i])).join(''),'nearby')
+}
+function tripReason(h){
+ const list=needsOf(q).filter(k=>needOk(h,k))
+ if(!list.length)return ''
+ return `<span class="evidence">${icon('check')}${list.map(k=>k==='baby'?babyGear[h.id]:needLabel(k)).join(', ')}</span>`
+}
+function tripEvidence(h){
+ if(!needsOf(q).length)return ''
+ const line=id=>{
+  const [,label,,seal]=NEEDS.find(n=>n[0]===id)
+  const desc={step:'Step-free access to all areas',pets:'Pet Friendly',solo:'Solo Traveler'}
+  const answer=!needOk(h,id)?'No match on file':seal?'Inspection badge, '+desc[id]:id==='baby'?babyGear[h.id]+', listed by host':'Listed by host'
+  return `<div class="checkrow">${icon(needOk(h,id)?'circle-check':'minus')}<div><b>${label}</b><p>${answer}</p></div></div>`
+ }
+ return `<section class="matchbox"><h3>Your trip</h3>${needsOf(q).map(line).join('')}</section>`
+}
+function compactRecord(h){
+ return `<div class="visitbar">${showBadges(h)?badgeLine(h):icon('shield-check')}${btn('proof:'+h.id,`<span><b>Inspection report</b><small>${h.report?'Inspected '+h.report:'No report available'}</small></span>`+icon('chevron-right'),'visitlink')}</div>`
+}
+function restructureBadges(scope){
+ // Make each seal independently focusable, without placing controls within another button.
+ for(const primary of scope.querySelectorAll('button:has([role="button"][data-act^="badgeinfo:"])')){
+  const holder=document.createElement('div')
+  holder.className=primary.className+' hitgroup'
+  const tap=primary.cloneNode(false)
+  tap.className='hitarea'
+  tap.setAttribute('aria-label',primary.getAttribute('aria-label')||primary.textContent.trim()||'View details')
+  holder.append(tap,...primary.childNodes)
+  primary.replaceWith(holder)
+ }
+}
+
 function setBar(){
  const ident='<div class="identity"><span class="brand dark-logo" role="img" aria-label="GuestGuard"></span><span>Greater Boston <b>Private preview</b></span></div>'
  const notice=''
  if(page==='compare'){
   bar.innerHTML=`<div class="workbar cmpbar">${btn('board:'+(cmpPage==='home'?'home':'browse'),icon('grid')+'All designs','inline')}<b class="cmptitle">Compare</b>
   <div class="switches"><div class="segment">${['browse','home'].map((k,i)=>btn('cmpstage:'+k,i?'Property':'Choose a stay',cmpPage===k?'on':'','',`aria-pressed="${cmpPage===k}"`)).join('')}</div>
-  <label class="linkbox"><input type="checkbox" id="cmplink" ${cmpLinked?'checked':''}> Move panes together</label>
-  ${panes.length<3?btn('paneadd',icon('plus')+'Add a design','outline'):''}</div>${badgePick()}${btn('plan','Platform plan','notes')}${notesBtn()}</div>`
+  <label class="linkbox"><input type="checkbox" id="cmplink" ${cmpLinked?'checked':''}> Link searches</label>
+  ${panes.length<3?btn('paneadd',icon('plus')+'Add design','outline'):''}</div><div class="quickpanes">${panes.map((x,i)=>btn('look:'+i,shown[x.d],'panetab','Show '+directions[x.d][0])).join('')}</div>${badgePick()}${btn('plan','Platform plan','notes')}${notesBtn()}</div>`
  }else if(page==='plan'){
   bar.innerHTML=`<div class="boardhead">${ident}<div class="righttools">${btn('board:browse',icon('grid')+'All designs','inline')}${notesBtn()}</div></div>`
  }else if(page==='board'){
-  bar.innerHTML=`<div class="boardhead">${ident}<div class="switches">${devices()}${stages()}</div>
-  <div class="righttools">${btn('fitboard',compact?'Larger views':'Overview','fitboard','',`aria-pressed="${compact}"`)}${badgePick()}${btn('compareview','Compare','outline cmpbtn')}${btn('plan','Platform plan','notes')}${notesBtn()}</div></div>`
+  bar.innerHTML=boardBar(ident)
+
  }else{
-  bar.innerHTML=`<div class="workbar">${btn('board:'+(['browse','map','list'].includes(page)?'browse':'home'),icon('grid')+'All designs','inline')}
-  ${letterTabs()}
-  <div class="switches">${modeButtons()}${devices()}${phoneSeg()}${stages()}</div>${badgePick()}${btn('compareview','Compare','outline cmpbtn')}${btn('plan','Platform plan','notes')}${notesBtn()}</div>`
+  bar.innerHTML=previewBar()
+
+
  }
  document.body.classList.toggle('showDesktop',desktop)
 }
@@ -5482,12 +6332,12 @@ function appHTML(d,key,h,preview=false){
  return `<div ${preview?'inert aria-hidden="true"':'id="app"'} class="app ${d} ${desktop?'wide':'mobile'} screen-${key}">${desktop?'':'<span class="island" aria-hidden="true"></span><div class="crbar" aria-hidden="true"><span class="crurl">'+icon('filter')+'<b>guestguard.com</b></span><span class="crtabs">2</span><span class="crmenu">'+icon('ellipsis')+'</span></div>'}${body}${desktop?'':`<div class="sfbar" aria-hidden="true"><span class="sfround">${icon('back')}</span><span class="sfurl"><small>aA</small><b>guestguard.com</b></span><span class="sfround">${icon('ellipsis')}</span></div>`}</div>`
 }
 function board(){
- return `<div class="board-intro">
- <span class="boarddesc"><b>${desktop?'Desktop':'Mobile'} ${stage==='home'?'property pages':'search results'}</b><small>Open a layout to try it.</small></span>
+ return `<div class="board-intro freshintro">
+ <span class="boarddesc"><span class="brand dark-logo mobileword" role="img" aria-label="GuestGuard"></span><b>${desktop?'Desktop':'Mobile'} ${stage==='home'?'property pages':'search results'}</b><small>Choose a design to try a stay. Prices and inspections are examples.</small></span>
  ${stage==='home'?`<label>Viewing<select id="sample">${homes.map(h=>`<option value="${h.id}" ${h===home?'selected':''}>${h.name}</option>`).join('')}</select></label>`:btn('search',icon('search')+q.area+', '+span(q)+', '+party(q),'inline')}
  </div>
- <div class="board ${compact?'compactboard':''}">${Object.entries(directions).map(([d,[name,idea]])=>`<section class="study">
- <div class="study-name"><b>${shown[d]}</b><h2>${name}</h2></div>
+ <div class="board ${compact?'compactboard':''}">${['K','J','C','A','E','D','L','F','M'].map(d=>[d,directions[d]]).map(([d,[name,idea]])=>`<section class="study">
+ <div class="study-name"><b>${shown[d]}</b><h2>${name}</h2></div><small class="promptline">${testPrompt[d]}</small>
  <div class="frame">${appHTML(d,stage,home,true)}</div>
  <p>${desktop?pcNames[d]:idea}</p>${btn('launch:'+d,'','launch','Open '+shown[d]+', '+name+', '+stage+' view')}</section>`).join('')}</div>
  <div class="board-foot">Private design review of 25 Boston area rentals.</div>`
@@ -5496,8 +6346,10 @@ function currentApp(){return appHTML(mode,page,home)}
 // Status bar takes the colour at the top of each screen when it opens, as Safari does. Photos are skipped.
 function phoneSetup(){
  const app=$('#app'),h=document.documentElement,on=!!app&&app.classList.contains('mobile')
- h.classList.toggle('phone',on&&(embedded||innerWidth>=760))
- h.classList.toggle('phonebody',on&&!embedded&&innerWidth>=760)
+ const frame=on&&!embedded&&innerWidth>=760&&innerHeight>=680
+ h.classList.toggle('phone',on&&((embedded&&innerHeight>=690)||frame))
+ if(!frame&&sheet.classList.contains('inphone')){sheet.classList.remove('inphone');sheet.style.cssText=''}
+ h.classList.toggle('phonebody',frame)
  phoneTint();setTimeout(phoneTint,420)
 }
 function phoneTint(){
@@ -5550,10 +6402,11 @@ function activeChips(){
  const chosen=[...q.tags]
  if(priceOn())chosen.push(priceLabel())
  if(q.rooms)chosen.push(q.rooms+'+ bedrooms')
- const needChipsOn=needsOf(q).map(id=>btn('tneed:'+id,needLabel(id)+icon('x'),'chip chosen','Remove '+needLabel(id))).join('')
+ const needChipsOn=((newNav.includes(mode)||mode==="C")&&page==="browse"?[]:needsOf(q)).map(id=>btn('tneed:'+id,needLabel(id)+icon('x'),'chip chosen','Remove '+needLabel(id))).join('')
  return chosen.length||needChipsOn?`<div class="activeChips">${needChipsOn}${chosen.map((s,i)=>btn('clearone:'+i,s+icon('x'),'chip chosen','Remove '+s)).join('')}</div>`:''
 }
 function enhance(){
+ restructureBadges(root)
  updateZoom()
  const el=$('#app')
  if(!el)return
@@ -5598,6 +6451,7 @@ function slide(el,step){
  target.outerHTML=image(h,i)
  motion(el.querySelector('.image'),[{opacity:.45,transform:`translateX(${step*16}px)`},{opacity:1,transform:'none'}])
  el.querySelector('.dots').outerHTML=dots(h,i)
+ filmChanged(el,h,i)
  if(el.querySelector('.counter')){
   el.querySelector('.counter span').textContent=(i+1)+' / '+h.photos.length
   el.querySelectorAll('[data-act^="photo:"]').forEach(b=>b.dataset.act='photo:'+h.id+':'+i)
@@ -5692,32 +6546,33 @@ function studioClick(b,a,v,w){
 // Returning to results restores the scrollable part of that particular layout.
 function scrollView(){return $('#app .resultfeed,#app .indexlist')||$('#app .paper')}
 function persistTrip(){
- try{history.replaceState({...history.state,trip:q,pin,scale,center,positions},'')}catch{}
+ try{history.replaceState({...history.state,trip:q,pin,scale,center,positions,role,areaIds},'')}catch{}
 }
 function restoreTrip(){
  const state=history.state
- if(state?.trip&&areas.includes(state.trip.area)&&sorts.includes(state.trip.sort)){
+ if(state?.trip&&(areas.includes(state.trip.area)||state.trip.area==='This map area')&&sorts.includes(state.trip.sort)){
+  if(state.areaIds)areaIds=state.areaIds
   positions=state.positions||{};q=state.trip;pin=state.pin||0;scale=state.scale||1;center=state.center||[50,454]
  }
 }
 window.addEventListener('pagehide',()=>{remember();persistTrip()})
 let placeIndex=-1
 const folded=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()
-const aliases=['cape ann annisquam gloucester north shore','fort hill roxbury boston south end','north egremont great barrington the berkshires','south chatham cockle cove','provincetown ptown p town hatchs harbor']
+
 function placeOptions(input){
  const s=folded(input)
  if(!s||s==='greater boston')return areas
  return areas.filter(a=>{
-  const h=homes.find(x=>x.city===a)
-  return folded(a).includes(s)||h&&folded(h.name+' '+aliases[h.id]).includes(s)
+  const h=homes.find(x=>x.hood===a&&folded(x.name).includes(s))
+  return folded(a).includes(s)||!!h
  })
 }
 function suggestions(input){
  const places=placeOptions(input)
  return places.map(a=>{
-  const set=homes.filter(h=>inArea(h,a))
+  const set=results({...draft,area:a})
   const sample=set[0],iconArt=set.length===1?image(sample):icon('map')
-  return btn('area:'+areas.indexOf(a),`<span class="previewPlace">${iconArt}</span><span><b>${a}</b><small>${homes.some(h=>h.city===a)?sample.name:plural(set.length,'home')+' in this area'}</small></span>${icon('chevron-right')}`,'suggestion','',`role="option" id="dest-${areas.indexOf(a)}" aria-selected="false"`)
+  return btn('area:'+areas.indexOf(a),`<span class="previewPlace">${iconArt}</span><span><b>${a}</b><small>${set.length===1?sample.name:plural(set.length,'matching stay')}</small></span>${icon('chevron-right')}`,'suggestion','',`role="option" id="dest-${areas.indexOf(a)}" aria-selected="false"`)
  }).join('')||'<p>No local match. Try Back Bay, Cambridge or the North End.</p>'
 }
 function choosePlace(index){
@@ -5772,15 +6627,15 @@ function paintMap(box){
  }
  if(box.classList.contains('kmap')){
   const kept=[]
-  for(const el of box.querySelectorAll('.pin')){el.querySelector('i.more')?.remove();delete el.dataset.cluster;el.dataset.label??=el.getAttribute('aria-label');el.setAttribute('aria-label',el.dataset.label)}
+  for(const el of box.querySelectorAll('.pin')){el.querySelector('i.more')?.remove();delete el.dataset.cluster;delete el.dataset.nearby;el.dataset.label??=el.getAttribute('aria-label');el.setAttribute('aria-label',el.dataset.label)}
   const order=[...box.querySelectorAll('.pin')].sort((a,b)=>b.classList.contains('here')-a.classList.contains('here'))
   for(const el of order){
    if(el.style.visibility==='hidden')continue
    const r=[el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight]
    const host=kept.find(k=>Math.abs(k.r[0]-r[0])<(k.r[2]+r[2])/2-4&&Math.abs(k.r[1]-r[1])<(k.r[3]+r[3])/2-8)
-   if(host){el.style.visibility='hidden';el.tabIndex=-1;host.n++}else kept.push({el,r,n:0})
+   if(host){el.style.visibility='hidden';el.tabIndex=-1;host.n++;host.el.dataset.nearby=(host.el.dataset.nearby||'')+','+el.dataset.act.split(':')[1]}else kept.push({el,r,n:0})
   }
-  for(const k of kept)if(k.n){k.el.dataset.cluster=k.n;k.el.insertAdjacentHTML('beforeend',`<i class="more">+${k.n}</i>`);k.el.setAttribute('aria-label',k.el.dataset.label+`, and ${k.n} more nearby. Tap to zoom in`)}
+  for(const k of kept)if(k.n){k.el.dataset.cluster=k.n;k.el.insertAdjacentHTML('beforeend',`<i class="more">+${k.n}</i>`);k.el.setAttribute('aria-label',k.el.dataset.label+`, and ${k.n} more nearby. Tap for nearby homes`)}
  }
  const taken=[]
  for(const el of box.querySelectorAll('.pin,.maplabel')){

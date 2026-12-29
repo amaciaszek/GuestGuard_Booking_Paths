@@ -589,3 +589,51 @@ The page before this change is `GuestGuard-Massachusetts.before-boardmatch.html`
 
 ## Badges menu order
 The Badges menu now lists Current badges, Label chips, Teal tiles, Line seal, Solid mark. The letters A to D are gone from the names because they no longer ran in order.
+
+## Price chart lined up with its label
+On desktop the price band centered a 90 px chart beside a 61 px label, so the bars rose about 15 px above "Price". The chart now starts level with the top of the label. In D (Room tour) the band also had a −6 px top margin that pulled it into the row above. That margin is removed. The phone price sheet was already correct and is unchanged.
+
+## Badges shown as images where their names were text
+Wherever a badge name appeared as text, the badge image now shows instead. Tapping it opens the badge details as on the cards.
+- F's property header, I's result line, and B's desktop results and property page showed names such as "All-Star, Pet Friendly". They now show the badges.
+- The inspection record's visit entry reads "Earned" followed by the badges.
+- In the report, the box beside the Certified mark reads "Inspected Oct 22, 2026" and no longer repeats "GuestGuard Certified".
+- The report's badge grid shows the images without names under them.
+- Under Full inspection details, Badges shows each badge image with Earned, Not earned or Not assessed. Badges not earned are greyed. Each badge's section of checks opens with its image in place of its name.
+- In the Label chips style, chips show their icon only, including the Certified chip.
+
+The badge details sheet still names the badge, since it explains what the badge means. Screen readers still hear every badge's name.
+
+The page before this change is `GuestGuard-Massachusetts.before-badgetext.html`.
+
+
+## Mobile booking paths and company review
+
+The board now opens with G, F and B. Review those together first to decide how much room to give photography, comparison and inspection evidence. Each layout keeps its original public letter. Use Views to change device settings or open a comparison. With linked searches on, a change in one pane updates the trip in the other panes. The controls above the GuestGuard page belong to the prototype.
+
+| Path | What to try | What to watch for |
+| --- | --- | --- |
+| G, Photo tour | Tap a thumbnail, swipe the main image, then open the home. | Can guests see the room, price, capacity and inspection together? |
+| F, Compare stays | Save two homes or add them to the comparison. Change a choice from a property page. | Can people explain the difference in cost and decide which home fits? |
+| B, Inspection first | Try Step-free, then clear it and try With a baby. Open the inspection. | Can guests distinguish inspection evidence from host information? |
+| A, Photo first | Open Quick look and return to the same place in the feed. | Does the preview help people rule out a stay before opening it? |
+| D, Room tour | Pick Kitchen and open a home. | The same room leads on both screens. Counts refer to the photos available. |
+| C, Total cost | Switch to Per guest and add a guest. Check the full bill. | The whole trip is still the booking amount. Shares are estimates, with no split payment. |
+| H, Map and list | Switch between map, split and list. Change the column widths on desktop. | Can a guest move between prices and photos without losing the area? |
+| E, Area guide | Select a city, cycle through pins and return to All areas. | Does choosing a city help when many pins overlap? |
+| I, Local color | Scroll through homes and open Nearby stays. | Locations are approximate. This uses existing map coordinates and photo colors without asking hosts to categorize the property. |
+
+### Shared changes
+
+- Moved secondary review controls into Views so that results, dates and reservation controls have more space on short screens. Added a short task to each preview. Landscape phones use compact headers and side-by-side content where space allows.
+- Made the inspection badges separate controls. The report distinguishes badge evidence from details supplied by the host. Only homes with an eligible example inspection can proceed through checkout. The sample contains 25 properties and 18 eligible homes on the initial dates.
+- Fixed false matches for baby equipment and corrected the inventory counts. Kept whole-trip price limits when dates change. Saved homes and simulated trips use the browser’s local storage.
+- Kept direct booking prominent, with other booking options in the property details. The property map is revealed when the reader reaches the bottom. Search maps are available earlier.
+- Preserved the GuestGuard mark, teal palette, Public Sans, badge artwork and embedded real listing photos. No production systems, payments, new external requests or real reservations are involved. Original listing links leave the prototype when explicitly opened.
+
+### Review limits
+
+The photos and source material are for private internal review. Prices, availability, reports, cancellation terms and trips are examples. Do not publish the prototype as a real booking or safety record.
+
+Tested in offline Chrome with emulated mobile sizes, landscape rotation, desktop layouts and the device previews. Physical iOS Safari and Android hardware were not tested. The prior HTML is saved in the Booking workspace as `GuestGuard-Massachusetts.before-mobile-priority.html`.
+

@@ -1,6 +1,6 @@
 # GuestGuard booking site designs
 
-`GuestGuard-Massachusetts.html` is a clickable prototype of a guest booking site for GuestGuard, using 25 Boston area homes. Download it and open it in Chrome, Edge or Safari. It runs offline, and its fonts, photos and badges are built into the file.
+`index.html` is a clickable prototype of a guest booking site for GuestGuard, using 25 Boston area homes. Download it and open it in Chrome, Edge or Safari. It runs offline, and its fonts, photos and badges are built into the file.
 
 The page opens on a board of nine designs, A to I. Click a design to try it.
 
@@ -14,3 +14,5 @@ The page opens on a board of nine designs, A to I. Click a design to try it.
 The listings, prices and inspection results are invented for the review. The photos come from public Airbnb listings and are only for this internal review.
 
 `GuestGuard-design-review.md` is the design critique. `GuestGuard-Massachusetts-CHANGES.md` records every change and the reason for it, in order.
+
+`AGENT-HANDOFF.md` explains the file for an AI agent or developer who edits it.
