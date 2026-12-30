@@ -684,3 +684,144 @@ D (Room tour) no longer has the All photos, Bedroom, Kitchen and Living chips ab
 A skipped page transition in I left an unhandled browser error. The transition now catches it.
 
 Checked in a local preview after ChatGPT's changes: every visible button in all nine designs, on search and property pages, on mobile and desktop, plus the sheets they open. Also host and inspector screens in F to I, Compare with three panes and linked searches, a 900 by 500 landscape window and the bar at 860, 1280 widths. No errors remained. The page before this change is `GuestGuard-Massachusetts.before-topbar.html`.
+
+## Fact strips without commas, date ranges without dashes
+
+Strips of short facts no longer use commas. "Sleeps 2, 1 bedroom" and "May 14–17, 2 guests" now show each fact as its own item with a thin divider line between them. This covers card and row details in every design, the search bar, the checkout summary, Trips, the price sheet, compare tables, the inspection line in I, and the host and inspector rows. The divider is drawn by CSS, and a real space between items keeps screen readers from running the facts together. In narrow cards such as D's two-column tiles the items wrap onto a second line.
+
+Date and price ranges use "to" in place of the en dash: "May 14 to 17", "$400 to $900". The interface had no em dashes.
+
+Commas stay where they belong: place names ("Porter Square, Somerville"), full dates ("Dec 3, 2026"), lists inside sentences ("Not provided: bottled water, safe, snacks") and screen reader labels. Notes such as "3 nights, fees included" now read "3 nights with taxes and fees".
+
+Checked every design's search, property, checkout, Saved and Trips pages on the iPhone, the Galaxy and desktop in a local preview. No fact commas, no dashes, no item past the edge of its card, and no errors. The page before this change is `GuestGuard-Massachusetts.before-commas.html`.
+
+## Logo placement and an Appearance control
+
+The full logo now appears where it identifies the site: the start page, the desktop header (90 by 44 pixels) and the small shield in the phone search bar. Property pages no longer put the wordmark on the photo between Back and Save, so the top of the photo holds three controls instead of four. On Saved, Trips, Account and the host and inspector pages, the page title moves into the row the logo used, with the menu button beside it. The browser address bar already shows guestguard.com on every phone screen.
+
+Light and dark mode has a place but no dark theme yet:
+- Desktop: a 44 pixel moon button in the header between Trips and the menu. It switches to a sun when dark is picked.
+- Phone: an Appearance control with Light, Dark and Device, 44 pixels tall, on the Account page under Switch mode and at the bottom of the menu.
+
+Picking Dark or Device shows "Dark mode is not designed yet". The choice is remembered until the page reloads.
+
+Checked every design's property, Saved, Trips, Account and start pages on the iPhone and the Galaxy, and the desktop header, in a local preview with no errors. The page before this change is `GuestGuard-Massachusetts.before-logo.html`.
+
+## The website around the booking designs
+
+The prototype now has the pages the booking designs sit inside, modeled on the live GuestGuard site (`guestguard-platform-next`): its home page, portals, select-role onboarding and support page. They are the same in every design and have no real function behind them.
+
+- **Home page** (`#D/site/0`): search box, recently inspected homes, what an inspection is, what inspectors check, links for hosts and inspectors, and a footer. The logo and the search bar shield open it. The review bar has a new Home page button before Choose a stay and Property.
+- **Host your home** and **Inspect for GuestGuard**: what each role does, the steps to start, and a button that leads to sign up with that role picked. People who already have the role get a button into hosting or inspecting mode.
+- **Help**: guest, host and inspector topics and business contacts, grouped like the live support page.
+- **Log in** and **Create your account**: sign up asks how the person will use GuestGuard (book, host, inspect, one or more), like the live select-role page, then opens that mode's first screen. Both pages hide the bottom bar.
+
+Signed in and signed out:
+- Sign out in Account signs out and opens the home page. Log in signs back in.
+- Signed-out visitors get the short bottom bar: Explore, Saved and Log in.
+- Reserve, Trips, Inbox, Account and the host and inspector pages open Log in first, then continue where the person was going.
+
+Reaching host and inspector screens:
+- Guest, Host and Inspector on the review bar now work in every design. Host and inspector bottom bars appear in A to E too.
+- The menu lists the home page, hosting, inspecting and help in every design.
+- On desktop, hosting and inspecting replace the search box in the header with that mode's pages and a Switch to traveling button. An avatar button opens Account.
+
+Checked all nine designs' home, hosting, inspecting, help, log in, sign up and search pages, signed in and signed out, on the iPhone, the Galaxy and desktop (378 pages). Nothing ran past the edge and there were no errors. Also walked through signing out, reserving while signed out, logging in, and signing up as a host. The page before this change is `GuestGuard-Massachusetts.before-site.html`.
+
+## The current GuestGuard site, rebuilt around the designs
+
+This replaces the home, hosting, inspecting and help pages from the previous section. Those were new pages. These rebuild the current GuestGuard site from `guestguard-platform-next`, without data or API calls, so the team can see where the booking designs sit in it.
+
+- **Nav bar** on every rebuilt page: the dark bar with the logo, the light and dark switch, the cookie button, and Home, Guest Portal, Host Portal and Inspector Portal with the user menu (Settings, Support, Logout) on desktop. On a phone the links are in the menu button, as on the live site.
+- **Home page**: Travel with Confidence with the location search and the three highlights, Discover Certified Properties with three property cards, How GuestGuard Works, Comprehensive Safety Coverage with the eight flip cards, Choose Your Portal, More About GuestGuard, and the Terms and Privacy footer.
+- **Host Portal**: the outstanding tasks bar, Host Training, the Properties list with Open Items and Listings for the three host homes, and Inbox.
+- **Inspector Portal**: My Inspections, Management and Settings cards.
+- **Support**, **GuestGuard Login** and **Select your role** (the onboarding step with Property Host, Safety Inspector and Guest / Traveler).
+
+Where the designs connect:
+- The design replaces the Guest Portal. Guest Portal in the nav, Search Properties, View All Properties and the property cards open the design's search or property page.
+- The logo inside a design returns to the rebuilt home page.
+- Host Portal and Inspector Portal open the rebuilt portals and ask signed-out visitors to log in first, as the live site does. Signing up as a host or inspector ends on that portal.
+- Pages inside the portals (Add Property, My Inspections, Settings and others) are not rebuilt.
+
+Differences from the live site: the text uses Public Sans where the live site uses Geist, and the comma and middle dot separators on the property cards follow this prototype's style. Checked the rebuilt pages and each design's search page in all nine designs, signed in and signed out, on the iPhone, the Galaxy and desktop (378 pages), with no errors and nothing past the edge. The page before this change is `GuestGuard-Massachusetts.before-livesite.html`.
+
+## The current nav bar above the desktop designs
+
+On desktop, every design page now sits under the current GuestGuard nav bar, so the team sees the booking design inside today's site. The design header below it keeps its search box, Saved and Trips, and drops its logo, theme button and account button, because the nav bar already has them. The nav highlights Guest Portal while traveling, Host Portal in host mode and Inspector Portal in inspector mode. Phones are unchanged: two bars do not fit, and each design keeps its own header.
+
+The two bars take 152 pixels before the list starts, against 80 for the design header alone. The Platform plan has a new section, "Fitting into today's site", with three ways the final site could handle this (keep both bars, a header that changes with the page, or one header with the search inside it), and decision D13 recommends one header with the search inside it on desktop and the booking header on phones.
+
+Checked 108 desktop pages (nine designs in guest, host and inspector modes) and the board, with one nav bar each, the right link highlighted, nothing past the edge and no errors. The page before this change is `GuestGuard-Massachusetts.before-livenav.html`.
+
+## The current nav bar above the phone designs
+
+Phones now show the current GuestGuard nav bar too, fixed under the browser bar and above every design page, as the live site does. This shows what stacking costs before the team decides how to combine the nav with each design. The design's small shield logo in the search row is hidden while the nav is shown. Nothing else in the designs changed.
+
+Measured on both phones: the nav is 70 pixels, 9% of the screen. With the nav, the browser bar and the bottom bar fixed, 540 of the iPhone's 804 pixels and 547 of the Galaxy's 780 are left for the page. On the search page the first home starts between 234 (A, B, G) and 511 (E, which opens on a map) pixels from the top of the iPhone screen. Property pages show two menu buttons, the nav's and the design's.
+
+The Platform plan section "Fitting into today's site" now has these measurements for each design, four options for phones (keep the nav fixed, let it scroll away, merge it into the design header, or drop it on guest pages), which option fits each design, and an updated recommendation. Decision D13 is updated to match. Checked 234 phone pages (nine designs, guest, host and inspector pages, both phones) with one nav bar each and no errors. The page before this change is `GuestGuard-Massachusetts.before-mobilenav.html`.
+
+## One header on guest pages, and moving between guest, host and inspector
+
+Guest pages now merge the GuestGuard nav into the design header. On phones it is one dark bar with the logo mark, the search pill, filters and a menu button, and it slides away while scrolling the list, saved and trips pages. On desktop the portal links (Home, Guest Portal, Host Portal, Inspector Portal) sit inside the design header. Host and inspector pages keep the full nav bar, as they do on the live site.
+
+Moving between the three sides works as on the live site:
+- Guest Portal opens the design's search page in guest mode, from any page or mode.
+- Host Portal opens the rebuilt Host Portal. A property photo or name there opens the design's host listings, a task chip opens Host Today, and an inbox row opens the host inbox.
+- Inspector Portal opens the rebuilt Inspector Portal. My Inspections opens the design's inspector jobs.
+- Signed-out visitors go to Login first, then continue to where they were going.
+
+The search accepts any place. A typed city or address is used as the search area and shows the Boston homes under that name, since Boston is the only data. This works in the home page search and in each design's search sheet.
+
+## Design notes and Platform plan removed
+
+Their buttons, menu links, pages and code are gone. Old `#plan` links open the board.
+
+## The live site's own images and font
+
+The prototype now embeds the images from the live app's `public/` folder (about 2 MB): the nav logo, the full logo, the dark text logo, the G mark, the certified mark, the gold, silver and bronze tier badges in both sizes, the five badge images, and the Airbnb, Vrbo and Booking.com logos. It also embeds the Geist font and the live favicon. The rebuilt pages and the nav use Geist, and the booking designs keep Public Sans.
+
+Left out because the live app does not use them: `file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg` and `zurich_flyover.jpg`.
+
+## Site pages rebuilt from the source
+
+Every page outside the booking designs is now rebuilt from the `guestguard-platform-next` source, with its text word for word and sizes taken from its Tailwind classes.
+
+- **Nav bar**: 80 pixels at every width, with the real logo, the theme switch, the cookie button, the portal links and the user icon on desktop, and the menu icon on phones. Both open a popover under the button, as on the live site. The desktop user menu shows the name and email, Settings, Support and a red Logout, or Login and Create Account when signed out.
+- **Home page**: the hero with its grid and wash background, the search and the three highlights (a three column row on phones, a list on desktop, a card on tall screens), three certified homes with photo arrows and the real badge images, the dismissible terms notice for signed-out visitors, How GuestGuard Works with the real logo, the flip cards, the portal cards, the More About cards with Learn More, the footer, and the bouncing scroll button on phones.
+- **Host Portal**: the outstanding tasks bar colored by the worst state, Host Training marked Completed, the Properties card with Price and Safety Score sorting, ascending and descending order, property cards with photo arrows, the tier badge, last and next inspection, the certification status, the Actions menu, Open Items and Listings, pagination with Add Property, and the Inbox table.
+- **Inspector Portal**: My Inspections, Inspector Training and Settings, each with its colored top bar.
+- **Support**: Technical Support and Business Inquiries with the live text and contact addresses. The addresses are shown as text and do not open mail.
+- **Login and sign up**: the G mark, Email, Password, Remember me, the hCaptcha notice, Forgot password, Sign in with Google, and the sign up form with Confirm Password, both agreement boxes and the security check.
+- **After sign up**: Check Your Email, then Email Confirmed with its 5 second countdown, then Select your role with the progress steps (Verify Identity appears when Safety Inspector is picked) and the identity notice. Continue opens the portal for the role picked.
+
+Nothing on these pages sends data. Buttons for pages that are not rebuilt (Settings, Add Property, Edit Property, Learn More, Terms) show a short notice.
+
+Checked all nine designs on these pages plus search and property pages, signed in and signed out, on the iPhone, the Galaxy and desktop (540 pages): one nav bar on each page except the two onboarding pages that have none on the live site, nothing past the edge, no errors. Walked through sign up to the Host Portal, the Actions menu, sorting, photo arrows, task chips, inbox rows, the portal links, the phone menu, the merged menu, the scroll button, the terms notice and logout. Also fixed an error that design I logged when two page changes came quickly. The page before this change is `GuestGuard-Massachusetts.before-liverebuild.html`.
+
+## A guest header for each design
+The single dark bar on every guest page made the nine designs look alike. Each design now has its own header on phones and desktop:
+
+| Design | Header |
+|---|---|
+| A Photo first | White bar, grey search pill |
+| B Inspection first | GuestGuard dark bar, square search box with the filter behind a divider |
+| C Total cost | Pale green bar that matches its page |
+| D Room tour | The place as a heading with the dates under it |
+| E Area guide | Teal bar |
+| F Compare stays | Square search field with a labelled Filters button |
+| G Photo tour | No bar, a raised search pill |
+| H Map and list | Search pill floating over the map |
+| I Local color | Ink bar in its own colours |
+
+Search pages keep the one-row search and filter. Property pages in A, G, H and I float back, share and save buttons over the first photo, and the bar turns white once the photo scrolls past. The other designs show a solid bar in their colour.
+
+Every design now has the same five tabs when signed in: Explore, Saved, Trips, Inbox and Account. Before, A to E had no Account tab. Signed out, the bar is Explore, Saved and Log in, and Log in opens Account with Log in and Create account buttons.
+
+The theme switch and cookie button are no longer on guest pages. Guests rarely change them, and they took room from search. Both are in Account on phones and in the account menu on desktop, and the account menu also links the GuestGuard home page, Host Portal and Inspector Portal. The rebuilt site pages keep the live nav with both controls. Cookie settings also stays in the site footer.
+
+The page before this change is `GuestGuard-Massachusetts.before-heads.html`.
+
+## Tier badges removed
+GuestGuard uses badges only, so the Gold, Silver and Bronze tier badges are gone from the Host Portal property cards, and their nine images are removed from the file (about 800 KB).

@@ -29,7 +29,7 @@ From the owner's global instructions:
 These were set by the owner through reviews. Keep them unless the owner changes them.
 
 Content on guest screens:
-- Write as the final product. Do not use demo, sample, simulated, practice or "for review only" on guest, host or inspector screens. The board, Design notes and Platform plan are documents for the team and may say prototype.
+- Write as the final product. Do not use demo, sample, simulated, practice or "for review only" on guest, host or inspector screens. The board and the review bar are tools for the team and may say prototype.
 - Search shows only homes that passed GuestGuard Basic Certification. So do not label homes "Certified" in search, since every home there is.
 - Do not show fix history ("Certified after fixes", rounds, fix dates) to guests. The reports were built from real inspection patterns only to look realistic.
 - Do not show check counts ("All 96 checks passed"). Guests care about badges.
@@ -77,7 +77,7 @@ Route keys stayed as they were when the designs were first built, so saved links
 | H | L | Map with a photo sheet | `browseL`, `detailL` | `pcLResults`, `pcLHome` |
 | I | M | Color and motion | `browseM`, `detailM` | `pcMResults`, `pcMHome` |
 
-Keys J, K, L and M (shown F to I) have the account modes: Guest, Host and Inspector, each with its own bottom bar (`roleTabs`, `rolePages`, `newNav`). Keys K, L and M lead with photos (`photoDirs`).
+Every design has the account modes Guest, Host and Inspector, each with its own bottom bar from `roleTabs` (signed in, guests get Explore, Saved, Trips, Inbox and Account in all nine designs). Signed out, the bar is Explore, Saved and Log in, and Log in opens the Account page. Keys K, L and M lead with photos (`photoDirs`).
 
 Code comments inside the script still name designs by their keys. `browseB` (a travel journal design) and `browseG`, `browseH`, `browseI` (with `pcFind*`, `pcNeed*`, `pcRecord*`) belong to retired designs. They are not on the board, but key J reuses many of their helpers, so check before deleting any of them.
 
@@ -90,9 +90,8 @@ The file is about 11.8 MB and has about 6,100 lines. The interface code is the f
 1. `<head>` and a comment that points here.
 2. `<style>`: all interface CSS, from line 18 to about line 1812.
 3. Icon sprite `<svg>` (Lucide icons, `#icon-<name>`).
-4. `<template>` holding the Design notes panel text.
-5. The interface `<script>`, from about line 1926.
-6. `END OF INTERFACE CODE`, then a second `<style>` with the photos as base64 JPEG classes (`.barn0` to `.barn4` and so on, five per home), the fonts, logos and badge images. After it come the licenses (Lucide, Public Sans, Archivo), then a `<script>` holding `const geography` (the map outline) and `start()`.
+4. The interface `<script>`, from about line 1926.
+5. `END OF INTERFACE CODE`, then `<style id="gg-live-assets">` with the live site's images as `.gga-<key>` classes (see below), then a second `<style>` with the photos as base64 JPEG classes (`.barn0` to `.barn4` and so on, five per home), the fonts, logos and badge images. After it come the licenses (Lucide, Public Sans, Archivo), then a `<script>` holding `const geography` (the map outline) and `start()`.
 
 Do not open the file whole. Read the interface by extracting it:
 
@@ -113,8 +112,8 @@ python -I -c "import sys;s=open(sys.argv[1],encoding='utf-8').read();open(sys.ar
 
 - State: `q` is the trip (area, dates, guests, `tags`, `needs`, price `minp` and `budget`, rooms, sort). `mode` is the design key, `page` the screen, `home` the open home, `role` the account mode, `desktop` the device, `stage` the board's browse or home view.
 - `results(t)` filters and sorts the homes for a trip.
-- Routes are hashes: `#<key>/<page>/<home id>`, with `/desktop` added for desktop. Also `#board/browse/0`, `#board/home/0`, `#plan` and `#compare/K,M:d/browse/6` (`:d` puts that pane on desktop). `loadRoute()` reads the hash and `routeNow()` writes it.
-- `render()` draws the review bar (`setBar()`) and then the board (`board()`), the plan (`planPage()`), Compare (`compareHTML()`) or a design (`currentApp()`). `rerender()` redraws in place.
+- Routes are hashes: `#<key>/<page>/<home id>`, with `/desktop` added for desktop. Also `#board/browse/0`, `#board/home/0` and `#compare/K,M:d/browse/6` (`:d` puts that pane on desktop). `loadRoute()` reads the hash and `routeNow()` writes it.
+- `render()` draws the review bar (`setBar()`) and then the board (`board()`), Compare (`compareHTML()`) or a design (`currentApp()`). `rerender()` redraws in place.
 - Markup is built as template strings. `btn(act, html, cls, label, attrs)` makes a button with `data-act`. One document click listener splits `data-act` on `:` into action, value and extra, calls `studioClick()` and then runs a large `switch`. New actions go in either switch.
 - Sheets (filters, price, report, badge details) open through `panel(title, html, cls)`.
 - Saved homes, trips, messages, the badge style and the phone choice are kept in localStorage under keys that start with `gg-boston-private-v1-`.
@@ -160,7 +159,6 @@ Tell the owner that tests ran on the local server and not on the file opened fro
 
 - On desktop in G, H and I, the Filters chip does not count picked trip needs.
 - The review bar wraps onto two rows at about 1,280 px wide.
-- The shorter bottom bar for signed-out visitors (Explore, Saved, Log in) is described in the Platform plan but not built.
 - Compare has not been tested with the file opened straight from the folder.
 - `GuestGuard-Massachusetts-CHANGES.md` and `GuestGuard-design-review.md` use the old letters in their earlier sections. Both have a note with the mapping.
 
@@ -170,3 +168,14 @@ Tell the owner that tests ran on the local server and not on the file opened fro
 - `GuestGuard-design-review.md`: the design critique that led to designs F to I.
 - `GuestGuard-Massachusetts.before-*.html`: backups from before each change, newest last by date.
 - The original inspection reports, before they were embedded, are in `C:\Users\Owner\Documents\guestguard platform walthrough\claude\inspection-samples`. The badge artwork came from `C:\Users\Owner\Documents\guestguard platform walthrough\claude\badge-directions`.
+
+## Rebuilt current site
+`site`, `hostportal`, `inspectorportal`, `help`, `login`, `checkemail`, `confirmed` and `join` rebuild the current GuestGuard site from `C:\Users\Owner\Documents\GitHub\AdamMacInfo\guestguard-platform-next`. They are listed in `siteKeys`, live in `rolePages`, use the `lv*` classes and show no design header or bottom bar. Keep them faithful to that source: copy text word for word and take sizes from its Tailwind classes. Do not add marketing pages.
+
+- Source map: `sitePage` = `app/page.tsx` with `WelcomeBanner`, `HeroSearch`, `FeaturedProperties`, the How It Works and portal bands, the flip cards, the More About cards and the footer. `hostPortalPage` = `app/host-portal` (tasks bar, Host Training, `PropertiesDisplay` with `HostPropertyCard`, `HostPagination`, Inbox). `inspectorPortalPage` = `app/inspector-portal`. `helpPage` = `app/support/page.tsx`. `loginPage` = `app/login` (`LoginWidget`, login and sign up modes, `loginMode`). `checkEmailPage` = the pending confirmation screen. `confirmedPage` = `app/auth/email-confirmation` (5 second countdown, `ggTick`). `joinPage` = the onboarding select-role step with `OnboardingProgress`.
+- Nav: `ggNav()` is the live NavBar (80 px, logo 120 by 48, theme switch, cookie button). Desktop shows the four portal links and a user icon. Phones show a menu icon. Both open `ggPop()`, a popover placed under the button that opened it, closed by an outside click or Escape. Signed in, the user menu shows the name, email, Settings, Support and a red Logout. Signed out it shows Login and Create Account.
+- Guest pages: `isMerged()` is true for guest pages that are not in `siteKeys`. On those pages the live nav is replaced by each design's own header, picked from `headStyle` by design key: `ggBar(key,h,d)` on phones and `pcTop(detail,d)` on desktop (class `gh-<style>`). Styles: A light, B (key C) brand dark, C (key D) tint, D (key E) title, E (key F) teal, F (key J) outline with a labelled Filters button, G (key K) bare raised pill, H (key L) light with the search floating over the map, I (key M) ink. On property pages A, G, H and I float back, share and save over the first photo (`floatHome`) and turn solid after 200 px of scroll (`solidhead` class). Lists scroll the header away (`scrollAway`). The theme switch and cookie button are not on guest pages: Appearance and Cookie settings are in Account on phones and in the desktop account menu (`ggPop` kind `user` when merged), which also links the home page, Host Portal and Inspector Portal. The live site pages keep the live nav with both controls.
+- Flow: sign up (`signupnow` or `authmode:signup`) needs the captcha box, then `checkemail` moves to `confirmed` after 2.5 seconds, Continue Now or the countdown opens `join`, and Continue opens the portal for the first role picked (host, then inspector, else guest). Host card task chips open Host Today, inbox rows open the host inbox, the Actions select opens the property (View Safety Information) or Host Today (Review Inspection).
+- Assets: `<style id="gg-live-assets">` after the END marker holds the live site's `public/` images as base64 classes: `gga-navlogo`, `gga-logo`, `gga-logodark`, `gga-g`, `gga-certified`, the badge images `gga-b-allstar`, `gga-b-accessibility`, `gga-b-amenities`, `gga-b-pet_friendly`, `gga-b-solo_traveler`, and the listing logos `gga-airbnb`, `gga-vrbo`, `gga-booking`. Use them with `class="gga gga-<key>"` and a height or width. The Geist font is embedded as `GeistLive` and used on the rebuilt pages and the nav. The live favicon is the page icon.
+- Unused in the live app and left out: `file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`, `zurich_flyover.jpg`.
+- Data shown: host cards use the three `hostHomes()`. The Gold, Silver and Bronze tier badges are removed from the prototype and its assets, because GuestGuard now uses badges only. Listings are Airbnb for every home, plus Vrbo or Booking.com for some. The inbox has four made up threads.
